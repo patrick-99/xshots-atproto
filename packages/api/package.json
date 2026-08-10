@@ -35,6 +35,7 @@
     "@atproto/lexicon": "workspace:^",
     "@atproto/syntax": "workspace:^",
     "@atproto/xrpc": "workspace:^",
+    "@tanstack/react-query": "^5.71.10",
     "await-lock": "^3.0.0",
     "multiformats": "^13.0.0",
     "tlds": "^1.234.0",

@@ -1,0 +1,1 @@
+{"version":3,"file":"siteStandardDocumentContributor.d.ts","sourceRoot":"","sources":["../../../../types/siteStandardDocumentContributor.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AAEH,MAAM,WAAW,+BAA+B;IAC9C,KAAK,CAAC,EAAE,oCAAoC,CAAC;IAC7C,GAAG,EAAE,MAAM,CAAC;IACZ,sBAAsB;IACtB,WAAW,CAAC,EAAE,MAAM,CAAC;IACrB,sBAAsB;IACtB,IAAI,CAAC,EAAE,MAAM,CAAC;CACf"}

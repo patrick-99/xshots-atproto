@@ -1,0 +1,1 @@
+{"version":3,"file":"comAtprotoSyncGetRepoStatus200.d.ts","sourceRoot":"","sources":["../../../../types/comAtprotoSyncGetRepoStatus200.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AAEH,MAAM,MAAM,8BAA8B,GAAG;IAC3C,GAAG,EAAE,MAAM,CAAC;IACZ,MAAM,EAAE,OAAO,CAAC;IAChB,oOAAoO;IACpO,MAAM,CAAC,EAAE,MAAM,CAAC;IAChB,kEAAkE;IAClE,GAAG,CAAC,EAAE,MAAM,CAAC;CACd,CAAC"}

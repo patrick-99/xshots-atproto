@@ -1,0 +1,1 @@
+{"version":3,"file":"chatBskyModerationGetActorMetadata200.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyModerationGetActorMetadata200.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,0CAA0C,EAAE,MAAM,iDAAiD,CAAC;AAElH,MAAM,MAAM,qCAAqC,GAAG;IAClD,GAAG,EAAE,0CAA0C,CAAC;IAChD,KAAK,EAAE,0CAA0C,CAAC;IAClD,GAAG,EAAE,0CAA0C,CAAC;CACjD,CAAC"}

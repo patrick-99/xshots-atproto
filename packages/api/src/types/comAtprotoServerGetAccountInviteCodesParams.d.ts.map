@@ -1,0 +1,1 @@
+{"version":3,"file":"comAtprotoServerGetAccountInviteCodesParams.d.ts","sourceRoot":"","sources":["../../../../types/comAtprotoServerGetAccountInviteCodesParams.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AAEH,MAAM,MAAM,2CAA2C,GAAG;IAC1D;;OAEG;IACH,eAAe,CAAC,EAAE,OAAO,CAAC;IAC1B,WAAW,CAAC,EAAE,OAAO,CAAC;CACrB,CAAC"}

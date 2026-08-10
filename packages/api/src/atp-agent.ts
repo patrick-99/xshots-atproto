@@ -7,6 +7,7 @@ import {
   XrpcClient,
   errorResponseBody,
 } from '@atproto/xrpc'
+import { OrvalClient } from './orval-client.js'
 import { Agent } from './agent.js'
 import {
   type ComAtprotoServerCreateAccount,
@@ -70,7 +71,7 @@ export class AtpAgent extends Agent {
 
     if (!(options instanceof CredentialSession) && options.headers) {
       for (const [key, value] of options.headers) {
-        this.setHeader(key, value)
+        this.setHeader(key, value as string)
       }
     }
   }
@@ -170,7 +171,7 @@ export class CredentialSession implements SessionManager {
     // includes the methods that are actually used by this class. This is a
     // known limitation that should be addressed in a future version of the
     // codegen.
-    new XrpcClient((url, init) => {
+    new OrvalClient((url, init) => {
       return (0, this.fetch)(new URL(url, this.serviceUrl), init)
     }, schemas),
   )

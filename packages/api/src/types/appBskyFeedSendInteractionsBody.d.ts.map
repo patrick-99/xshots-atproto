@@ -1,0 +1,1 @@
+{"version":3,"file":"appBskyFeedSendInteractionsBody.d.ts","sourceRoot":"","sources":["../../../../types/appBskyFeedSendInteractionsBody.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,0BAA0B,EAAE,MAAM,iCAAiC,CAAC;AAElF,MAAM,MAAM,+BAA+B,GAAG;IAC5C,IAAI,CAAC,EAAE,MAAM,CAAC;IACd,YAAY,EAAE,0BAA0B,EAAE,CAAC;CAC5C,CAAC"}

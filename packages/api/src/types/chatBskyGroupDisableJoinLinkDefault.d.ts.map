@@ -1,0 +1,1 @@
+{"version":3,"file":"chatBskyGroupDisableJoinLinkDefault.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyGroupDisableJoinLinkDefault.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,wCAAwC,EAAE,MAAM,+CAA+C,CAAC;AAE9G,MAAM,MAAM,mCAAmC,GAAG;IAChD,KAAK,EAAE,wCAAwC,CAAC;IAChD,OAAO,CAAC,EAAE,MAAM,CAAC;CAClB,CAAC"}

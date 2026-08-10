@@ -1,0 +1,1 @@
+{"version":3,"file":"appBskyActorStatusMainEmbed.d.ts","sourceRoot":"","sources":["../../../../types/appBskyActorStatusMainEmbed.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,wBAAwB,EAAE,MAAM,+BAA+B,CAAC;AAE9E,MAAM,MAAM,2BAA2B,GAAG,wBAAwB,GAAG;IACnE,KAAK,EAAE,MAAM,CAAC;IACd,CAAC,GAAG,EAAE,MAAM,GAAG,OAAO,CAAC;CACvB,CAAC"}

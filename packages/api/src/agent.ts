@@ -50,6 +50,7 @@ import {
   validateNux,
   validateSavedFeed,
 } from './util.js'
+import { OrvalClient } from './orval-client.js'
 
 const FEED_VIEW_PREF_DEFAULTS = {
   hideReplies: false,
@@ -74,7 +75,7 @@ export type { DidString, FetchHandler }
  * - `app.bsky` syntactic sugar
  * - `com.atproto` syntactic sugar
  */
-export class Agent extends XrpcClient {
+export class Agent extends OrvalClient {
   //#region Static configuration
 
   /**
@@ -99,7 +100,7 @@ export class Agent extends XrpcClient {
   tools = new ToolsNS(this)
 
   /** @deprecated use `this` instead */
-  get xrpc(): XrpcClient {
+  get xrpc(): OrvalClient {
     return this
   }
 

@@ -1,0 +1,1 @@
+{"version":3,"file":"chatBskyConvoSendMessageBatchBody.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyConvoSendMessageBatchBody.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,sCAAsC,EAAE,MAAM,6CAA6C,CAAC;AAE1G,MAAM,MAAM,iCAAiC,GAAG;IAC9C,oBAAoB;IACpB,KAAK,EAAE,sCAAsC,EAAE,CAAC;CACjD,CAAC"}

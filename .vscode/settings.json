@@ -62,4 +62,19 @@
     "pnpm run": true,
     "roast": true,
   },
+
+  "workbench.colorCustomizations": {
+      "activityBar.background": "#b11f32",
+      "titleBar.activeBackground": "#911515",
+      "titleBar.activeForeground": "#F8FCED",
+      "titleBar.inactiveBackground": "#b11f32",
+      "titleBar.inactiveForeground": "#F8FCED",
+      "statusBar.background": "#b11f32",
+      "statusBar.foreground": "#F8FCED",
+      "statusBar.debuggingBackground": "#b11f32",
+      "statusBar.debuggingForeground": "#F8FCED",
+      "statusBar.noFolderBackground": "#b11f32",
+      "statusBar.noFolderForeground": "#F8FCED"
+  },
+  "eslint.enable": false
 }

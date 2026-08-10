@@ -1,0 +1,1 @@
+{"version":3,"file":"chatBskyGroupCreateJoinLinkBody.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyGroupCreateJoinLinkBody.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,yBAAyB,EAAE,MAAM,gCAAgC,CAAC;AAEhF,MAAM,MAAM,+BAA+B,GAAG;IAC5C,OAAO,EAAE,MAAM,CAAC;IAChB,eAAe,CAAC,EAAE,OAAO,CAAC;IAC1B,QAAQ,EAAE,yBAAyB,CAAC;CACrC,CAAC"}
