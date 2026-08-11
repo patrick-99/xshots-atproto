@@ -1,1 +1,0 @@
-{"version":3,"file":"appBskyAgeassuranceGetState200.d.ts","sourceRoot":"","sources":["../../../../types/appBskyAgeassuranceGetState200.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,4BAA4B,EAAE,MAAM,mCAAmC,CAAC;AACtF,OAAO,KAAK,EAAE,oCAAoC,EAAE,MAAM,2CAA2C,CAAC;AAEtG,MAAM,MAAM,8BAA8B,GAAG;IAC3C,KAAK,EAAE,4BAA4B,CAAC;IACpC,QAAQ,EAAE,oCAAoC,CAAC;CAChD,CAAC"}

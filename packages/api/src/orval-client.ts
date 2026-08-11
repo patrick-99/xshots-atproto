@@ -135,7 +135,7 @@ export function normalizeFetchHandler(
 export class OrvalClient {
   protected readonly headers = new Map<string, string>();
 
-  protected readonly lex: Lexicons;
+  public readonly lex: Lexicons;
 
   private readonly fetchHandler: AgentFetchHandler;
 

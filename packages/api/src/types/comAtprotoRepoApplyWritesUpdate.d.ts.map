@@ -1,1 +1,0 @@
-{"version":3,"file":"comAtprotoRepoApplyWritesUpdate.d.ts","sourceRoot":"","sources":["../../../../types/comAtprotoRepoApplyWritesUpdate.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,oCAAoC,EAAE,MAAM,2CAA2C,CAAC;AAEtG;;GAEG;AACH,MAAM,WAAW,+BAA+B;IAC9C,KAAK,CAAC,EAAE,qCAAqC,CAAC;IAC9C,UAAU,EAAE,MAAM,CAAC;IACnB,IAAI,EAAE,MAAM,CAAC;IACb,KAAK,EAAE,oCAAoC,CAAC;CAC7C"}

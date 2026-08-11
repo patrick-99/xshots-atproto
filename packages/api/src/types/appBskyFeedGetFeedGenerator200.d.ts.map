@@ -1,1 +1,0 @@
-{"version":3,"file":"appBskyFeedGetFeedGenerator200.d.ts","sourceRoot":"","sources":["../../../../types/appBskyFeedGetFeedGenerator200.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,4BAA4B,EAAE,MAAM,mCAAmC,CAAC;AAEtF,MAAM,MAAM,8BAA8B,GAAG;IAC3C,IAAI,EAAE,4BAA4B,CAAC;IACnC,2GAA2G;IAC3G,QAAQ,EAAE,OAAO,CAAC;IAClB,8FAA8F;IAC9F,OAAO,EAAE,OAAO,CAAC;CAClB,CAAC"}

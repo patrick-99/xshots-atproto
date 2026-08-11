@@ -1,1 +1,0 @@
-{"version":3,"file":"appBskyFeedGetLikesLike.d.ts","sourceRoot":"","sources":["../../../../types/appBskyFeedGetLikesLike.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,2BAA2B,EAAE,MAAM,kCAAkC,CAAC;AAEpF,MAAM,WAAW,uBAAuB;IACtC,KAAK,CAAC,EAAE,6BAA6B,CAAC;IACtC,SAAS,EAAE,MAAM,CAAC;IAClB,SAAS,EAAE,MAAM,CAAC;IAClB,KAAK,EAAE,2BAA2B,CAAC;CACpC"}

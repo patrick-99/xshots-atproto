@@ -1,1 +1,0 @@
-{"version":3,"file":"comAtprotoServerCreateInviteCodesBody.d.ts","sourceRoot":"","sources":["../../../../types/comAtprotoServerCreateInviteCodesBody.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AAEH,MAAM,MAAM,qCAAqC,GAAG;IAClD,SAAS,EAAE,MAAM,CAAC;IAClB,QAAQ,EAAE,MAAM,CAAC;IACjB,WAAW,CAAC,EAAE,MAAM,EAAE,CAAC;CACxB,CAAC"}

@@ -1,1 +1,0 @@
-{"version":3,"file":"chatBskyGroupAddMembers200.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyGroupAddMembers200.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,iCAAiC,EAAE,MAAM,wCAAwC,CAAC;AAChG,OAAO,KAAK,EAAE,0BAA0B,EAAE,MAAM,iCAAiC,CAAC;AAElF,MAAM,MAAM,0BAA0B,GAAG;IACvC,KAAK,EAAE,0BAA0B,CAAC;IAClC,YAAY,CAAC,EAAE,iCAAiC,EAAE,CAAC;CACpD,CAAC"}

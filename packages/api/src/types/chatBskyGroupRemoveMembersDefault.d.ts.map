@@ -1,1 +1,0 @@
-{"version":3,"file":"chatBskyGroupRemoveMembersDefault.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyGroupRemoveMembersDefault.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,sCAAsC,EAAE,MAAM,6CAA6C,CAAC;AAE1G,MAAM,MAAM,iCAAiC,GAAG;IAC9C,KAAK,EAAE,sCAAsC,CAAC;IAC9C,OAAO,CAAC,EAAE,MAAM,CAAC;CAClB,CAAC"}

@@ -1,1 +1,0 @@
-{"version":3,"file":"chatBskyConvoDefsLogReadMessage.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyConvoDefsLogReadMessage.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,sCAAsC,EAAE,MAAM,6CAA6C,CAAC;AAE1G;;GAEG;AACH,MAAM,WAAW,+BAA+B;IAC9C,KAAK,CAAC,EAAE,qCAAqC,CAAC;IAC9C,GAAG,EAAE,MAAM,CAAC;IACZ,OAAO,EAAE,MAAM,CAAC;IAChB,OAAO,EAAE,sCAAsC,CAAC;CACjD"}

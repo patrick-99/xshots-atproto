@@ -1,1 +1,0 @@
-{"version":3,"file":"comAtprotoSyncSubscribeReposIdentity.d.ts","sourceRoot":"","sources":["../../../../types/comAtprotoSyncSubscribeReposIdentity.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AAEH;;GAEG;AACH,MAAM,WAAW,oCAAoC;IACnD,KAAK,CAAC,EAAE,0CAA0C,CAAC;IACnD,GAAG,EAAE,MAAM,CAAC;IACZ,GAAG,EAAE,MAAM,CAAC;IACZ,IAAI,EAAE,MAAM,CAAC;IACb,uRAAuR;IACvR,MAAM,CAAC,EAAE,MAAM,CAAC;CACjB"}

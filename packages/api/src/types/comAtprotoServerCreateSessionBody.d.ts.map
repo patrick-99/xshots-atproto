@@ -1,1 +1,0 @@
-{"version":3,"file":"comAtprotoServerCreateSessionBody.d.ts","sourceRoot":"","sources":["../../../../types/comAtprotoServerCreateSessionBody.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AAEH,MAAM,MAAM,iCAAiC,GAAG;IAC9C,sFAAsF;IACtF,UAAU,EAAE,MAAM,CAAC;IACnB,QAAQ,EAAE,MAAM,CAAC;IACjB,eAAe,CAAC,EAAE,MAAM,CAAC;IACzB,gIAAgI;IAChI,cAAc,CAAC,EAAE,OAAO,CAAC;CAC1B,CAAC"}

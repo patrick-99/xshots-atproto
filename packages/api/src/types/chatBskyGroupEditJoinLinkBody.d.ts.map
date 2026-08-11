@@ -1,1 +1,0 @@
-{"version":3,"file":"chatBskyGroupEditJoinLinkBody.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyGroupEditJoinLinkBody.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,yBAAyB,EAAE,MAAM,gCAAgC,CAAC;AAEhF,MAAM,MAAM,6BAA6B,GAAG;IAC1C,OAAO,EAAE,MAAM,CAAC;IAChB,eAAe,CAAC,EAAE,OAAO,CAAC;IAC1B,QAAQ,CAAC,EAAE,yBAAyB,CAAC;CACtC,CAAC"}

@@ -1,1 +1,0 @@
-{"version":3,"file":"appBskyFeedPostReplyRef.d.ts","sourceRoot":"","sources":["../../../../types/appBskyFeedPostReplyRef.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,2BAA2B,EAAE,MAAM,kCAAkC,CAAC;AAEpF,MAAM,WAAW,uBAAuB;IACtC,KAAK,CAAC,EAAE,6BAA6B,CAAC;IACtC,IAAI,EAAE,2BAA2B,CAAC;IAClC,MAAM,EAAE,2BAA2B,CAAC;CACrC"}

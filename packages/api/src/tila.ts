@@ -590,8 +590,11 @@ import type {
   ToolsOzoneQueueUnassignModeratorDefault,
   ToolsOzoneQueueUpdateQueue200,
   ToolsOzoneQueueUpdateQueueBody,
+  ToolsOzoneQueueUpdateQueueDefault,
   ToolsOzoneReportAssignModeratorBody,
   ToolsOzoneReportAssignModeratorDefault,
+  ToolsOzoneReportCloseReports200,
+  ToolsOzoneReportCloseReportsBody,
   ToolsOzoneReportCreateActivity200,
   ToolsOzoneReportCreateActivityBody,
   ToolsOzoneReportCreateActivityDefault,
@@ -6810,7 +6813,7 @@ export const getAppBskyGraphGetMutesUrl = (params?: AppBskyGraphGetMutesParams,)
 }
 
 /**
- * Enumerates accounts that the requesting account (actor) currently has muted. Requires auth.
+ * Enumerates accounts that the requesting account (actor) currently has fully muted. Mutes scoped to specific kinds of content (only reposts, only quote posts) are not included. Responses may contain more items than the requested limit. Requires auth.
  */
 export const appBskyGraphGetMutes = async (params?: AppBskyGraphGetMutesParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyGraphGetMutesResponse> => {
 
@@ -7526,7 +7529,7 @@ export const getAppBskyGraphMuteActorUrl = () => {
 }
 
 /**
- * Creates a mute relationship for the specified account. Mutes are private in Bluesky. Requires auth.
+ * Creates a mute relationship for the specified account. If a mute already exists for the account, it is updated in place: the stored scope is replaced with the scope in this request. Mutes are private in Bluesky. Requires auth.
  */
 export const appBskyGraphMuteActor = async (appBskyGraphMuteActorBody: AppBskyGraphMuteActorBody, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyGraphMuteActorResponse> => {
 
@@ -29245,12 +29248,19 @@ export type toolsOzoneQueueUpdateQueueResponse200 = {
   status: 200
 }
 
+export type toolsOzoneQueueUpdateQueueResponseDefault = {
+  data: ToolsOzoneQueueUpdateQueueDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
 export type toolsOzoneQueueUpdateQueueResponseSuccess = (toolsOzoneQueueUpdateQueueResponse200) & {
   headers: Headers;
 };
-;
+export type toolsOzoneQueueUpdateQueueResponseError = (toolsOzoneQueueUpdateQueueResponseDefault) & {
+  headers: Headers;
+};
 
-export type toolsOzoneQueueUpdateQueueResponse = (toolsOzoneQueueUpdateQueueResponseSuccess)
+export type toolsOzoneQueueUpdateQueueResponse = (toolsOzoneQueueUpdateQueueResponseSuccess | toolsOzoneQueueUpdateQueueResponseError)
 
 export const getToolsOzoneQueueUpdateQueueUrl = () => {
 
@@ -29261,7 +29271,7 @@ export const getToolsOzoneQueueUpdateQueueUrl = () => {
 }
 
 /**
- * Update queue properties. Currently only supports updating the name and enabled status to prevent configuration conflicts.
+ * Update queue properties.
  */
 export const toolsOzoneQueueUpdateQueue = async (toolsOzoneQueueUpdateQueueBody: ToolsOzoneQueueUpdateQueueBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneQueueUpdateQueueResponse> => {
 
@@ -29278,7 +29288,7 @@ export const toolsOzoneQueueUpdateQueue = async (toolsOzoneQueueUpdateQueueBody:
 
 
 
-export const getToolsOzoneQueueUpdateQueueMutationOptions = <TError = unknown,
+export const getToolsOzoneQueueUpdateQueueMutationOptions = <TError = ToolsOzoneQueueUpdateQueueDefault,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneQueueUpdateQueue>>, TError,{data: ToolsOzoneQueueUpdateQueueBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneQueueUpdateQueue>>, TError,{data: ToolsOzoneQueueUpdateQueueBody}, TContext> => {
 
@@ -29307,9 +29317,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type ToolsOzoneQueueUpdateQueueMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneQueueUpdateQueue>>>
     export type ToolsOzoneQueueUpdateQueueMutationBody = ToolsOzoneQueueUpdateQueueBody
-    export type ToolsOzoneQueueUpdateQueueMutationError = unknown
+    export type ToolsOzoneQueueUpdateQueueMutationError = ToolsOzoneQueueUpdateQueueDefault
 
-    export const useToolsOzoneQueueUpdateQueue = <TError = unknown,
+    export const useToolsOzoneQueueUpdateQueue = <TError = ToolsOzoneQueueUpdateQueueDefault,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneQueueUpdateQueue>>, TError,{data: ToolsOzoneQueueUpdateQueueBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof toolsOzoneQueueUpdateQueue>>,
@@ -29405,6 +29415,86 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getToolsOzoneReportAssignModeratorMutationOptions(options), queryClient);
+    }
+
+export type toolsOzoneReportCloseReportsResponse200 = {
+  data: ToolsOzoneReportCloseReports200
+  status: 200
+}
+
+export type toolsOzoneReportCloseReportsResponseSuccess = (toolsOzoneReportCloseReportsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneReportCloseReportsResponse = (toolsOzoneReportCloseReportsResponseSuccess)
+
+export const getToolsOzoneReportCloseReportsUrl = () => {
+
+
+
+
+  return `/tools.ozone.report.closeReports`
+}
+
+/**
+ * Close all reports on a subject matching the given criteria. Reports whose current status does not permit a transition to closed are skipped silently. Intended for automated flows that resolve reports without taking action on the subject.
+ */
+export const toolsOzoneReportCloseReports = async (toolsOzoneReportCloseReportsBody: ToolsOzoneReportCloseReportsBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneReportCloseReportsResponse> => {
+
+  return agentFetch<toolsOzoneReportCloseReportsResponse>(getToolsOzoneReportCloseReportsUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(toolsOzoneReportCloseReportsBody)
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneReportCloseReportsMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneReportCloseReports>>, TError,{data: ToolsOzoneReportCloseReportsBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneReportCloseReports>>, TError,{data: ToolsOzoneReportCloseReportsBody}, TContext> => {
+
+const mutationKey = ['toolsOzoneReportCloseReports'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toolsOzoneReportCloseReports>>, {data: ToolsOzoneReportCloseReportsBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toolsOzoneReportCloseReports(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToolsOzoneReportCloseReportsMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneReportCloseReports>>>
+    export type ToolsOzoneReportCloseReportsMutationBody = ToolsOzoneReportCloseReportsBody
+    export type ToolsOzoneReportCloseReportsMutationError = unknown
+
+    export const useToolsOzoneReportCloseReports = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneReportCloseReports>>, TError,{data: ToolsOzoneReportCloseReportsBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof toolsOzoneReportCloseReports>>,
+        TError,
+        {data: ToolsOzoneReportCloseReportsBody},
+        TContext
+      > => {
+      return useMutation(getToolsOzoneReportCloseReportsMutationOptions(options), queryClient);
     }
 
 export type toolsOzoneReportCreateActivityResponse200 = {

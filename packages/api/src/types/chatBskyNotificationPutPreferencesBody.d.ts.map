@@ -1,1 +1,0 @@
-{"version":3,"file":"chatBskyNotificationPutPreferencesBody.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyNotificationPutPreferencesBody.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,sCAAsC,EAAE,MAAM,6CAA6C,CAAC;AAE1G,MAAM,MAAM,sCAAsC,GAAG;IACnD,IAAI,CAAC,EAAE,sCAAsC,CAAC;IAC9C,WAAW,CAAC,EAAE,sCAAsC,CAAC;CACtD,CAAC"}

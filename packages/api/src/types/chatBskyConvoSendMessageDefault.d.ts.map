@@ -1,1 +1,0 @@
-{"version":3,"file":"chatBskyConvoSendMessageDefault.d.ts","sourceRoot":"","sources":["../../../../types/chatBskyConvoSendMessageDefault.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,oCAAoC,EAAE,MAAM,2CAA2C,CAAC;AAEtG,MAAM,MAAM,+BAA+B,GAAG;IAC5C,KAAK,EAAE,oCAAoC,CAAC;IAC5C,OAAO,CAAC,EAAE,MAAM,CAAC;CAClB,CAAC"}

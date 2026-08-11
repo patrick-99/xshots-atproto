@@ -1,1 +1,0 @@
-{"version":3,"file":"appBskyFeedSearchPosts200.d.ts","sourceRoot":"","sources":["../../../../types/appBskyFeedSearchPosts200.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AACH,OAAO,KAAK,EAAE,uBAAuB,EAAE,MAAM,8BAA8B,CAAC;AAE5E,MAAM,MAAM,yBAAyB,GAAG;IACtC,MAAM,CAAC,EAAE,MAAM,CAAC;IAChB,sHAAsH;IACtH,SAAS,CAAC,EAAE,MAAM,CAAC;IACnB,KAAK,EAAE,uBAAuB,EAAE,CAAC;CAClC,CAAC"}
