@@ -30,7 +30,8 @@ export async function agentFetch<T>(
   options: AgentRequestOptions = {},
 ): Promise<T> {
   const {
-    baseUrl = "",
+    // TODO : passer le chemin configuré dans .env via "options"
+    baseUrl = "https://localhost:3000",
     fetchHandler = globalThis.fetch,
     headers,
     ...requestInit

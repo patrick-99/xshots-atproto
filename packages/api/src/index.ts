@@ -29,8 +29,8 @@ export * from './mocker.js'
 export * from './age-assurance.js'
 export { DEFAULT_LABEL_SETTINGS, LABELS } from './moderation/const/labels.js'
 export { Agent } from './agent.js'
-
-export { AtpAgent, type AtpAgentOptions } from './atp-agent.js'
+export { AtpAgent, type AuthAdapter, type AuthUserSession } from './atp-agent.js'
+export { ExpiredTokenError } from './client/types/com/atproto/server/confirmEmail.js'
 export { CredentialSession } from './atp-agent.js'
 export { BskyAgent } from './bsky-agent.js'
 
