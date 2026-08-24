@@ -3,14 +3,9 @@ export type AgentFetchHandler = (
   init: RequestInit,
 ) => Promise<Response>;
 
-export interface AgentRequestOptions
-  extends RequestInit {
-  readonly baseUrl?: string;
-  readonly fetchHandler?: AgentFetchHandler;
-}
-
 export interface AgentRequestOptions extends RequestInit {
   readonly baseUrl?: string;
+  readonly fetchHandler?: AgentFetchHandler;
 }
 
 export interface AgentResponse<T = unknown> {
@@ -30,15 +25,14 @@ export async function agentFetch<T>(
   options: AgentRequestOptions = {},
 ): Promise<T> {
   const {
-    // TODO : passer le chemin configuré dans .env via "options"
-    baseUrl = "https://localhost:3000",
+    baseUrl,
     fetchHandler = globalThis.fetch,
     headers,
     ...requestInit
   } = options;
 
   const response = await fetchHandler(
-    `${baseUrl}${url}`,
+    new URL(url, baseUrl).toString(),
     {
       ...requestInit,
       headers: new Headers(headers),

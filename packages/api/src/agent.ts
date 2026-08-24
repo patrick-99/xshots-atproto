@@ -3,8 +3,9 @@ import { TID, retry } from '@atproto/common-web'
 import { AtUri, type DidString, ensureValidDidRegex } from '@atproto/syntax'
 import {
   type FetchHandler,
+  type FetchHandlerObject,
   type FetchHandlerOptions,
-  XrpcClient,
+  type Gettable,
   buildFetchHandler,
 } from '@atproto/xrpc'
 import {
@@ -66,6 +67,31 @@ const THREAD_VIEW_PREF_DEFAULTS = {
 
 export type { DidString, FetchHandler }
 
+function get<T>(value: Gettable<T>): T {
+  return typeof value === "function"
+    ? (value as () => T)()
+    : value;
+}
+
+function gettableTtoURL(value: Gettable<string | URL>): URL {
+  const resolved = get(value);
+  return resolved instanceof URL
+    ? resolved
+    : new URL(resolved);
+}
+
+export function buildBaseUrl(
+  options: FetchHandler | FetchHandlerObject | FetchHandlerOptions,
+): URL {
+  if (typeof options === 'object' && 'service' in options) return gettableTtoURL(options.service);
+  if (typeof options === 'function')  {
+    throw new TypeError(
+      'XrpcDispatcher not able to define base URL for fetch calls.',
+    )
+  }
+  return new URL(options.toString());
+}
+
 /**
  * An {@link Agent} is an {@link AtpBaseClient} with the following
  * additional features:
@@ -112,6 +138,7 @@ export class Agent extends OrvalClient {
         ? options
         : {
             did: undefined,
+            serviceUrl: buildBaseUrl(options),
             fetchHandler: buildFetchHandler(options),
           }
 
@@ -136,7 +163,7 @@ export class Agent extends OrvalClient {
       )
 
       return this.sessionManager.fetchHandler(url, { ...init, headers })
-    }, schemas)
+    }, schemas, sessionManager.serviceUrl)
 
     this.sessionManager = sessionManager
   }

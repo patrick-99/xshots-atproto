@@ -4,12 +4,13 @@ import type {
 } from "./bluesky-fetch.js";
 
 export function buildAgentRequestOptions(
-  options: AgentRequestOptions = {},
+  options: AgentRequestOptions,
   globalHeaders: ReadonlyMap<
     string,
     string
   >,
   fetchHandler: AgentFetchHandler,
+  baseUrl: string,
 ): AgentRequestOptions {
   const headers = new Headers(
     options.headers,
@@ -23,5 +24,6 @@ export function buildAgentRequestOptions(
     ...options,
     headers,
     fetchHandler,
+    baseUrl,
   };
 }

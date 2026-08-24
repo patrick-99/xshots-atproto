@@ -135,6 +135,8 @@ export function normalizeFetchHandler(
 export class OrvalClient {
   protected readonly headers = new Map<string, string>();
 
+  protected readonly baseUrl: string;
+
   public readonly lex: Lexicons;
 
   private readonly fetchHandler: AgentFetchHandler;
@@ -148,11 +150,14 @@ export class OrvalClient {
     lexicons:
       | Lexicons
       | Iterable<LexiconDoc>,
+    baseUrl: string | URL,
   ) {
     this.fetchHandler =
       normalizeFetchHandler(
         fetchHandlerOptions,
       );
+
+    this.baseUrl = baseUrl.toString();
 
     this.lex =
       lexicons instanceof Lexicons
@@ -221,6 +226,7 @@ export class OrvalClient {
           callOptions,
           this.headers,
           this.fetchHandler,
+          this.baseUrl,
         );
 
       const response = await handler(
