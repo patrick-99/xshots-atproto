@@ -312,7 +312,7 @@ import {
   toolsOzoneVerificationGrantVerifications,
   toolsOzoneVerificationListVerifications,
   toolsOzoneVerificationRevokeVerifications,
-} from "./tila.js";
+} from "./xshots.js";
 
 import type {
   OperationMap,

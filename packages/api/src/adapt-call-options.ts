@@ -17,6 +17,10 @@ export function adaptCallOptions(
     options?.headers,
   );
 
+  if (options?.encoding) {
+    headers.set("content-type", options.encoding);
+  }
+
   return {
     headers,
 

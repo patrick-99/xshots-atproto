@@ -1,6 +1,7 @@
 import {
   Lexicons,
   ValidationError,
+  jsonToLex,
 } from "@atproto/lexicon";
 
 import type {
@@ -229,10 +230,12 @@ export class OrvalClient {
           this.baseUrl,
         );
 
-      const response = await handler(
-        params,
-        input,
-        requestOptions,
+      const response = decodeJsonResponse(
+        await handler(
+          params,
+          input,
+          requestOptions,
+        ),
       );
 
       this.validateResponse(
@@ -303,6 +306,26 @@ export class OrvalClient {
       throw error;
     }
   }
+}
+
+// Lexicon validation expects BlobRef and CID instances, not their JSON form.
+// Binary and text bodies must be left untouched.
+function decodeJsonResponse(
+  response: OperationResponse,
+): OperationResponse {
+  const contentType =
+    response?.headers?.get("content-type") ?? "";
+
+  if (!contentType.includes("application/json")) {
+    return response;
+  }
+
+  return {
+    ...response,
+    data: jsonToLex(
+      response.data as Parameters<typeof jsonToLex>[0],
+    ),
+  };
 }
 
 function adaptXrpcError(

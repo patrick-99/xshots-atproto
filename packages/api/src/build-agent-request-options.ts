@@ -3,6 +3,23 @@ import type {
   AgentFetchHandler,
 } from "./bluesky-fetch.js";
 
+// The generated procedures spread these headers after their own
+// `'Content-Type'` default. Spreading a Headers instance yields nothing, and a
+// lowercase `content-type` would be merged with the default, not replace it.
+function toPlainHeaders(
+  headers: Headers,
+): Record<string, string> {
+  const result: Record<string, string> = {};
+
+  headers.forEach((value, name) => {
+    result[
+      name === "content-type" ? "Content-Type" : name
+    ] = value;
+  });
+
+  return result;
+}
+
 export function buildAgentRequestOptions(
   options: AgentRequestOptions,
   globalHeaders: ReadonlyMap<
@@ -22,7 +39,7 @@ export function buildAgentRequestOptions(
 
   return {
     ...options,
-    headers,
+    headers: toPlainHeaders(headers),
     fetchHandler,
     baseUrl,
   };
