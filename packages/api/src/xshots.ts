@@ -675,9 +675,9 @@ import type {
   ToolsOzoneVerificationListVerificationsParams,
   ToolsOzoneVerificationRevokeVerifications200,
   ToolsOzoneVerificationRevokeVerificationsBody
-} from './types/index.ts';
+} from './types/index.js';
 
-import { agentFetch } from './bluesky-fetch.ts';
+import { agentFetch } from './bluesky-fetch.js';
 export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
 export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
 export type HTTPStatusCode3xx = 300 | 301 | 302 | 303 | 304 | 305 | 307 | 308;
