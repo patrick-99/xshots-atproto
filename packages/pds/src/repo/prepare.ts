@@ -1,5 +1,4 @@
 import { TID } from '@atproto/common'
-import type { RecordSchema } from '@atproto/lex'
 import { encode } from '@atproto/lex-cbor'
 import {
   type Cid,
@@ -10,6 +9,7 @@ import {
   enumBlobRefs,
   isLegacyBlobRef,
 } from '@atproto/lex-data'
+import { RecordSchema, walk } from '@atproto/lex-schema'
 import {
   type RecordCreateOp,
   type RecordDeleteOp,
@@ -17,15 +17,17 @@ import {
   type RecordWriteOp,
   WriteOpAction,
 } from '@atproto/repo'
+import { MAX_RECORD_SIZE } from '@atproto/space'
 import {
   AtUri,
   type DidString,
   type NsidString,
   type RecordKeyString,
+  type SpaceRef,
   isValidRecordKey,
 } from '@atproto/syntax'
 import { hasExplicitSlur } from '../handle/explicit-slurs.js'
-import { app, chat, com } from '../lexicons/index.js'
+import * as lexicons from '../lexicons/index.js'
 import {
   InvalidRecordError,
   type PreparedCreate,
@@ -35,33 +37,16 @@ import {
   type ValidationStatus,
 } from './types.js'
 
-// @TODO replace this with automatically fetched (& built) schemas
+// @NOTE Every known lexicon schema is collected here for validation purposes.
+// these are installed through `lex:install` and must be referenced from the
+// lexicons.json manifest.
 const knownSchemas = new Map<string, RecordSchema>(
-  [
-    app.bsky.actor.profile.main,
-    app.bsky.actor.status.main,
-    app.bsky.feed.generator.main,
-    app.bsky.feed.like.main,
-    app.bsky.feed.post.main,
-    app.bsky.feed.postgate.main,
-    app.bsky.feed.repost.main,
-    app.bsky.feed.threadgate.main,
-    app.bsky.graph.block.main,
-    app.bsky.graph.follow.main,
-    app.bsky.graph.list.main,
-    app.bsky.graph.listblock.main,
-    app.bsky.graph.listitem.main,
-    app.bsky.graph.starterpack.main,
-    app.bsky.graph.verification.main,
-    app.bsky.labeler.service.main,
-    app.bsky.notification.declaration.main,
-    chat.bsky.actor.declaration.main,
-    com.atproto.lexicon.schema.main,
-    com.germnetwork.declaration.main,
-  ].map((schema: RecordSchema) => [schema.$type, schema]),
+  walk(lexicons)
+    .filter((s) => s instanceof RecordSchema)
+    .map((s) => [s.$type, s]),
 )
 
-const validateRecord = (
+export const validateRecord = (
   record: TypedLexMap,
   rkey: RecordKeyString,
   opts: {
@@ -108,6 +93,7 @@ const validateRecord = (
 
 export const prepareCreate = async (opts: {
   did: DidString
+  space?: SpaceRef
   collection: NsidString
   rkey?: RecordKeyString
   swapCid?: Cid | null
@@ -130,6 +116,7 @@ export const prepareCreate = async (opts: {
 
 export const prepareUpdate = async (opts: {
   did: DidString
+  space?: SpaceRef
   collection: NsidString
   rkey: RecordKeyString
   swapCid?: Cid | null
@@ -150,8 +137,10 @@ export const prepareUpdate = async (opts: {
   }
 }
 
-async function prepareWrite(opts: {
-  did: string
+export async function prepareWrite(opts: {
+  did: DidString
+  // Set for a permissioned space record, whose uri nests under the space ref.
+  space?: SpaceRef
   collection: NsidString
   rkey?: RecordKeyString
   record: LexMap
@@ -190,6 +179,13 @@ async function prepareWrite(opts: {
   const nextRkey = TID.next()
   const rkey = opts.rkey || nextRkey.toString()
 
+  const bytes = encode(record)
+  if (opts.space && bytes.length > MAX_RECORD_SIZE) {
+    throw new InvalidRecordError(
+      `Record too large: ${bytes.length} bytes, max ${MAX_RECORD_SIZE}`,
+    )
+  }
+
   return {
     record,
     // @NOTE we validate before enumerating blobs, so that we can provide more
@@ -213,21 +209,26 @@ async function prepareWrite(opts: {
         return blob
       },
     ),
-    uri: AtUri.make(opts.did, opts.collection, rkey),
-    cid: await cidForCbor(encode(record)),
+    uri: opts.space
+      ? opts.space.recordUri(opts.did, opts.collection, rkey)
+      : AtUri.make(opts.did, opts.collection, rkey),
+    cid: await cidForCbor(bytes),
   }
 }
 
 export const prepareDelete = (opts: {
   did: DidString
+  space?: SpaceRef
   collection: NsidString
   rkey: RecordKeyString
   swapCid?: Cid | null
 }): PreparedDelete => {
-  const { did, collection, rkey, swapCid } = opts
+  const { did, space, collection, rkey, swapCid } = opts
   return {
     action: WriteOpAction.Delete,
-    uri: AtUri.make(did, collection, rkey),
+    uri: space
+      ? space.recordUri(did, collection, rkey)
+      : AtUri.make(did, collection, rkey),
     swapCid,
   }
 }

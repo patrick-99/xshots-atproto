@@ -10,8 +10,9 @@ import type { ToolsOzoneReportDefsEscalationActivity } from './toolsOzoneReportD
 import type { ToolsOzoneReportDefsNoteActivity } from './toolsOzoneReportDefsNoteActivity.js';
 import type { ToolsOzoneReportDefsQueueActivity } from './toolsOzoneReportDefsQueueActivity.js';
 import type { ToolsOzoneReportDefsReopenActivity } from './toolsOzoneReportDefsReopenActivity.js';
+import type { ToolsOzoneReportDefsUnassignmentActivity } from './toolsOzoneReportDefsUnassignmentActivity.js';
 
-export type ToolsOzoneReportDefsReportActivityViewActivity = ToolsOzoneReportDefsQueueActivity | ToolsOzoneReportDefsAssignmentActivity | ToolsOzoneReportDefsEscalationActivity | ToolsOzoneReportDefsCloseActivity | ToolsOzoneReportDefsReopenActivity | ToolsOzoneReportDefsNoteActivity | {
+export type ToolsOzoneReportDefsReportActivityViewActivity = ToolsOzoneReportDefsQueueActivity | ToolsOzoneReportDefsAssignmentActivity | ToolsOzoneReportDefsUnassignmentActivity | ToolsOzoneReportDefsEscalationActivity | ToolsOzoneReportDefsCloseActivity | ToolsOzoneReportDefsReopenActivity | ToolsOzoneReportDefsNoteActivity | {
   $type: string;
   [key: string]: unknown;
  };

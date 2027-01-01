@@ -9,7 +9,7 @@ import type { ToolsOzoneSafelinkDefsPatternType } from './toolsOzoneSafelinkDefs
 import type { ToolsOzoneSafelinkDefsReasonType } from './toolsOzoneSafelinkDefsReasonType.js';
 
 /**
- * Input for creating a URL safety rule
+ * An active URL safety rule
  */
 export interface ToolsOzoneSafelinkDefsUrlRule {
   $type?: 'tools.ozone.safelink.defs#urlRule';
@@ -18,6 +18,8 @@ export interface ToolsOzoneSafelinkDefsUrlRule {
   pattern: ToolsOzoneSafelinkDefsPatternType;
   action: ToolsOzoneSafelinkDefsActionType;
   reason: ToolsOzoneSafelinkDefsReasonType;
+  /** Source of the rule */
+  source?: string;
   /** Optional comment about the decision */
   comment?: string;
   /** DID of the user added the rule. */

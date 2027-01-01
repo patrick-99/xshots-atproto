@@ -36,6 +36,7 @@ import {
   appBskyFeedGetLikes,
   appBskyFeedGetListFeed,
   appBskyFeedGetPostThread,
+  appBskyFeedGetPostVersions,
   appBskyFeedGetPosts,
   appBskyFeedGetQuotes,
   appBskyFeedGetRepostedBy,
@@ -69,6 +70,7 @@ import {
   appBskyGraphUnmuteActorList,
   appBskyGraphUnmuteThread,
   appBskyLabelerGetServices,
+  appBskyNotificationGetGroupedNotifications,
   appBskyNotificationGetPreferences,
   appBskyNotificationGetUnreadCount,
   appBskyNotificationListActivitySubscriptions,
@@ -80,6 +82,10 @@ import {
   appBskyNotificationUnregisterPush,
   appBskyNotificationUpdateSeen,
   appBskyUnspeccedGetAgeAssuranceState,
+  appBskyUnspeccedGetAtmosphereApps,
+  appBskyUnspeccedGetAtmosphereExploreArticleRecommendations,
+  appBskyUnspeccedGetAtmosphereExploreTab,
+  appBskyUnspeccedGetAtmosphereTimelineV2,
   appBskyUnspeccedGetConfig,
   appBskyUnspeccedGetOnboardingSuggestedStarterPacks,
   appBskyUnspeccedGetOnboardingSuggestedStarterPacksSkeleton,
@@ -109,8 +115,13 @@ import {
   appBskyUnspeccedSearchActorsSkeleton,
   appBskyUnspeccedSearchPostsSkeleton,
   appBskyUnspeccedSearchStarterPacksSkeleton,
+  appBskyVideoAbortUpload,
+  appBskyVideoFinishUpload,
   appBskyVideoGetJobStatus,
   appBskyVideoGetUploadLimits,
+  appBskyVideoGetUploadStatus,
+  appBskyVideoStartUpload,
+  appBskyVideoUploadPart,
   appBskyVideoUploadVideo,
   chatBskyActorDeleteAccount,
   chatBskyActorExportAccountData,
@@ -187,6 +198,10 @@ import {
   comAtprotoIdentityUpdateHandle,
   comAtprotoLabelQueryLabels,
   comAtprotoLexiconResolveLexicon,
+  comAtprotoManagedspaceCheckAccess,
+  comAtprotoMemberspaceListMembers,
+  comAtprotoMemberspacePutMembers,
+  comAtprotoMemberspaceRemoveMembers,
   comAtprotoModerationCreateReport,
   comAtprotoRepoApplyWrites,
   comAtprotoRepoCreateRecord,
@@ -219,10 +234,39 @@ import {
   comAtprotoServerRequestEmailConfirmation,
   comAtprotoServerRequestEmailUpdate,
   comAtprotoServerRequestPasswordReset,
+  comAtprotoServerReserveKemKey,
   comAtprotoServerReserveSigningKey,
   comAtprotoServerResetPassword,
   comAtprotoServerRevokeAppPassword,
   comAtprotoServerUpdateEmail,
+  comAtprotoSpaceApplyWrites,
+  comAtprotoSpaceAuthorizeSpaceSync,
+  comAtprotoSpaceClearRecords,
+  comAtprotoSpaceConfirmRegistration,
+  comAtprotoSpaceCreateRecord,
+  comAtprotoSpaceCreateSpace,
+  comAtprotoSpaceDeleteRecord,
+  comAtprotoSpaceDeleteSpace,
+  comAtprotoSpaceExportSpaceMeta,
+  comAtprotoSpaceGetBlob,
+  comAtprotoSpaceGetDelegationToken,
+  comAtprotoSpaceGetLatestCommit,
+  comAtprotoSpaceGetRecord,
+  comAtprotoSpaceGetRepo,
+  comAtprotoSpaceGetSpace,
+  comAtprotoSpaceImportRepo,
+  comAtprotoSpaceImportSpaceMeta,
+  comAtprotoSpaceListBlobs,
+  comAtprotoSpaceListRecords,
+  comAtprotoSpaceListRepoOps,
+  comAtprotoSpaceListSpaces,
+  comAtprotoSpaceListWriters,
+  comAtprotoSpaceNotifyCredentialsRevoked,
+  comAtprotoSpaceNotifyRepoUpdate,
+  comAtprotoSpaceNotifySpaceUpdate,
+  comAtprotoSpacePutRecord,
+  comAtprotoSpaceRemoveWriter,
+  comAtprotoSpaceUpdateSpace,
   comAtprotoSyncGetBlob,
   comAtprotoSyncGetBlocks,
   comAtprotoSyncGetCheckout,
@@ -245,14 +289,26 @@ import {
   comAtprotoTempFetchLabels,
   comAtprotoTempRequestPhoneVerification,
   comAtprotoTempRevokeAccountCredentials,
-  internalBskyActorGetProfiles,
   toolsOzoneCommunicationCreateTemplate,
   toolsOzoneCommunicationDeleteTemplate,
   toolsOzoneCommunicationListTemplates,
   toolsOzoneCommunicationUpdateTemplate,
   toolsOzoneHostingGetAccountHistory,
+  toolsOzoneInboxAppealActionedSubject,
+  toolsOzoneInboxGetAccountStatus,
+  toolsOzoneInboxGetActionedSubject,
+  toolsOzoneInboxGetNotificationPreferences,
+  toolsOzoneInboxGetReport,
+  toolsOzoneInboxGetUnreadCount,
+  toolsOzoneInboxListActionedSubjects,
+  toolsOzoneInboxListNotifications,
+  toolsOzoneInboxListReports,
+  toolsOzoneInboxPutNotificationPreferences,
+  toolsOzoneInboxUpdateSeen,
   toolsOzoneModerationCancelScheduledActions,
   toolsOzoneModerationEmitEvent,
+  toolsOzoneModerationEmitEvents,
+  toolsOzoneModerationGetAccountPreferences,
   toolsOzoneModerationGetAccountTimeline,
   toolsOzoneModerationGetEvent,
   toolsOzoneModerationGetRecord,
@@ -275,14 +331,18 @@ import {
   toolsOzoneQueueUnassignModerator,
   toolsOzoneQueueUpdateQueue,
   toolsOzoneReportAssignModerator,
+  toolsOzoneReportCloseReport,
+  toolsOzoneReportCloseReports,
   toolsOzoneReportCreateActivity,
   toolsOzoneReportGetAssignments,
   toolsOzoneReportGetHistoricalStats,
   toolsOzoneReportGetLatestReport,
   toolsOzoneReportGetLiveStats,
   toolsOzoneReportGetReport,
+  toolsOzoneReportGetStatGroupDetails,
   toolsOzoneReportListActivities,
   toolsOzoneReportQueryActivities,
+  toolsOzoneReportQueryModeratorActivity,
   toolsOzoneReportQueryReports,
   toolsOzoneReportReassignQueue,
   toolsOzoneReportRefreshStats,
@@ -291,7 +351,9 @@ import {
   toolsOzoneSafelinkQueryEvents,
   toolsOzoneSafelinkQueryRules,
   toolsOzoneSafelinkRemoveRule,
+  toolsOzoneSafelinkSyncSource,
   toolsOzoneSafelinkUpdateRule,
+  toolsOzoneServerGetCapabilities,
   toolsOzoneServerGetConfig,
   toolsOzoneSetAddValues,
   toolsOzoneSetDeleteSet,
@@ -308,6 +370,7 @@ import {
   toolsOzoneTeamAddMember,
   toolsOzoneTeamDeleteMember,
   toolsOzoneTeamListMembers,
+  toolsOzoneTeamListOnlineMembers,
   toolsOzoneTeamUpdateMember,
   toolsOzoneVerificationGrantVerifications,
   toolsOzoneVerificationListVerifications,
@@ -685,6 +748,16 @@ export const handlers = {
         params as Parameters<typeof appBskyFeedGetPostThread>[0],
         requestOptions as Parameters<typeof appBskyFeedGetPostThread>[1],
       ),
+  "app.bsky.feed.getPostVersions":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      appBskyFeedGetPostVersions(
+        params as Parameters<typeof appBskyFeedGetPostVersions>[0],
+        requestOptions as Parameters<typeof appBskyFeedGetPostVersions>[1],
+      ),
   "app.bsky.feed.getPosts":
     async (
       params,
@@ -1015,6 +1088,16 @@ export const handlers = {
         params as Parameters<typeof appBskyLabelerGetServices>[0],
         requestOptions as Parameters<typeof appBskyLabelerGetServices>[1],
       ),
+  "app.bsky.notification.getGroupedNotifications":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      appBskyNotificationGetGroupedNotifications(
+        params as Parameters<typeof appBskyNotificationGetGroupedNotifications>[0],
+        requestOptions as Parameters<typeof appBskyNotificationGetGroupedNotifications>[1],
+      ),
   "app.bsky.notification.getPreferences":
     async (
       _params,
@@ -1122,6 +1205,46 @@ export const handlers = {
     ) =>
       appBskyUnspeccedGetAgeAssuranceState(
         requestOptions as Parameters<typeof appBskyUnspeccedGetAgeAssuranceState>[0],
+      ),
+  "app.bsky.unspecced.getAtmosphereApps":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      appBskyUnspeccedGetAtmosphereApps(
+        params as Parameters<typeof appBskyUnspeccedGetAtmosphereApps>[0],
+        requestOptions as Parameters<typeof appBskyUnspeccedGetAtmosphereApps>[1],
+      ),
+  "app.bsky.unspecced.getAtmosphereExploreArticleRecommendations":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      appBskyUnspeccedGetAtmosphereExploreArticleRecommendations(
+        params as Parameters<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>[0],
+        requestOptions as Parameters<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>[1],
+      ),
+  "app.bsky.unspecced.getAtmosphereExploreTab":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      appBskyUnspeccedGetAtmosphereExploreTab(
+        params as Parameters<typeof appBskyUnspeccedGetAtmosphereExploreTab>[0],
+        requestOptions as Parameters<typeof appBskyUnspeccedGetAtmosphereExploreTab>[1],
+      ),
+  "app.bsky.unspecced.getAtmosphereTimelineV2":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      appBskyUnspeccedGetAtmosphereTimelineV2(
+        params as Parameters<typeof appBskyUnspeccedGetAtmosphereTimelineV2>[0],
+        requestOptions as Parameters<typeof appBskyUnspeccedGetAtmosphereTimelineV2>[1],
       ),
   "app.bsky.unspecced.getConfig":
     async (
@@ -1411,6 +1534,26 @@ export const handlers = {
         params as Parameters<typeof appBskyUnspeccedSearchStarterPacksSkeleton>[0],
         requestOptions as Parameters<typeof appBskyUnspeccedSearchStarterPacksSkeleton>[1],
       ),
+  "app.bsky.video.abortUpload":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      appBskyVideoAbortUpload(
+        input as Parameters<typeof appBskyVideoAbortUpload>[0],
+        requestOptions as Parameters<typeof appBskyVideoAbortUpload>[1],
+      ),
+  "app.bsky.video.finishUpload":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      appBskyVideoFinishUpload(
+        input as Parameters<typeof appBskyVideoFinishUpload>[0],
+        requestOptions as Parameters<typeof appBskyVideoFinishUpload>[1],
+      ),
   "app.bsky.video.getJobStatus":
     async (
       params,
@@ -1429,6 +1572,36 @@ export const handlers = {
     ) =>
       appBskyVideoGetUploadLimits(
         requestOptions as Parameters<typeof appBskyVideoGetUploadLimits>[0],
+      ),
+  "app.bsky.video.getUploadStatus":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      appBskyVideoGetUploadStatus(
+        params as Parameters<typeof appBskyVideoGetUploadStatus>[0],
+        requestOptions as Parameters<typeof appBskyVideoGetUploadStatus>[1],
+      ),
+  "app.bsky.video.startUpload":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      appBskyVideoStartUpload(
+        input as Parameters<typeof appBskyVideoStartUpload>[0],
+        requestOptions as Parameters<typeof appBskyVideoStartUpload>[1],
+      ),
+  "app.bsky.video.uploadPart":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      appBskyVideoUploadPart(
+        input as Parameters<typeof appBskyVideoUploadPart>[0],
+        requestOptions as Parameters<typeof appBskyVideoUploadPart>[1],
       ),
   "app.bsky.video.uploadVideo":
     async (
@@ -2184,6 +2357,46 @@ export const handlers = {
         params as Parameters<typeof comAtprotoLexiconResolveLexicon>[0],
         requestOptions as Parameters<typeof comAtprotoLexiconResolveLexicon>[1],
       ),
+  "com.atproto.managedspace.checkAccess":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoManagedspaceCheckAccess(
+        params as Parameters<typeof comAtprotoManagedspaceCheckAccess>[0],
+        requestOptions as Parameters<typeof comAtprotoManagedspaceCheckAccess>[1],
+      ),
+  "com.atproto.memberspace.listMembers":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoMemberspaceListMembers(
+        params as Parameters<typeof comAtprotoMemberspaceListMembers>[0],
+        requestOptions as Parameters<typeof comAtprotoMemberspaceListMembers>[1],
+      ),
+  "com.atproto.memberspace.putMembers":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoMemberspacePutMembers(
+        input as Parameters<typeof comAtprotoMemberspacePutMembers>[0],
+        requestOptions as Parameters<typeof comAtprotoMemberspacePutMembers>[1],
+      ),
+  "com.atproto.memberspace.removeMembers":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoMemberspaceRemoveMembers(
+        input as Parameters<typeof comAtprotoMemberspaceRemoveMembers>[0],
+        requestOptions as Parameters<typeof comAtprotoMemberspaceRemoveMembers>[1],
+      ),
   "com.atproto.moderation.createReport":
     async (
       _params,
@@ -2494,6 +2707,16 @@ export const handlers = {
         input as Parameters<typeof comAtprotoServerRequestPasswordReset>[0],
         requestOptions as Parameters<typeof comAtprotoServerRequestPasswordReset>[1],
       ),
+  "com.atproto.server.reserveKemKey":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoServerReserveKemKey(
+        input as Parameters<typeof comAtprotoServerReserveKemKey>[0],
+        requestOptions as Parameters<typeof comAtprotoServerReserveKemKey>[1],
+      ),
   "com.atproto.server.reserveSigningKey":
     async (
       _params,
@@ -2533,6 +2756,286 @@ export const handlers = {
       comAtprotoServerUpdateEmail(
         input as Parameters<typeof comAtprotoServerUpdateEmail>[0],
         requestOptions as Parameters<typeof comAtprotoServerUpdateEmail>[1],
+      ),
+  "com.atproto.space.applyWrites":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceApplyWrites(
+        input as Parameters<typeof comAtprotoSpaceApplyWrites>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceApplyWrites>[1],
+      ),
+  "com.atproto.space.authorizeSpaceSync":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceAuthorizeSpaceSync(
+        input as Parameters<typeof comAtprotoSpaceAuthorizeSpaceSync>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceAuthorizeSpaceSync>[1],
+      ),
+  "com.atproto.space.clearRecords":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceClearRecords(
+        input as Parameters<typeof comAtprotoSpaceClearRecords>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceClearRecords>[1],
+      ),
+  "com.atproto.space.confirmRegistration":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceConfirmRegistration(
+        input as Parameters<typeof comAtprotoSpaceConfirmRegistration>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceConfirmRegistration>[1],
+      ),
+  "com.atproto.space.createRecord":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceCreateRecord(
+        input as Parameters<typeof comAtprotoSpaceCreateRecord>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceCreateRecord>[1],
+      ),
+  "com.atproto.space.createSpace":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceCreateSpace(
+        input as Parameters<typeof comAtprotoSpaceCreateSpace>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceCreateSpace>[1],
+      ),
+  "com.atproto.space.deleteRecord":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceDeleteRecord(
+        input as Parameters<typeof comAtprotoSpaceDeleteRecord>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceDeleteRecord>[1],
+      ),
+  "com.atproto.space.deleteSpace":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceDeleteSpace(
+        input as Parameters<typeof comAtprotoSpaceDeleteSpace>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceDeleteSpace>[1],
+      ),
+  "com.atproto.space.exportSpaceMeta":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceExportSpaceMeta(
+        params as Parameters<typeof comAtprotoSpaceExportSpaceMeta>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceExportSpaceMeta>[1],
+      ),
+  "com.atproto.space.getBlob":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceGetBlob(
+        params as Parameters<typeof comAtprotoSpaceGetBlob>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceGetBlob>[1],
+      ),
+  "com.atproto.space.getDelegationToken":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceGetDelegationToken(
+        params as Parameters<typeof comAtprotoSpaceGetDelegationToken>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceGetDelegationToken>[1],
+      ),
+  "com.atproto.space.getLatestCommit":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceGetLatestCommit(
+        params as Parameters<typeof comAtprotoSpaceGetLatestCommit>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceGetLatestCommit>[1],
+      ),
+  "com.atproto.space.getRecord":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceGetRecord(
+        params as Parameters<typeof comAtprotoSpaceGetRecord>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceGetRecord>[1],
+      ),
+  "com.atproto.space.getRepo":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceGetRepo(
+        params as Parameters<typeof comAtprotoSpaceGetRepo>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceGetRepo>[1],
+      ),
+  "com.atproto.space.getSpace":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceGetSpace(
+        params as Parameters<typeof comAtprotoSpaceGetSpace>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceGetSpace>[1],
+      ),
+  "com.atproto.space.importRepo":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceImportRepo(
+        input as Parameters<typeof comAtprotoSpaceImportRepo>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceImportRepo>[1],
+      ),
+  "com.atproto.space.importSpaceMeta":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceImportSpaceMeta(
+        input as Parameters<typeof comAtprotoSpaceImportSpaceMeta>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceImportSpaceMeta>[1],
+      ),
+  "com.atproto.space.listBlobs":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceListBlobs(
+        params as Parameters<typeof comAtprotoSpaceListBlobs>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceListBlobs>[1],
+      ),
+  "com.atproto.space.listRecords":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceListRecords(
+        params as Parameters<typeof comAtprotoSpaceListRecords>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceListRecords>[1],
+      ),
+  "com.atproto.space.listRepoOps":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceListRepoOps(
+        params as Parameters<typeof comAtprotoSpaceListRepoOps>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceListRepoOps>[1],
+      ),
+  "com.atproto.space.listSpaces":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceListSpaces(
+        params as Parameters<typeof comAtprotoSpaceListSpaces>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceListSpaces>[1],
+      ),
+  "com.atproto.space.listWriters":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceListWriters(
+        params as Parameters<typeof comAtprotoSpaceListWriters>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceListWriters>[1],
+      ),
+  "com.atproto.space.notifyCredentialsRevoked":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceNotifyCredentialsRevoked(
+        input as Parameters<typeof comAtprotoSpaceNotifyCredentialsRevoked>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceNotifyCredentialsRevoked>[1],
+      ),
+  "com.atproto.space.notifyRepoUpdate":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceNotifyRepoUpdate(
+        input as Parameters<typeof comAtprotoSpaceNotifyRepoUpdate>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceNotifyRepoUpdate>[1],
+      ),
+  "com.atproto.space.notifySpaceUpdate":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceNotifySpaceUpdate(
+        input as Parameters<typeof comAtprotoSpaceNotifySpaceUpdate>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceNotifySpaceUpdate>[1],
+      ),
+  "com.atproto.space.putRecord":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpacePutRecord(
+        input as Parameters<typeof comAtprotoSpacePutRecord>[0],
+        requestOptions as Parameters<typeof comAtprotoSpacePutRecord>[1],
+      ),
+  "com.atproto.space.removeWriter":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceRemoveWriter(
+        input as Parameters<typeof comAtprotoSpaceRemoveWriter>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceRemoveWriter>[1],
+      ),
+  "com.atproto.space.updateSpace":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      comAtprotoSpaceUpdateSpace(
+        input as Parameters<typeof comAtprotoSpaceUpdateSpace>[0],
+        requestOptions as Parameters<typeof comAtprotoSpaceUpdateSpace>[1],
       ),
   "com.atproto.sync.getBlob":
     async (
@@ -2753,16 +3256,6 @@ export const handlers = {
         input as Parameters<typeof comAtprotoTempRevokeAccountCredentials>[0],
         requestOptions as Parameters<typeof comAtprotoTempRevokeAccountCredentials>[1],
       ),
-  "internal.bsky.actor.getProfiles":
-    async (
-      params,
-      _input,
-      requestOptions,
-    ) =>
-      internalBskyActorGetProfiles(
-        params as Parameters<typeof internalBskyActorGetProfiles>[0],
-        requestOptions as Parameters<typeof internalBskyActorGetProfiles>[1],
-      ),
   "tools.ozone.communication.createTemplate":
     async (
       _params,
@@ -2812,6 +3305,116 @@ export const handlers = {
         params as Parameters<typeof toolsOzoneHostingGetAccountHistory>[0],
         requestOptions as Parameters<typeof toolsOzoneHostingGetAccountHistory>[1],
       ),
+  "tools.ozone.inbox.appealActionedSubject":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxAppealActionedSubject(
+        input as Parameters<typeof toolsOzoneInboxAppealActionedSubject>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxAppealActionedSubject>[1],
+      ),
+  "tools.ozone.inbox.getAccountStatus":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxGetAccountStatus(
+        params as Parameters<typeof toolsOzoneInboxGetAccountStatus>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxGetAccountStatus>[1],
+      ),
+  "tools.ozone.inbox.getActionedSubject":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxGetActionedSubject(
+        params as Parameters<typeof toolsOzoneInboxGetActionedSubject>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxGetActionedSubject>[1],
+      ),
+  "tools.ozone.inbox.getNotificationPreferences":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxGetNotificationPreferences(
+        params as Parameters<typeof toolsOzoneInboxGetNotificationPreferences>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxGetNotificationPreferences>[1],
+      ),
+  "tools.ozone.inbox.getReport":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxGetReport(
+        params as Parameters<typeof toolsOzoneInboxGetReport>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxGetReport>[1],
+      ),
+  "tools.ozone.inbox.getUnreadCount":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxGetUnreadCount(
+        params as Parameters<typeof toolsOzoneInboxGetUnreadCount>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxGetUnreadCount>[1],
+      ),
+  "tools.ozone.inbox.listActionedSubjects":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxListActionedSubjects(
+        params as Parameters<typeof toolsOzoneInboxListActionedSubjects>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxListActionedSubjects>[1],
+      ),
+  "tools.ozone.inbox.listNotifications":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxListNotifications(
+        params as Parameters<typeof toolsOzoneInboxListNotifications>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxListNotifications>[1],
+      ),
+  "tools.ozone.inbox.listReports":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxListReports(
+        params as Parameters<typeof toolsOzoneInboxListReports>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxListReports>[1],
+      ),
+  "tools.ozone.inbox.putNotificationPreferences":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxPutNotificationPreferences(
+        input as Parameters<typeof toolsOzoneInboxPutNotificationPreferences>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxPutNotificationPreferences>[1],
+      ),
+  "tools.ozone.inbox.updateSeen":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      toolsOzoneInboxUpdateSeen(
+        input as Parameters<typeof toolsOzoneInboxUpdateSeen>[0],
+        requestOptions as Parameters<typeof toolsOzoneInboxUpdateSeen>[1],
+      ),
   "tools.ozone.moderation.cancelScheduledActions":
     async (
       _params,
@@ -2831,6 +3434,26 @@ export const handlers = {
       toolsOzoneModerationEmitEvent(
         input as Parameters<typeof toolsOzoneModerationEmitEvent>[0],
         requestOptions as Parameters<typeof toolsOzoneModerationEmitEvent>[1],
+      ),
+  "tools.ozone.moderation.emitEvents":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      toolsOzoneModerationEmitEvents(
+        input as Parameters<typeof toolsOzoneModerationEmitEvents>[0],
+        requestOptions as Parameters<typeof toolsOzoneModerationEmitEvents>[1],
+      ),
+  "tools.ozone.moderation.getAccountPreferences":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneModerationGetAccountPreferences(
+        params as Parameters<typeof toolsOzoneModerationGetAccountPreferences>[0],
+        requestOptions as Parameters<typeof toolsOzoneModerationGetAccountPreferences>[1],
       ),
   "tools.ozone.moderation.getAccountTimeline":
     async (
@@ -3052,6 +3675,26 @@ export const handlers = {
         input as Parameters<typeof toolsOzoneReportAssignModerator>[0],
         requestOptions as Parameters<typeof toolsOzoneReportAssignModerator>[1],
       ),
+  "tools.ozone.report.closeReport":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      toolsOzoneReportCloseReport(
+        input as Parameters<typeof toolsOzoneReportCloseReport>[0],
+        requestOptions as Parameters<typeof toolsOzoneReportCloseReport>[1],
+      ),
+  "tools.ozone.report.closeReports":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      toolsOzoneReportCloseReports(
+        input as Parameters<typeof toolsOzoneReportCloseReports>[0],
+        requestOptions as Parameters<typeof toolsOzoneReportCloseReports>[1],
+      ),
   "tools.ozone.report.createActivity":
     async (
       _params,
@@ -3111,6 +3754,16 @@ export const handlers = {
         params as Parameters<typeof toolsOzoneReportGetReport>[0],
         requestOptions as Parameters<typeof toolsOzoneReportGetReport>[1],
       ),
+  "tools.ozone.report.getStatGroupDetails":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneReportGetStatGroupDetails(
+        params as Parameters<typeof toolsOzoneReportGetStatGroupDetails>[0],
+        requestOptions as Parameters<typeof toolsOzoneReportGetStatGroupDetails>[1],
+      ),
   "tools.ozone.report.listActivities":
     async (
       params,
@@ -3130,6 +3783,16 @@ export const handlers = {
       toolsOzoneReportQueryActivities(
         params as Parameters<typeof toolsOzoneReportQueryActivities>[0],
         requestOptions as Parameters<typeof toolsOzoneReportQueryActivities>[1],
+      ),
+  "tools.ozone.report.queryModeratorActivity":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneReportQueryModeratorActivity(
+        params as Parameters<typeof toolsOzoneReportQueryModeratorActivity>[0],
+        requestOptions as Parameters<typeof toolsOzoneReportQueryModeratorActivity>[1],
       ),
   "tools.ozone.report.queryReports":
     async (
@@ -3211,6 +3874,16 @@ export const handlers = {
         input as Parameters<typeof toolsOzoneSafelinkRemoveRule>[0],
         requestOptions as Parameters<typeof toolsOzoneSafelinkRemoveRule>[1],
       ),
+  "tools.ozone.safelink.syncSource":
+    async (
+      _params,
+      input,
+      requestOptions,
+    ) =>
+      toolsOzoneSafelinkSyncSource(
+        input as Parameters<typeof toolsOzoneSafelinkSyncSource>[0],
+        requestOptions as Parameters<typeof toolsOzoneSafelinkSyncSource>[1],
+      ),
   "tools.ozone.safelink.updateRule":
     async (
       _params,
@@ -3220,6 +3893,15 @@ export const handlers = {
       toolsOzoneSafelinkUpdateRule(
         input as Parameters<typeof toolsOzoneSafelinkUpdateRule>[0],
         requestOptions as Parameters<typeof toolsOzoneSafelinkUpdateRule>[1],
+      ),
+  "tools.ozone.server.getCapabilities":
+    async (
+      _params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneServerGetCapabilities(
+        requestOptions as Parameters<typeof toolsOzoneServerGetCapabilities>[0],
       ),
   "tools.ozone.server.getConfig":
     async (
@@ -3379,6 +4061,16 @@ export const handlers = {
       toolsOzoneTeamListMembers(
         params as Parameters<typeof toolsOzoneTeamListMembers>[0],
         requestOptions as Parameters<typeof toolsOzoneTeamListMembers>[1],
+      ),
+  "tools.ozone.team.listOnlineMembers":
+    async (
+      params,
+      _input,
+      requestOptions,
+    ) =>
+      toolsOzoneTeamListOnlineMembers(
+        params as Parameters<typeof toolsOzoneTeamListOnlineMembers>[0],
+        requestOptions as Parameters<typeof toolsOzoneTeamListOnlineMembers>[1],
       ),
   "tools.ozone.team.updateMember":
     async (

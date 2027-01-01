@@ -4,6 +4,7 @@ import {
   byteIterableToStream,
   coalesceByteStream,
 } from '@atproto/common'
+import type { DidString } from '@atproto/lex-schema'
 import { InvalidRequestError, type Server } from '@atproto/xrpc-server'
 import {
   RepoRootNotFoundError,
@@ -53,15 +54,17 @@ export default function (server: Server, ctx: AppContext) {
 
 export const getCarStream = async (
   ctx: AppContext,
-  did: string,
+  did: DidString,
   since?: string,
 ): Promise<stream.Readable> => {
+  // @TODO *not* using "await using" so that we can manually control when the DB
+  // is closed. This should be implemented using an AsyncDisposableStack.
   const actorDb = await ctx.actorStore.openDb(did)
   try {
     const storage = new SqlRepoReader(actorDb)
     const carIter = await storage.getCarStream(since)
     const carStream = byteIterableToStream(carIter)
-    const closeDb = () => actorDb.close()
+    const closeDb = () => void actorDb.close()
     carStream.on('error', closeDb)
     carStream.on('close', closeDb)
     return carStream

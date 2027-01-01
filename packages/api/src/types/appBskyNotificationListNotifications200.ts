@@ -9,6 +9,7 @@ import type { AppBskyNotificationListNotificationsNotification } from './appBsky
 export type AppBskyNotificationListNotifications200 = {
   cursor?: string;
   notifications: AppBskyNotificationListNotificationsNotification[];
+  /** Deprecated: this field is no longer populated. */
   priority?: boolean;
   seenAt?: string;
 };

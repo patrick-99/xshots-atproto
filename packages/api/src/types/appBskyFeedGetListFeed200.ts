@@ -8,5 +8,7 @@ import type { AppBskyFeedDefsFeedViewPost } from './appBskyFeedDefsFeedViewPost.
 
 export type AppBskyFeedGetListFeed200 = {
   cursor?: string;
+  /** Cursor identifying the newest item in this page. Pass it as since on a later request to fetch only newer content. */
+  startCursor?: string;
   feed: AppBskyFeedDefsFeedViewPost[];
 };

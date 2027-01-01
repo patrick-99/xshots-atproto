@@ -7,4 +7,6 @@
 
 export type AppBskyUnspeccedGetSuggestedFeedsSkeleton200 = {
   feeds: string[];
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string;
 };

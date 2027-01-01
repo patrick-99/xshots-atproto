@@ -23,7 +23,7 @@ if (firstExport === -1) throw new Error(`${file}: no type re-export found`)
 code =
   code.slice(0, firstExport) +
   `import { OrvalClient } from '../orval-client.js'
-import { buildBaseUrl } from '../agent.js'
+import { buildBaseUrl } from '../build-base-url.js'
 ` +
   code.slice(firstExport)
 

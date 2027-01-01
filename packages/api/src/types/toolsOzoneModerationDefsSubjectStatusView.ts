@@ -4,9 +4,7 @@
  * Generated API
  * OpenAPI spec version: 0.0.1
  */
-import type { ToolsOzoneModerationDefsAccountStats } from './toolsOzoneModerationDefsAccountStats.js';
 import type { ToolsOzoneModerationDefsAccountStrike } from './toolsOzoneModerationDefsAccountStrike.js';
-import type { ToolsOzoneModerationDefsRecordsStats } from './toolsOzoneModerationDefsRecordsStats.js';
 import type { ToolsOzoneModerationDefsSubjectReviewState } from './toolsOzoneModerationDefsSubjectReviewState.js';
 import type { ToolsOzoneModerationDefsSubjectStatusViewHosting } from './toolsOzoneModerationDefsSubjectStatusViewHosting.js';
 import type { ToolsOzoneModerationDefsSubjectStatusViewSubject } from './toolsOzoneModerationDefsSubjectStatusViewSubject.js';
@@ -43,10 +41,6 @@ export interface ToolsOzoneModerationDefsSubjectStatusView {
   appealed?: boolean;
   suspendUntil?: string;
   tags?: string[];
-  /** Statistics related to the account subject */
-  accountStats?: ToolsOzoneModerationDefsAccountStats;
-  /** Statistics related to the record subjects authored by the subject's account */
-  recordsStats?: ToolsOzoneModerationDefsRecordsStats;
   /** Strike information for the account (account-level only) */
   accountStrike?: ToolsOzoneModerationDefsAccountStrike;
   /** Current age assurance state of the subject. */

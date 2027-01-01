@@ -106,6 +106,9 @@ import type {
   AppBskyFeedGetPostThread200,
   AppBskyFeedGetPostThreadDefault,
   AppBskyFeedGetPostThreadParams,
+  AppBskyFeedGetPostVersions200,
+  AppBskyFeedGetPostVersionsDefault,
+  AppBskyFeedGetPostVersionsParams,
   AppBskyFeedGetPosts200,
   AppBskyFeedGetPostsParams,
   AppBskyFeedGetQuotes200,
@@ -169,6 +172,8 @@ import type {
   AppBskyGraphUnmuteThreadBody,
   AppBskyLabelerGetServices200,
   AppBskyLabelerGetServicesParams,
+  AppBskyNotificationGetGroupedNotifications200,
+  AppBskyNotificationGetGroupedNotificationsParams,
   AppBskyNotificationGetPreferences200,
   AppBskyNotificationGetUnreadCount200,
   AppBskyNotificationGetUnreadCountParams,
@@ -185,6 +190,14 @@ import type {
   AppBskyNotificationUnregisterPushBody,
   AppBskyNotificationUpdateSeenBody,
   AppBskyUnspeccedDefsAgeAssuranceState,
+  AppBskyUnspeccedGetAtmosphereApps200,
+  AppBskyUnspeccedGetAtmosphereAppsParams,
+  AppBskyUnspeccedGetAtmosphereExploreArticleRecommendations200,
+  AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams,
+  AppBskyUnspeccedGetAtmosphereExploreTab200,
+  AppBskyUnspeccedGetAtmosphereExploreTabParams,
+  AppBskyUnspeccedGetAtmosphereTimelineV2200,
+  AppBskyUnspeccedGetAtmosphereTimelineV2Params,
   AppBskyUnspeccedGetConfig200,
   AppBskyUnspeccedGetOnboardingSuggestedStarterPacks200,
   AppBskyUnspeccedGetOnboardingSuggestedStarterPacksParams,
@@ -244,9 +257,24 @@ import type {
   AppBskyUnspeccedSearchStarterPacksSkeleton200,
   AppBskyUnspeccedSearchStarterPacksSkeletonDefault,
   AppBskyUnspeccedSearchStarterPacksSkeletonParams,
+  AppBskyVideoAbortUpload200,
+  AppBskyVideoAbortUploadBody,
+  AppBskyVideoAbortUploadDefault,
+  AppBskyVideoFinishUpload200,
+  AppBskyVideoFinishUploadBody,
+  AppBskyVideoFinishUploadDefault,
   AppBskyVideoGetJobStatus200,
   AppBskyVideoGetJobStatusParams,
   AppBskyVideoGetUploadLimits200,
+  AppBskyVideoGetUploadStatus200,
+  AppBskyVideoGetUploadStatusDefault,
+  AppBskyVideoGetUploadStatusParams,
+  AppBskyVideoStartUpload200,
+  AppBskyVideoStartUploadBody,
+  AppBskyVideoStartUploadDefault,
+  AppBskyVideoUploadPart200,
+  AppBskyVideoUploadPartDefault,
+  AppBskyVideoUploadPartParams,
   AppBskyVideoUploadVideo200,
   ChatBskyActorDeleteAccount200,
   ChatBskyActorGetStatus200,
@@ -415,6 +443,15 @@ import type {
   ComAtprotoLexiconResolveLexicon200,
   ComAtprotoLexiconResolveLexiconDefault,
   ComAtprotoLexiconResolveLexiconParams,
+  ComAtprotoManagedspaceCheckAccess200,
+  ComAtprotoManagedspaceCheckAccessParams,
+  ComAtprotoMemberspaceListMembers200,
+  ComAtprotoMemberspaceListMembersDefault,
+  ComAtprotoMemberspaceListMembersParams,
+  ComAtprotoMemberspacePutMembersBody,
+  ComAtprotoMemberspacePutMembersDefault,
+  ComAtprotoMemberspaceRemoveMembersBody,
+  ComAtprotoMemberspaceRemoveMembersDefault,
   ComAtprotoModerationCreateReport200,
   ComAtprotoModerationCreateReportBody,
   ComAtprotoRepoApplyWrites200,
@@ -473,6 +510,8 @@ import type {
   ComAtprotoServerRefreshSessionDefault,
   ComAtprotoServerRequestEmailUpdate200,
   ComAtprotoServerRequestPasswordResetBody,
+  ComAtprotoServerReserveKemKey200,
+  ComAtprotoServerReserveKemKeyBody,
   ComAtprotoServerReserveSigningKey200,
   ComAtprotoServerReserveSigningKeyBody,
   ComAtprotoServerResetPasswordBody,
@@ -480,6 +519,72 @@ import type {
   ComAtprotoServerRevokeAppPasswordBody,
   ComAtprotoServerUpdateEmailBody,
   ComAtprotoServerUpdateEmailDefault,
+  ComAtprotoSpaceApplyWrites200,
+  ComAtprotoSpaceApplyWritesBody,
+  ComAtprotoSpaceApplyWritesDefault,
+  ComAtprotoSpaceAuthorizeSpaceSync200,
+  ComAtprotoSpaceAuthorizeSpaceSyncBody,
+  ComAtprotoSpaceAuthorizeSpaceSyncDefault,
+  ComAtprotoSpaceClearRecords200,
+  ComAtprotoSpaceClearRecordsBody,
+  ComAtprotoSpaceConfirmRegistration200,
+  ComAtprotoSpaceConfirmRegistrationBody,
+  ComAtprotoSpaceCreateRecord200,
+  ComAtprotoSpaceCreateRecordBody,
+  ComAtprotoSpaceCreateRecordDefault,
+  ComAtprotoSpaceCreateSpace200,
+  ComAtprotoSpaceCreateSpaceBody,
+  ComAtprotoSpaceCreateSpaceDefault,
+  ComAtprotoSpaceDeleteRecord200,
+  ComAtprotoSpaceDeleteRecordBody,
+  ComAtprotoSpaceDeleteRecordDefault,
+  ComAtprotoSpaceDeleteSpaceBody,
+  ComAtprotoSpaceDeleteSpaceDefault,
+  ComAtprotoSpaceExportSpaceMetaDefault,
+  ComAtprotoSpaceExportSpaceMetaParams,
+  ComAtprotoSpaceGetBlobDefault,
+  ComAtprotoSpaceGetBlobParams,
+  ComAtprotoSpaceGetDelegationToken200,
+  ComAtprotoSpaceGetDelegationTokenParams,
+  ComAtprotoSpaceGetLatestCommit200,
+  ComAtprotoSpaceGetLatestCommitDefault,
+  ComAtprotoSpaceGetLatestCommitParams,
+  ComAtprotoSpaceGetRecord200,
+  ComAtprotoSpaceGetRecordDefault,
+  ComAtprotoSpaceGetRecordParams,
+  ComAtprotoSpaceGetRepoDefault,
+  ComAtprotoSpaceGetRepoParams,
+  ComAtprotoSpaceGetSpace200,
+  ComAtprotoSpaceGetSpaceDefault,
+  ComAtprotoSpaceGetSpaceParams,
+  ComAtprotoSpaceImportRepoDefault,
+  ComAtprotoSpaceImportSpaceMetaDefault,
+  ComAtprotoSpaceListBlobs200,
+  ComAtprotoSpaceListBlobsDefault,
+  ComAtprotoSpaceListBlobsParams,
+  ComAtprotoSpaceListRecords200,
+  ComAtprotoSpaceListRecordsDefault,
+  ComAtprotoSpaceListRecordsParams,
+  ComAtprotoSpaceListRepoOps200,
+  ComAtprotoSpaceListRepoOpsDefault,
+  ComAtprotoSpaceListRepoOpsParams,
+  ComAtprotoSpaceListSpaces200,
+  ComAtprotoSpaceListSpacesDefault,
+  ComAtprotoSpaceListSpacesParams,
+  ComAtprotoSpaceListWriters200,
+  ComAtprotoSpaceListWritersDefault,
+  ComAtprotoSpaceListWritersParams,
+  ComAtprotoSpaceNotifyCredentialsRevokedBody,
+  ComAtprotoSpaceNotifyRepoUpdateBody,
+  ComAtprotoSpaceNotifyRepoUpdateDefault,
+  ComAtprotoSpaceNotifySpaceUpdateBody,
+  ComAtprotoSpacePutRecord200,
+  ComAtprotoSpacePutRecordBody,
+  ComAtprotoSpacePutRecordDefault,
+  ComAtprotoSpaceRemoveWriterBody,
+  ComAtprotoSpaceRemoveWriterDefault,
+  ComAtprotoSpaceUpdateSpaceBody,
+  ComAtprotoSpaceUpdateSpaceDefault,
   ComAtprotoSyncGetBlobDefault,
   ComAtprotoSyncGetBlobParams,
   ComAtprotoSyncGetBlocksDefault,
@@ -526,8 +631,6 @@ import type {
   ComAtprotoTempFetchLabelsParams,
   ComAtprotoTempRequestPhoneVerificationBody,
   ComAtprotoTempRevokeAccountCredentialsBody,
-  InternalBskyActorGetProfiles200,
-  InternalBskyActorGetProfilesParams,
   ToolsOzoneCommunicationCreateTemplateBody,
   ToolsOzoneCommunicationCreateTemplateDefault,
   ToolsOzoneCommunicationDefsTemplateView,
@@ -537,6 +640,31 @@ import type {
   ToolsOzoneCommunicationUpdateTemplateDefault,
   ToolsOzoneHostingGetAccountHistory200,
   ToolsOzoneHostingGetAccountHistoryParams,
+  ToolsOzoneInboxAppealActionedSubjectBody,
+  ToolsOzoneInboxAppealActionedSubjectDefault,
+  ToolsOzoneInboxDefsSubjectView,
+  ToolsOzoneInboxDefsSubjectViewDetail,
+  ToolsOzoneInboxGetAccountStatus200,
+  ToolsOzoneInboxGetAccountStatusParams,
+  ToolsOzoneInboxGetActionedSubjectDefault,
+  ToolsOzoneInboxGetActionedSubjectParams,
+  ToolsOzoneInboxGetNotificationPreferences200,
+  ToolsOzoneInboxGetNotificationPreferencesParams,
+  ToolsOzoneInboxGetReport200,
+  ToolsOzoneInboxGetReportDefault,
+  ToolsOzoneInboxGetReportParams,
+  ToolsOzoneInboxGetUnreadCount200,
+  ToolsOzoneInboxGetUnreadCountParams,
+  ToolsOzoneInboxListActionedSubjects200,
+  ToolsOzoneInboxListActionedSubjectsParams,
+  ToolsOzoneInboxListNotifications200,
+  ToolsOzoneInboxListNotificationsParams,
+  ToolsOzoneInboxListReports200,
+  ToolsOzoneInboxListReportsParams,
+  ToolsOzoneInboxPutNotificationPreferences200,
+  ToolsOzoneInboxPutNotificationPreferencesBody,
+  ToolsOzoneInboxUpdateSeen200,
+  ToolsOzoneInboxUpdateSeenBody,
   ToolsOzoneModerationCancelScheduledActionsBody,
   ToolsOzoneModerationCancelScheduledActionsCancellationResults,
   ToolsOzoneModerationDefsModEventView,
@@ -545,6 +673,11 @@ import type {
   ToolsOzoneModerationDefsRepoViewDetail,
   ToolsOzoneModerationEmitEventBody,
   ToolsOzoneModerationEmitEventDefault,
+  ToolsOzoneModerationEmitEvents200,
+  ToolsOzoneModerationEmitEventsBody,
+  ToolsOzoneModerationEmitEventsDefault,
+  ToolsOzoneModerationGetAccountPreferences200,
+  ToolsOzoneModerationGetAccountPreferencesParams,
   ToolsOzoneModerationGetAccountTimeline200,
   ToolsOzoneModerationGetAccountTimelineDefault,
   ToolsOzoneModerationGetAccountTimelineParams,
@@ -593,6 +726,9 @@ import type {
   ToolsOzoneQueueUpdateQueueDefault,
   ToolsOzoneReportAssignModeratorBody,
   ToolsOzoneReportAssignModeratorDefault,
+  ToolsOzoneReportCloseReport200,
+  ToolsOzoneReportCloseReportBody,
+  ToolsOzoneReportCloseReportDefault,
   ToolsOzoneReportCloseReports200,
   ToolsOzoneReportCloseReportsBody,
   ToolsOzoneReportCreateActivity200,
@@ -610,10 +746,15 @@ import type {
   ToolsOzoneReportGetLiveStatsParams,
   ToolsOzoneReportGetReportDefault,
   ToolsOzoneReportGetReportParams,
+  ToolsOzoneReportGetStatGroupDetails200,
+  ToolsOzoneReportGetStatGroupDetailsDefault,
+  ToolsOzoneReportGetStatGroupDetailsParams,
   ToolsOzoneReportListActivities200,
   ToolsOzoneReportListActivitiesParams,
   ToolsOzoneReportQueryActivities200,
   ToolsOzoneReportQueryActivitiesParams,
+  ToolsOzoneReportQueryModeratorActivity200,
+  ToolsOzoneReportQueryModeratorActivityParams,
   ToolsOzoneReportQueryReports200,
   ToolsOzoneReportQueryReportsParams,
   ToolsOzoneReportReassignQueue200,
@@ -632,8 +773,11 @@ import type {
   ToolsOzoneSafelinkQueryRulesBody,
   ToolsOzoneSafelinkRemoveRuleBody,
   ToolsOzoneSafelinkRemoveRuleDefault,
+  ToolsOzoneSafelinkSyncSource200,
+  ToolsOzoneSafelinkSyncSourceBody,
   ToolsOzoneSafelinkUpdateRuleBody,
   ToolsOzoneSafelinkUpdateRuleDefault,
+  ToolsOzoneServerGetCapabilities200,
   ToolsOzoneServerGetConfig200,
   ToolsOzoneSetAddValuesBody,
   ToolsOzoneSetDefsSet,
@@ -667,6 +811,8 @@ import type {
   ToolsOzoneTeamDeleteMemberDefault,
   ToolsOzoneTeamListMembers200,
   ToolsOzoneTeamListMembersParams,
+  ToolsOzoneTeamListOnlineMembers200,
+  ToolsOzoneTeamListOnlineMembersParams,
   ToolsOzoneTeamUpdateMemberBody,
   ToolsOzoneTeamUpdateMemberDefault,
   ToolsOzoneVerificationGrantVerifications200,
@@ -3247,7 +3393,7 @@ export const getAppBskyEmbedGetEmbedExternalViewUrl = (params: AppBskyEmbedGetEm
 }
 
 /**
- * Resolve one or more AT-URIs into the data needed to render an enhanced external embed. Returns `associatedRefs` (strongRefs to embed into a post's external.associatedRefs), the raw `associatedRecords`, and a hydrated `view`. The response is empty (`{}`) when no records were resolvable, or when validation determined the resolved records don't actually back the requested URL; clients should fall back to their own link-card rendering in that case and skip writing strongRefs to the post.
+ * Resolve one AT-URI record into the data needed to render an enhanced external embed. The records are validated against the requested `url` before any view is built. When validation passes, returns `data`, `associatedRefs` (strongRefs to embed into a post's external.associatedRefs) and the raw `associatedRecords`, plus a legacy `view` for Standard.site records only. When validation fails, only `unverifiedAssociatedRefs` and `unverifiedAssociatedRecords` are returned and no view or data is built. The response is empty (`{}`) when no record URI was usable or the record could not be resolved; clients should fall back to their own link-card rendering in that case and skip writing strongRefs to the post.
  */
 export const appBskyEmbedGetEmbedExternalView = async (params: AppBskyEmbedGetEmbedExternalViewParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyEmbedGetEmbedExternalViewResponse> => {
 
@@ -4652,6 +4798,130 @@ export function useAppBskyFeedGetPostThread<TData = Awaited<ReturnType<typeof ap
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getAppBskyFeedGetPostThreadQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type appBskyFeedGetPostVersionsResponse200 = {
+  data: AppBskyFeedGetPostVersions200
+  status: 200
+}
+
+export type appBskyFeedGetPostVersionsResponseDefault = {
+  data: AppBskyFeedGetPostVersionsDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type appBskyFeedGetPostVersionsResponseSuccess = (appBskyFeedGetPostVersionsResponse200) & {
+  headers: Headers;
+};
+export type appBskyFeedGetPostVersionsResponseError = (appBskyFeedGetPostVersionsResponseDefault) & {
+  headers: Headers;
+};
+
+export type appBskyFeedGetPostVersionsResponse = (appBskyFeedGetPostVersionsResponseSuccess | appBskyFeedGetPostVersionsResponseError)
+
+export const getAppBskyFeedGetPostVersionsUrl = (params: AppBskyFeedGetPostVersionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.feed.getPostVersions?${stringifiedParams}` : `/app.bsky.feed.getPostVersions`
+}
+
+/**
+ * Get the version history of a post. Only versions the AppView accepted as valid edits are included.
+ */
+export const appBskyFeedGetPostVersions = async (params: AppBskyFeedGetPostVersionsParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyFeedGetPostVersionsResponse> => {
+
+  return agentFetch<appBskyFeedGetPostVersionsResponse>(getAppBskyFeedGetPostVersionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAppBskyFeedGetPostVersionsQueryKey = (params?: AppBskyFeedGetPostVersionsParams,) => {
+    return [
+    `/app.bsky.feed.getPostVersions`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAppBskyFeedGetPostVersionsQueryOptions = <TData = Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError = AppBskyFeedGetPostVersionsDefault>(params: AppBskyFeedGetPostVersionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAppBskyFeedGetPostVersionsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>> = ({ signal }) => appBskyFeedGetPostVersions(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AppBskyFeedGetPostVersionsQueryResult = NonNullable<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>>
+export type AppBskyFeedGetPostVersionsQueryError = AppBskyFeedGetPostVersionsDefault
+
+
+export function useAppBskyFeedGetPostVersions<TData = Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError = AppBskyFeedGetPostVersionsDefault>(
+ params: AppBskyFeedGetPostVersionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyFeedGetPostVersions<TData = Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError = AppBskyFeedGetPostVersionsDefault>(
+ params: AppBskyFeedGetPostVersionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyFeedGetPostVersions<TData = Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError = AppBskyFeedGetPostVersionsDefault>(
+ params: AppBskyFeedGetPostVersionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useAppBskyFeedGetPostVersions<TData = Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError = AppBskyFeedGetPostVersionsDefault>(
+ params: AppBskyFeedGetPostVersionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyFeedGetPostVersions>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAppBskyFeedGetPostVersionsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -8347,6 +8617,123 @@ export function useAppBskyLabelerGetServices<TData = Awaited<ReturnType<typeof a
 
 
 
+export type appBskyNotificationGetGroupedNotificationsResponse200 = {
+  data: AppBskyNotificationGetGroupedNotifications200
+  status: 200
+}
+
+export type appBskyNotificationGetGroupedNotificationsResponseSuccess = (appBskyNotificationGetGroupedNotificationsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type appBskyNotificationGetGroupedNotificationsResponse = (appBskyNotificationGetGroupedNotificationsResponseSuccess)
+
+export const getAppBskyNotificationGetGroupedNotificationsUrl = (params?: AppBskyNotificationGetGroupedNotificationsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.notification.getGroupedNotifications?${stringifiedParams}` : `/app.bsky.notification.getGroupedNotifications`
+}
+
+/**
+ * [UNSTABLE - DO NOT USE THIS ENDPOINT WHILE THIS NOTE IS HERE] Enumerate notifications for the requesting account, pre-grouped for rendering. Supersedes listNotifications. Requires auth.
+ */
+export const appBskyNotificationGetGroupedNotifications = async (params?: AppBskyNotificationGetGroupedNotificationsParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyNotificationGetGroupedNotificationsResponse> => {
+
+  return agentFetch<appBskyNotificationGetGroupedNotificationsResponse>(getAppBskyNotificationGetGroupedNotificationsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAppBskyNotificationGetGroupedNotificationsQueryKey = (params?: AppBskyNotificationGetGroupedNotificationsParams,) => {
+    return [
+    `/app.bsky.notification.getGroupedNotifications`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAppBskyNotificationGetGroupedNotificationsQueryOptions = <TData = Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError = unknown>(params?: AppBskyNotificationGetGroupedNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAppBskyNotificationGetGroupedNotificationsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>> = ({ signal }) => appBskyNotificationGetGroupedNotifications(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AppBskyNotificationGetGroupedNotificationsQueryResult = NonNullable<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>>
+export type AppBskyNotificationGetGroupedNotificationsQueryError = unknown
+
+
+export function useAppBskyNotificationGetGroupedNotifications<TData = Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError = unknown>(
+ params: undefined |  AppBskyNotificationGetGroupedNotificationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyNotificationGetGroupedNotifications<TData = Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError = unknown>(
+ params?: AppBskyNotificationGetGroupedNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyNotificationGetGroupedNotifications<TData = Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError = unknown>(
+ params?: AppBskyNotificationGetGroupedNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useAppBskyNotificationGetGroupedNotifications<TData = Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError = unknown>(
+ params?: AppBskyNotificationGetGroupedNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyNotificationGetGroupedNotifications>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAppBskyNotificationGetGroupedNotificationsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export type appBskyNotificationGetPreferencesResponse200 = {
   data: AppBskyNotificationGetPreferences200
   status: 200
@@ -9394,6 +9781,480 @@ export function useAppBskyUnspeccedGetAgeAssuranceState<TData = Awaited<ReturnTy
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getAppBskyUnspeccedGetAgeAssuranceStateQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type appBskyUnspeccedGetAtmosphereAppsResponse200 = {
+  data: AppBskyUnspeccedGetAtmosphereApps200
+  status: 200
+}
+
+export type appBskyUnspeccedGetAtmosphereAppsResponseSuccess = (appBskyUnspeccedGetAtmosphereAppsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type appBskyUnspeccedGetAtmosphereAppsResponse = (appBskyUnspeccedGetAtmosphereAppsResponseSuccess)
+
+export const getAppBskyUnspeccedGetAtmosphereAppsUrl = (params?: AppBskyUnspeccedGetAtmosphereAppsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.unspecced.getAtmosphereApps?${stringifiedParams}` : `/app.bsky.unspecced.getAtmosphereApps`
+}
+
+/**
+ * Get curated Atmosphere apps. Authentication is optional; authenticated requests include viewer-specific profile state and known followers.
+ */
+export const appBskyUnspeccedGetAtmosphereApps = async (params?: AppBskyUnspeccedGetAtmosphereAppsParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyUnspeccedGetAtmosphereAppsResponse> => {
+
+  return agentFetch<appBskyUnspeccedGetAtmosphereAppsResponse>(getAppBskyUnspeccedGetAtmosphereAppsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAppBskyUnspeccedGetAtmosphereAppsQueryKey = (params?: AppBskyUnspeccedGetAtmosphereAppsParams,) => {
+    return [
+    `/app.bsky.unspecced.getAtmosphereApps`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAppBskyUnspeccedGetAtmosphereAppsQueryOptions = <TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError = unknown>(params?: AppBskyUnspeccedGetAtmosphereAppsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAppBskyUnspeccedGetAtmosphereAppsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>> = ({ signal }) => appBskyUnspeccedGetAtmosphereApps(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AppBskyUnspeccedGetAtmosphereAppsQueryResult = NonNullable<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>>
+export type AppBskyUnspeccedGetAtmosphereAppsQueryError = unknown
+
+
+export function useAppBskyUnspeccedGetAtmosphereApps<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError = unknown>(
+ params: undefined |  AppBskyUnspeccedGetAtmosphereAppsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereApps<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereAppsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereApps<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereAppsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useAppBskyUnspeccedGetAtmosphereApps<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereAppsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereApps>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAppBskyUnspeccedGetAtmosphereAppsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type appBskyUnspeccedGetAtmosphereExploreArticleRecommendationsResponse200 = {
+  data: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendations200
+  status: 200
+}
+
+export type appBskyUnspeccedGetAtmosphereExploreArticleRecommendationsResponseSuccess = (appBskyUnspeccedGetAtmosphereExploreArticleRecommendationsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type appBskyUnspeccedGetAtmosphereExploreArticleRecommendationsResponse = (appBskyUnspeccedGetAtmosphereExploreArticleRecommendationsResponseSuccess)
+
+export const getAppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsUrl = (params?: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.unspecced.getAtmosphereExploreArticleRecommendations?${stringifiedParams}` : `/app.bsky.unspecced.getAtmosphereExploreArticleRecommendations`
+}
+
+/**
+ * Get a skeleton of recommended Atmosphere Explore articles. Intended to be called and hydrated by app.bsky.unspecced.getAtmosphereExploreTab
+ */
+export const appBskyUnspeccedGetAtmosphereExploreArticleRecommendations = async (params?: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyUnspeccedGetAtmosphereExploreArticleRecommendationsResponse> => {
+
+  return agentFetch<appBskyUnspeccedGetAtmosphereExploreArticleRecommendationsResponse>(getAppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsQueryKey = (params?: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams,) => {
+    return [
+    `/app.bsky.unspecced.getAtmosphereExploreArticleRecommendations`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsQueryOptions = <TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError = unknown>(params?: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>> = ({ signal }) => appBskyUnspeccedGetAtmosphereExploreArticleRecommendations(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsQueryResult = NonNullable<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>>
+export type AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsQueryError = unknown
+
+
+export function useAppBskyUnspeccedGetAtmosphereExploreArticleRecommendations<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError = unknown>(
+ params: undefined |  AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereExploreArticleRecommendations<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereExploreArticleRecommendations<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useAppBskyUnspeccedGetAtmosphereExploreArticleRecommendations<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreArticleRecommendations>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAppBskyUnspeccedGetAtmosphereExploreArticleRecommendationsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type appBskyUnspeccedGetAtmosphereExploreTabResponse200 = {
+  data: AppBskyUnspeccedGetAtmosphereExploreTab200
+  status: 200
+}
+
+export type appBskyUnspeccedGetAtmosphereExploreTabResponseSuccess = (appBskyUnspeccedGetAtmosphereExploreTabResponse200) & {
+  headers: Headers;
+};
+;
+
+export type appBskyUnspeccedGetAtmosphereExploreTabResponse = (appBskyUnspeccedGetAtmosphereExploreTabResponseSuccess)
+
+export const getAppBskyUnspeccedGetAtmosphereExploreTabUrl = (params?: AppBskyUnspeccedGetAtmosphereExploreTabParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["langs"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.unspecced.getAtmosphereExploreTab?${stringifiedParams}` : `/app.bsky.unspecced.getAtmosphereExploreTab`
+}
+
+/**
+ * Get Atmosphere Explore content. Articles and photo galleries are recommended when their algorithmic recommendations are enabled for the request, and curated otherwise; other sections are curated. Curated content is selected using the x-atproto-bsky-geo-country, x-atproto-bsky-geo-region, and x-atproto-bsky-topics request headers. Authentication is optional; authenticated requests include viewer-specific profile state.
+ */
+export const appBskyUnspeccedGetAtmosphereExploreTab = async (params?: AppBskyUnspeccedGetAtmosphereExploreTabParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyUnspeccedGetAtmosphereExploreTabResponse> => {
+
+  return agentFetch<appBskyUnspeccedGetAtmosphereExploreTabResponse>(getAppBskyUnspeccedGetAtmosphereExploreTabUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAppBskyUnspeccedGetAtmosphereExploreTabQueryKey = (params?: AppBskyUnspeccedGetAtmosphereExploreTabParams,) => {
+    return [
+    `/app.bsky.unspecced.getAtmosphereExploreTab`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAppBskyUnspeccedGetAtmosphereExploreTabQueryOptions = <TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError = unknown>(params?: AppBskyUnspeccedGetAtmosphereExploreTabParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAppBskyUnspeccedGetAtmosphereExploreTabQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>> = ({ signal }) => appBskyUnspeccedGetAtmosphereExploreTab(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AppBskyUnspeccedGetAtmosphereExploreTabQueryResult = NonNullable<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>>
+export type AppBskyUnspeccedGetAtmosphereExploreTabQueryError = unknown
+
+
+export function useAppBskyUnspeccedGetAtmosphereExploreTab<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError = unknown>(
+ params: undefined |  AppBskyUnspeccedGetAtmosphereExploreTabParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereExploreTab<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereExploreTabParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereExploreTab<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereExploreTabParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useAppBskyUnspeccedGetAtmosphereExploreTab<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereExploreTabParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereExploreTab>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAppBskyUnspeccedGetAtmosphereExploreTabQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type appBskyUnspeccedGetAtmosphereTimelineV2Response200 = {
+  data: AppBskyUnspeccedGetAtmosphereTimelineV2200
+  status: 200
+}
+
+export type appBskyUnspeccedGetAtmosphereTimelineV2ResponseSuccess = (appBskyUnspeccedGetAtmosphereTimelineV2Response200) & {
+  headers: Headers;
+};
+;
+
+export type appBskyUnspeccedGetAtmosphereTimelineV2Response = (appBskyUnspeccedGetAtmosphereTimelineV2ResponseSuccess)
+
+export const getAppBskyUnspeccedGetAtmosphereTimelineV2Url = (params?: AppBskyUnspeccedGetAtmosphereTimelineV2Params,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.unspecced.getAtmosphereTimelineV2?${stringifiedParams}` : `/app.bsky.unspecced.getAtmosphereTimelineV2`
+}
+
+/**
+ * Get the requesting account's Atmosphere activity timeline, pre-grouped for rendering. Requires auth.
+ */
+export const appBskyUnspeccedGetAtmosphereTimelineV2 = async (params?: AppBskyUnspeccedGetAtmosphereTimelineV2Params, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyUnspeccedGetAtmosphereTimelineV2Response> => {
+
+  return agentFetch<appBskyUnspeccedGetAtmosphereTimelineV2Response>(getAppBskyUnspeccedGetAtmosphereTimelineV2Url(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAppBskyUnspeccedGetAtmosphereTimelineV2QueryKey = (params?: AppBskyUnspeccedGetAtmosphereTimelineV2Params,) => {
+    return [
+    `/app.bsky.unspecced.getAtmosphereTimelineV2`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAppBskyUnspeccedGetAtmosphereTimelineV2QueryOptions = <TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError = unknown>(params?: AppBskyUnspeccedGetAtmosphereTimelineV2Params, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAppBskyUnspeccedGetAtmosphereTimelineV2QueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>> = ({ signal }) => appBskyUnspeccedGetAtmosphereTimelineV2(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AppBskyUnspeccedGetAtmosphereTimelineV2QueryResult = NonNullable<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>>
+export type AppBskyUnspeccedGetAtmosphereTimelineV2QueryError = unknown
+
+
+export function useAppBskyUnspeccedGetAtmosphereTimelineV2<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError = unknown>(
+ params: undefined |  AppBskyUnspeccedGetAtmosphereTimelineV2Params, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereTimelineV2<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereTimelineV2Params, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyUnspeccedGetAtmosphereTimelineV2<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereTimelineV2Params, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useAppBskyUnspeccedGetAtmosphereTimelineV2<TData = Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError = unknown>(
+ params?: AppBskyUnspeccedGetAtmosphereTimelineV2Params, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyUnspeccedGetAtmosphereTimelineV2>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAppBskyUnspeccedGetAtmosphereTimelineV2QueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -12784,6 +13645,180 @@ export function useAppBskyUnspeccedSearchStarterPacksSkeleton<TData = Awaited<Re
 
 
 
+export type appBskyVideoAbortUploadResponse200 = {
+  data: AppBskyVideoAbortUpload200
+  status: 200
+}
+
+export type appBskyVideoAbortUploadResponseDefault = {
+  data: AppBskyVideoAbortUploadDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type appBskyVideoAbortUploadResponseSuccess = (appBskyVideoAbortUploadResponse200) & {
+  headers: Headers;
+};
+export type appBskyVideoAbortUploadResponseError = (appBskyVideoAbortUploadResponseDefault) & {
+  headers: Headers;
+};
+
+export type appBskyVideoAbortUploadResponse = (appBskyVideoAbortUploadResponseSuccess | appBskyVideoAbortUploadResponseError)
+
+export const getAppBskyVideoAbortUploadUrl = () => {
+
+
+
+
+  return `/app.bsky.video.abortUpload`
+}
+
+/**
+ * Abort an upload only while it is created, releasing its quota reservation immediately. Terminal sessions are unchanged and return their terminal outcome. A finishing session returns UploadNotReady.
+ */
+export const appBskyVideoAbortUpload = async (appBskyVideoAbortUploadBody: AppBskyVideoAbortUploadBody, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyVideoAbortUploadResponse> => {
+
+  return agentFetch<appBskyVideoAbortUploadResponse>(getAppBskyVideoAbortUploadUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(appBskyVideoAbortUploadBody)
+  }
+);}
+
+
+
+
+
+export const getAppBskyVideoAbortUploadMutationOptions = <TError = AppBskyVideoAbortUploadDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoAbortUpload>>, TError,{data: AppBskyVideoAbortUploadBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoAbortUpload>>, TError,{data: AppBskyVideoAbortUploadBody}, TContext> => {
+
+const mutationKey = ['appBskyVideoAbortUpload'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof appBskyVideoAbortUpload>>, {data: AppBskyVideoAbortUploadBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  appBskyVideoAbortUpload(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AppBskyVideoAbortUploadMutationResult = NonNullable<Awaited<ReturnType<typeof appBskyVideoAbortUpload>>>
+    export type AppBskyVideoAbortUploadMutationBody = AppBskyVideoAbortUploadBody
+    export type AppBskyVideoAbortUploadMutationError = AppBskyVideoAbortUploadDefault
+
+    export const useAppBskyVideoAbortUpload = <TError = AppBskyVideoAbortUploadDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoAbortUpload>>, TError,{data: AppBskyVideoAbortUploadBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof appBskyVideoAbortUpload>>,
+        TError,
+        {data: AppBskyVideoAbortUploadBody},
+        TContext
+      > => {
+      return useMutation(getAppBskyVideoAbortUploadMutationOptions(options), queryClient);
+    }
+
+export type appBskyVideoFinishUploadResponse200 = {
+  data: AppBskyVideoFinishUpload200
+  status: 200
+}
+
+export type appBskyVideoFinishUploadResponseDefault = {
+  data: AppBskyVideoFinishUploadDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type appBskyVideoFinishUploadResponseSuccess = (appBskyVideoFinishUploadResponse200) & {
+  headers: Headers;
+};
+export type appBskyVideoFinishUploadResponseError = (appBskyVideoFinishUploadResponseDefault) & {
+  headers: Headers;
+};
+
+export type appBskyVideoFinishUploadResponse = (appBskyVideoFinishUploadResponseSuccess | appBskyVideoFinishUploadResponseError)
+
+export const getAppBskyVideoFinishUploadUrl = () => {
+
+
+
+
+  return `/app.bsky.video.finishUpload`
+}
+
+/**
+ * Finish an upload. This call is idempotent and safe to retry. On deduplication completedJobId may differ from the input jobId; poll getJobStatus with completedJobId. Probe-based validation failures surface later as JOB_STATE_FAILED from getJobStatus, not as errors from this call.
+ */
+export const appBskyVideoFinishUpload = async (appBskyVideoFinishUploadBody: AppBskyVideoFinishUploadBody, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyVideoFinishUploadResponse> => {
+
+  return agentFetch<appBskyVideoFinishUploadResponse>(getAppBskyVideoFinishUploadUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(appBskyVideoFinishUploadBody)
+  }
+);}
+
+
+
+
+
+export const getAppBskyVideoFinishUploadMutationOptions = <TError = AppBskyVideoFinishUploadDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoFinishUpload>>, TError,{data: AppBskyVideoFinishUploadBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoFinishUpload>>, TError,{data: AppBskyVideoFinishUploadBody}, TContext> => {
+
+const mutationKey = ['appBskyVideoFinishUpload'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof appBskyVideoFinishUpload>>, {data: AppBskyVideoFinishUploadBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  appBskyVideoFinishUpload(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AppBskyVideoFinishUploadMutationResult = NonNullable<Awaited<ReturnType<typeof appBskyVideoFinishUpload>>>
+    export type AppBskyVideoFinishUploadMutationBody = AppBskyVideoFinishUploadBody
+    export type AppBskyVideoFinishUploadMutationError = AppBskyVideoFinishUploadDefault
+
+    export const useAppBskyVideoFinishUpload = <TError = AppBskyVideoFinishUploadDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoFinishUpload>>, TError,{data: AppBskyVideoFinishUploadBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof appBskyVideoFinishUpload>>,
+        TError,
+        {data: AppBskyVideoFinishUploadBody},
+        TContext
+      > => {
+      return useMutation(getAppBskyVideoFinishUploadMutationOptions(options), queryClient);
+    }
+
 export type appBskyVideoGetJobStatusResponse200 = {
   data: AppBskyVideoGetJobStatus200
   status: 200
@@ -13010,6 +14045,312 @@ export function useAppBskyVideoGetUploadLimits<TData = Awaited<ReturnType<typeof
 
 
 
+
+export type appBskyVideoGetUploadStatusResponse200 = {
+  data: AppBskyVideoGetUploadStatus200
+  status: 200
+}
+
+export type appBskyVideoGetUploadStatusResponseDefault = {
+  data: AppBskyVideoGetUploadStatusDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type appBskyVideoGetUploadStatusResponseSuccess = (appBskyVideoGetUploadStatusResponse200) & {
+  headers: Headers;
+};
+export type appBskyVideoGetUploadStatusResponseError = (appBskyVideoGetUploadStatusResponseDefault) & {
+  headers: Headers;
+};
+
+export type appBskyVideoGetUploadStatusResponse = (appBskyVideoGetUploadStatusResponseSuccess | appBskyVideoGetUploadStatusResponseError)
+
+export const getAppBskyVideoGetUploadStatusUrl = (params: AppBskyVideoGetUploadStatusParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.video.getUploadStatus?${stringifiedParams}` : `/app.bsky.video.getUploadStatus`
+}
+
+/**
+ * Get the authoritative status of the upload phase. Terminal states remain readable. completedJobId and jobStatus are present only for completed sessions; failureReason is present only for failed sessions.
+ */
+export const appBskyVideoGetUploadStatus = async (params: AppBskyVideoGetUploadStatusParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyVideoGetUploadStatusResponse> => {
+
+  return agentFetch<appBskyVideoGetUploadStatusResponse>(getAppBskyVideoGetUploadStatusUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAppBskyVideoGetUploadStatusQueryKey = (params?: AppBskyVideoGetUploadStatusParams,) => {
+    return [
+    `/app.bsky.video.getUploadStatus`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAppBskyVideoGetUploadStatusQueryOptions = <TData = Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError = AppBskyVideoGetUploadStatusDefault>(params: AppBskyVideoGetUploadStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAppBskyVideoGetUploadStatusQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>> = ({ signal }) => appBskyVideoGetUploadStatus(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AppBskyVideoGetUploadStatusQueryResult = NonNullable<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>>
+export type AppBskyVideoGetUploadStatusQueryError = AppBskyVideoGetUploadStatusDefault
+
+
+export function useAppBskyVideoGetUploadStatus<TData = Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError = AppBskyVideoGetUploadStatusDefault>(
+ params: AppBskyVideoGetUploadStatusParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyVideoGetUploadStatus<TData = Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError = AppBskyVideoGetUploadStatusDefault>(
+ params: AppBskyVideoGetUploadStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>,
+          TError,
+          Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAppBskyVideoGetUploadStatus<TData = Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError = AppBskyVideoGetUploadStatusDefault>(
+ params: AppBskyVideoGetUploadStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useAppBskyVideoGetUploadStatus<TData = Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError = AppBskyVideoGetUploadStatusDefault>(
+ params: AppBskyVideoGetUploadStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appBskyVideoGetUploadStatus>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAppBskyVideoGetUploadStatusQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type appBskyVideoStartUploadResponse200 = {
+  data: AppBskyVideoStartUpload200
+  status: 200
+}
+
+export type appBskyVideoStartUploadResponseDefault = {
+  data: AppBskyVideoStartUploadDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type appBskyVideoStartUploadResponseSuccess = (appBskyVideoStartUploadResponse200) & {
+  headers: Headers;
+};
+export type appBskyVideoStartUploadResponseError = (appBskyVideoStartUploadResponseDefault) & {
+  headers: Headers;
+};
+
+export type appBskyVideoStartUploadResponse = (appBskyVideoStartUploadResponseSuccess | appBskyVideoStartUploadResponseError)
+
+export const getAppBskyVideoStartUploadUrl = () => {
+
+
+
+
+  return `/app.bsky.video.startUpload`
+}
+
+/**
+ * Start a multipart video upload. The declared size is exact, while optional media properties are advisory and used only for early failure; the authoritative probe runs asynchronously after upload.
+ */
+export const appBskyVideoStartUpload = async (appBskyVideoStartUploadBody: AppBskyVideoStartUploadBody, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyVideoStartUploadResponse> => {
+
+  return agentFetch<appBskyVideoStartUploadResponse>(getAppBskyVideoStartUploadUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(appBskyVideoStartUploadBody)
+  }
+);}
+
+
+
+
+
+export const getAppBskyVideoStartUploadMutationOptions = <TError = AppBskyVideoStartUploadDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoStartUpload>>, TError,{data: AppBskyVideoStartUploadBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoStartUpload>>, TError,{data: AppBskyVideoStartUploadBody}, TContext> => {
+
+const mutationKey = ['appBskyVideoStartUpload'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof appBskyVideoStartUpload>>, {data: AppBskyVideoStartUploadBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  appBskyVideoStartUpload(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AppBskyVideoStartUploadMutationResult = NonNullable<Awaited<ReturnType<typeof appBskyVideoStartUpload>>>
+    export type AppBskyVideoStartUploadMutationBody = AppBskyVideoStartUploadBody
+    export type AppBskyVideoStartUploadMutationError = AppBskyVideoStartUploadDefault
+
+    export const useAppBskyVideoStartUpload = <TError = AppBskyVideoStartUploadDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoStartUpload>>, TError,{data: AppBskyVideoStartUploadBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof appBskyVideoStartUpload>>,
+        TError,
+        {data: AppBskyVideoStartUploadBody},
+        TContext
+      > => {
+      return useMutation(getAppBskyVideoStartUploadMutationOptions(options), queryClient);
+    }
+
+export type appBskyVideoUploadPartResponse200 = {
+  data: AppBskyVideoUploadPart200
+  status: 200
+}
+
+export type appBskyVideoUploadPartResponseDefault = {
+  data: AppBskyVideoUploadPartDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type appBskyVideoUploadPartResponseSuccess = (appBskyVideoUploadPartResponse200) & {
+  headers: Headers;
+};
+export type appBskyVideoUploadPartResponseError = (appBskyVideoUploadPartResponseDefault) & {
+  headers: Headers;
+};
+
+export type appBskyVideoUploadPartResponse = (appBskyVideoUploadPartResponseSuccess | appBskyVideoUploadPartResponseError)
+
+export const getAppBskyVideoUploadPartUrl = (params: AppBskyVideoUploadPartParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/app.bsky.video.uploadPart?${stringifiedParams}` : `/app.bsky.video.uploadPart`
+}
+
+/**
+ * Upload one part. Parts are idempotent and may be retried or re-sent while the session is created. Each expected length is derived from the upload size and part size, and Content-Length must match exactly. ETags are never exposed to clients.
+ */
+export const appBskyVideoUploadPart = async (appBskyVideoUploadPartBody: Blob,
+    params: AppBskyVideoUploadPartParams, options?: Parameters<typeof agentFetch>[1]): Promise<appBskyVideoUploadPartResponse> => {
+
+  return agentFetch<appBskyVideoUploadPartResponse>(getAppBskyVideoUploadPartUrl(params),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/octet-stream', ...options?.headers },
+    body: appBskyVideoUploadPartBody
+  }
+);}
+
+
+
+
+
+export const getAppBskyVideoUploadPartMutationOptions = <TError = AppBskyVideoUploadPartDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoUploadPart>>, TError,{data: Blob;params: AppBskyVideoUploadPartParams}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoUploadPart>>, TError,{data: Blob;params: AppBskyVideoUploadPartParams}, TContext> => {
+
+const mutationKey = ['appBskyVideoUploadPart'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof appBskyVideoUploadPart>>, {data: Blob;params: AppBskyVideoUploadPartParams}> = (props) => {
+          const {data,params} = props ?? {};
+
+          return  appBskyVideoUploadPart(data,params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AppBskyVideoUploadPartMutationResult = NonNullable<Awaited<ReturnType<typeof appBskyVideoUploadPart>>>
+    export type AppBskyVideoUploadPartMutationBody = Blob
+    export type AppBskyVideoUploadPartMutationError = AppBskyVideoUploadPartDefault
+
+    export const useAppBskyVideoUploadPart = <TError = AppBskyVideoUploadPartDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appBskyVideoUploadPart>>, TError,{data: Blob;params: AppBskyVideoUploadPartParams}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof appBskyVideoUploadPart>>,
+        TError,
+        {data: Blob;params: AppBskyVideoUploadPartParams},
+        TContext
+      > => {
+      return useMutation(getAppBskyVideoUploadPartMutationOptions(options), queryClient);
+    }
 
 export type appBskyVideoUploadVideoResponse200 = {
   data: AppBskyVideoUploadVideo200
@@ -20489,6 +21830,421 @@ export function useComAtprotoLexiconResolveLexicon<TData = Awaited<ReturnType<ty
 
 
 
+export type comAtprotoManagedspaceCheckAccessResponse200 = {
+  data: ComAtprotoManagedspaceCheckAccess200
+  status: 200
+}
+
+export type comAtprotoManagedspaceCheckAccessResponseSuccess = (comAtprotoManagedspaceCheckAccessResponse200) & {
+  headers: Headers;
+};
+;
+
+export type comAtprotoManagedspaceCheckAccessResponse = (comAtprotoManagedspaceCheckAccessResponseSuccess)
+
+export const getComAtprotoManagedspaceCheckAccessUrl = (params: ComAtprotoManagedspaceCheckAccessParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.managedspace.checkAccess?${stringifiedParams}` : `/com.atproto.managedspace.checkAccess`
+}
+
+/**
+ * Check an account's read and write access to a managed space. Called by the space host, implemented by the space's managing app. Requires service auth.
+ */
+export const comAtprotoManagedspaceCheckAccess = async (params: ComAtprotoManagedspaceCheckAccessParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoManagedspaceCheckAccessResponse> => {
+
+  return agentFetch<comAtprotoManagedspaceCheckAccessResponse>(getComAtprotoManagedspaceCheckAccessUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoManagedspaceCheckAccessQueryKey = (params?: ComAtprotoManagedspaceCheckAccessParams,) => {
+    return [
+    `/com.atproto.managedspace.checkAccess`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoManagedspaceCheckAccessQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError = unknown>(params: ComAtprotoManagedspaceCheckAccessParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoManagedspaceCheckAccessQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>> = ({ signal }) => comAtprotoManagedspaceCheckAccess(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoManagedspaceCheckAccessQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>>
+export type ComAtprotoManagedspaceCheckAccessQueryError = unknown
+
+
+export function useComAtprotoManagedspaceCheckAccess<TData = Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError = unknown>(
+ params: ComAtprotoManagedspaceCheckAccessParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoManagedspaceCheckAccess<TData = Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError = unknown>(
+ params: ComAtprotoManagedspaceCheckAccessParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoManagedspaceCheckAccess<TData = Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError = unknown>(
+ params: ComAtprotoManagedspaceCheckAccessParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoManagedspaceCheckAccess<TData = Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError = unknown>(
+ params: ComAtprotoManagedspaceCheckAccessParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoManagedspaceCheckAccess>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoManagedspaceCheckAccessQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoMemberspaceListMembersResponse200 = {
+  data: ComAtprotoMemberspaceListMembers200
+  status: 200
+}
+
+export type comAtprotoMemberspaceListMembersResponseDefault = {
+  data: ComAtprotoMemberspaceListMembersDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoMemberspaceListMembersResponseSuccess = (comAtprotoMemberspaceListMembersResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoMemberspaceListMembersResponseError = (comAtprotoMemberspaceListMembersResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoMemberspaceListMembersResponse = (comAtprotoMemberspaceListMembersResponseSuccess | comAtprotoMemberspaceListMembersResponseError)
+
+export const getComAtprotoMemberspaceListMembersUrl = (params: ComAtprotoMemberspaceListMembersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.memberspace.listMembers?${stringifiedParams}` : `/com.atproto.memberspace.listMembers`
+}
+
+/**
+ * List the members of a space with a memberspace policy. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoMemberspaceListMembers = async (params: ComAtprotoMemberspaceListMembersParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoMemberspaceListMembersResponse> => {
+
+  return agentFetch<comAtprotoMemberspaceListMembersResponse>(getComAtprotoMemberspaceListMembersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoMemberspaceListMembersQueryKey = (params?: ComAtprotoMemberspaceListMembersParams,) => {
+    return [
+    `/com.atproto.memberspace.listMembers`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoMemberspaceListMembersQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError = ComAtprotoMemberspaceListMembersDefault>(params: ComAtprotoMemberspaceListMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoMemberspaceListMembersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>> = ({ signal }) => comAtprotoMemberspaceListMembers(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoMemberspaceListMembersQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>>
+export type ComAtprotoMemberspaceListMembersQueryError = ComAtprotoMemberspaceListMembersDefault
+
+
+export function useComAtprotoMemberspaceListMembers<TData = Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError = ComAtprotoMemberspaceListMembersDefault>(
+ params: ComAtprotoMemberspaceListMembersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoMemberspaceListMembers<TData = Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError = ComAtprotoMemberspaceListMembersDefault>(
+ params: ComAtprotoMemberspaceListMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoMemberspaceListMembers<TData = Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError = ComAtprotoMemberspaceListMembersDefault>(
+ params: ComAtprotoMemberspaceListMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoMemberspaceListMembers<TData = Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError = ComAtprotoMemberspaceListMembersDefault>(
+ params: ComAtprotoMemberspaceListMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceListMembers>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoMemberspaceListMembersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoMemberspacePutMembersResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoMemberspacePutMembersResponseDefault = {
+  data: ComAtprotoMemberspacePutMembersDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoMemberspacePutMembersResponseSuccess = (comAtprotoMemberspacePutMembersResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoMemberspacePutMembersResponseError = (comAtprotoMemberspacePutMembersResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoMemberspacePutMembersResponse = (comAtprotoMemberspacePutMembersResponseSuccess | comAtprotoMemberspacePutMembersResponseError)
+
+export const getComAtprotoMemberspacePutMembersUrl = () => {
+
+
+
+
+  return `/com.atproto.memberspace.putMembers`
+}
+
+/**
+ * Add members to a space, or update existing members' access, in a single commit. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoMemberspacePutMembers = async (comAtprotoMemberspacePutMembersBody: ComAtprotoMemberspacePutMembersBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoMemberspacePutMembersResponse> => {
+
+  return agentFetch<comAtprotoMemberspacePutMembersResponse>(getComAtprotoMemberspacePutMembersUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoMemberspacePutMembersBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoMemberspacePutMembersMutationOptions = <TError = ComAtprotoMemberspacePutMembersDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoMemberspacePutMembers>>, TError,{data: ComAtprotoMemberspacePutMembersBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoMemberspacePutMembers>>, TError,{data: ComAtprotoMemberspacePutMembersBody}, TContext> => {
+
+const mutationKey = ['comAtprotoMemberspacePutMembers'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoMemberspacePutMembers>>, {data: ComAtprotoMemberspacePutMembersBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoMemberspacePutMembers(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoMemberspacePutMembersMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoMemberspacePutMembers>>>
+    export type ComAtprotoMemberspacePutMembersMutationBody = ComAtprotoMemberspacePutMembersBody
+    export type ComAtprotoMemberspacePutMembersMutationError = ComAtprotoMemberspacePutMembersDefault
+
+    export const useComAtprotoMemberspacePutMembers = <TError = ComAtprotoMemberspacePutMembersDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoMemberspacePutMembers>>, TError,{data: ComAtprotoMemberspacePutMembersBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoMemberspacePutMembers>>,
+        TError,
+        {data: ComAtprotoMemberspacePutMembersBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoMemberspacePutMembersMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoMemberspaceRemoveMembersResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoMemberspaceRemoveMembersResponseDefault = {
+  data: ComAtprotoMemberspaceRemoveMembersDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoMemberspaceRemoveMembersResponseSuccess = (comAtprotoMemberspaceRemoveMembersResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoMemberspaceRemoveMembersResponseError = (comAtprotoMemberspaceRemoveMembersResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoMemberspaceRemoveMembersResponse = (comAtprotoMemberspaceRemoveMembersResponseSuccess | comAtprotoMemberspaceRemoveMembersResponseError)
+
+export const getComAtprotoMemberspaceRemoveMembersUrl = () => {
+
+
+
+
+  return `/com.atproto.memberspace.removeMembers`
+}
+
+/**
+ * Remove members from a space in a single commit. DIDs that are not members are ignored. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoMemberspaceRemoveMembers = async (comAtprotoMemberspaceRemoveMembersBody: ComAtprotoMemberspaceRemoveMembersBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoMemberspaceRemoveMembersResponse> => {
+
+  return agentFetch<comAtprotoMemberspaceRemoveMembersResponse>(getComAtprotoMemberspaceRemoveMembersUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoMemberspaceRemoveMembersBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoMemberspaceRemoveMembersMutationOptions = <TError = ComAtprotoMemberspaceRemoveMembersDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceRemoveMembers>>, TError,{data: ComAtprotoMemberspaceRemoveMembersBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceRemoveMembers>>, TError,{data: ComAtprotoMemberspaceRemoveMembersBody}, TContext> => {
+
+const mutationKey = ['comAtprotoMemberspaceRemoveMembers'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoMemberspaceRemoveMembers>>, {data: ComAtprotoMemberspaceRemoveMembersBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoMemberspaceRemoveMembers(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoMemberspaceRemoveMembersMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoMemberspaceRemoveMembers>>>
+    export type ComAtprotoMemberspaceRemoveMembersMutationBody = ComAtprotoMemberspaceRemoveMembersBody
+    export type ComAtprotoMemberspaceRemoveMembersMutationError = ComAtprotoMemberspaceRemoveMembersDefault
+
+    export const useComAtprotoMemberspaceRemoveMembers = <TError = ComAtprotoMemberspaceRemoveMembersDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoMemberspaceRemoveMembers>>, TError,{data: ComAtprotoMemberspaceRemoveMembersBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoMemberspaceRemoveMembers>>,
+        TError,
+        {data: ComAtprotoMemberspaceRemoveMembersBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoMemberspaceRemoveMembersMutationOptions(options), queryClient);
+    }
+
 export type comAtprotoModerationCreateReportResponse200 = {
   data: ComAtprotoModerationCreateReport200
   status: 200
@@ -23496,6 +25252,86 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getComAtprotoServerRequestPasswordResetMutationOptions(options), queryClient);
     }
 
+export type comAtprotoServerReserveKemKeyResponse200 = {
+  data: ComAtprotoServerReserveKemKey200
+  status: 200
+}
+
+export type comAtprotoServerReserveKemKeyResponseSuccess = (comAtprotoServerReserveKemKeyResponse200) & {
+  headers: Headers;
+};
+;
+
+export type comAtprotoServerReserveKemKeyResponse = (comAtprotoServerReserveKemKeyResponseSuccess)
+
+export const getComAtprotoServerReserveKemKeyUrl = () => {
+
+
+
+
+  return `/com.atproto.server.reserveKemKey`
+}
+
+/**
+ * Reserve a KEM key, for use with account creation. Its public key is published as the account's #atproto_kem verification method, which is used to establish shared secrets for spaces. Necessary so that a DID PLC operation can be constructed before the account exists. Counterpart to com.atproto.server.reserveSigningKey. Implemented by PDS.
+ */
+export const comAtprotoServerReserveKemKey = async (comAtprotoServerReserveKemKeyBody: ComAtprotoServerReserveKemKeyBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoServerReserveKemKeyResponse> => {
+
+  return agentFetch<comAtprotoServerReserveKemKeyResponse>(getComAtprotoServerReserveKemKeyUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoServerReserveKemKeyBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoServerReserveKemKeyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoServerReserveKemKey>>, TError,{data: ComAtprotoServerReserveKemKeyBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoServerReserveKemKey>>, TError,{data: ComAtprotoServerReserveKemKeyBody}, TContext> => {
+
+const mutationKey = ['comAtprotoServerReserveKemKey'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoServerReserveKemKey>>, {data: ComAtprotoServerReserveKemKeyBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoServerReserveKemKey(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoServerReserveKemKeyMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoServerReserveKemKey>>>
+    export type ComAtprotoServerReserveKemKeyMutationBody = ComAtprotoServerReserveKemKeyBody
+    export type ComAtprotoServerReserveKemKeyMutationError = unknown
+
+    export const useComAtprotoServerReserveKemKey = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoServerReserveKemKey>>, TError,{data: ComAtprotoServerReserveKemKeyBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoServerReserveKemKey>>,
+        TError,
+        {data: ComAtprotoServerReserveKemKeyBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoServerReserveKemKeyMutationOptions(options), queryClient);
+    }
+
 export type comAtprotoServerReserveSigningKeyResponse200 = {
   data: ComAtprotoServerReserveSigningKey200
   status: 200
@@ -23828,6 +25664,2830 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getComAtprotoServerUpdateEmailMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceApplyWritesResponse200 = {
+  data: ComAtprotoSpaceApplyWrites200
+  status: 200
+}
+
+export type comAtprotoSpaceApplyWritesResponseDefault = {
+  data: ComAtprotoSpaceApplyWritesDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceApplyWritesResponseSuccess = (comAtprotoSpaceApplyWritesResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceApplyWritesResponseError = (comAtprotoSpaceApplyWritesResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceApplyWritesResponse = (comAtprotoSpaceApplyWritesResponseSuccess | comAtprotoSpaceApplyWritesResponseError)
+
+export const getComAtprotoSpaceApplyWritesUrl = () => {
+
+
+
+
+  return `/com.atproto.space.applyWrites`
+}
+
+/**
+ * Apply a batch transaction of creates, updates, and deletes to a space repo. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceApplyWrites = async (comAtprotoSpaceApplyWritesBody: ComAtprotoSpaceApplyWritesBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceApplyWritesResponse> => {
+
+  return agentFetch<comAtprotoSpaceApplyWritesResponse>(getComAtprotoSpaceApplyWritesUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceApplyWritesBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceApplyWritesMutationOptions = <TError = ComAtprotoSpaceApplyWritesDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceApplyWrites>>, TError,{data: ComAtprotoSpaceApplyWritesBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceApplyWrites>>, TError,{data: ComAtprotoSpaceApplyWritesBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceApplyWrites'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceApplyWrites>>, {data: ComAtprotoSpaceApplyWritesBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceApplyWrites(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceApplyWritesMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceApplyWrites>>>
+    export type ComAtprotoSpaceApplyWritesMutationBody = ComAtprotoSpaceApplyWritesBody
+    export type ComAtprotoSpaceApplyWritesMutationError = ComAtprotoSpaceApplyWritesDefault
+
+    export const useComAtprotoSpaceApplyWrites = <TError = ComAtprotoSpaceApplyWritesDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceApplyWrites>>, TError,{data: ComAtprotoSpaceApplyWritesBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceApplyWrites>>,
+        TError,
+        {data: ComAtprotoSpaceApplyWritesBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceApplyWritesMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceAuthorizeSpaceSyncResponse200 = {
+  data: ComAtprotoSpaceAuthorizeSpaceSync200
+  status: 200
+}
+
+export type comAtprotoSpaceAuthorizeSpaceSyncResponseDefault = {
+  data: ComAtprotoSpaceAuthorizeSpaceSyncDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceAuthorizeSpaceSyncResponseSuccess = (comAtprotoSpaceAuthorizeSpaceSyncResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceAuthorizeSpaceSyncResponseError = (comAtprotoSpaceAuthorizeSpaceSyncResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceAuthorizeSpaceSyncResponse = (comAtprotoSpaceAuthorizeSpaceSyncResponseSuccess | comAtprotoSpaceAuthorizeSpaceSyncResponseError)
+
+export const getComAtprotoSpaceAuthorizeSpaceSyncUrl = () => {
+
+
+
+
+  return `/com.atproto.space.authorizeSpaceSync`
+}
+
+/**
+ * Authorize syncing a space, returning a new credential for reading data across it and the space's current revision, and optionally registering for notifications of updates to it. Depending on the space's policy, a delegation token and/or client attestation may be required. Implemented by the space host.
+ */
+export const comAtprotoSpaceAuthorizeSpaceSync = async (comAtprotoSpaceAuthorizeSpaceSyncBody: ComAtprotoSpaceAuthorizeSpaceSyncBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceAuthorizeSpaceSyncResponse> => {
+
+  return agentFetch<comAtprotoSpaceAuthorizeSpaceSyncResponse>(getComAtprotoSpaceAuthorizeSpaceSyncUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceAuthorizeSpaceSyncBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceAuthorizeSpaceSyncMutationOptions = <TError = ComAtprotoSpaceAuthorizeSpaceSyncDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceAuthorizeSpaceSync>>, TError,{data: ComAtprotoSpaceAuthorizeSpaceSyncBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceAuthorizeSpaceSync>>, TError,{data: ComAtprotoSpaceAuthorizeSpaceSyncBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceAuthorizeSpaceSync'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceAuthorizeSpaceSync>>, {data: ComAtprotoSpaceAuthorizeSpaceSyncBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceAuthorizeSpaceSync(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceAuthorizeSpaceSyncMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceAuthorizeSpaceSync>>>
+    export type ComAtprotoSpaceAuthorizeSpaceSyncMutationBody = ComAtprotoSpaceAuthorizeSpaceSyncBody
+    export type ComAtprotoSpaceAuthorizeSpaceSyncMutationError = ComAtprotoSpaceAuthorizeSpaceSyncDefault
+
+    export const useComAtprotoSpaceAuthorizeSpaceSync = <TError = ComAtprotoSpaceAuthorizeSpaceSyncDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceAuthorizeSpaceSync>>, TError,{data: ComAtprotoSpaceAuthorizeSpaceSyncBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceAuthorizeSpaceSync>>,
+        TError,
+        {data: ComAtprotoSpaceAuthorizeSpaceSyncBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceAuthorizeSpaceSyncMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceClearRecordsResponse200 = {
+  data: ComAtprotoSpaceClearRecords200
+  status: 200
+}
+
+export type comAtprotoSpaceClearRecordsResponseSuccess = (comAtprotoSpaceClearRecordsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type comAtprotoSpaceClearRecordsResponse = (comAtprotoSpaceClearRecordsResponseSuccess)
+
+export const getComAtprotoSpaceClearRecordsUrl = () => {
+
+
+
+
+  return `/com.atproto.space.clearRecords`
+}
+
+/**
+ * Delete all records in the authenticated account's space repo. In the space authority's repo, records published from the space's configuration (such as its policy) are kept. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceClearRecords = async (comAtprotoSpaceClearRecordsBody: ComAtprotoSpaceClearRecordsBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceClearRecordsResponse> => {
+
+  return agentFetch<comAtprotoSpaceClearRecordsResponse>(getComAtprotoSpaceClearRecordsUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceClearRecordsBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceClearRecordsMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceClearRecords>>, TError,{data: ComAtprotoSpaceClearRecordsBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceClearRecords>>, TError,{data: ComAtprotoSpaceClearRecordsBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceClearRecords'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceClearRecords>>, {data: ComAtprotoSpaceClearRecordsBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceClearRecords(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceClearRecordsMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceClearRecords>>>
+    export type ComAtprotoSpaceClearRecordsMutationBody = ComAtprotoSpaceClearRecordsBody
+    export type ComAtprotoSpaceClearRecordsMutationError = unknown
+
+    export const useComAtprotoSpaceClearRecords = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceClearRecords>>, TError,{data: ComAtprotoSpaceClearRecordsBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceClearRecords>>,
+        TError,
+        {data: ComAtprotoSpaceClearRecordsBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceClearRecordsMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceConfirmRegistrationResponse200 = {
+  data: ComAtprotoSpaceConfirmRegistration200
+  status: 200
+}
+
+export type comAtprotoSpaceConfirmRegistrationResponseSuccess = (comAtprotoSpaceConfirmRegistrationResponse200) & {
+  headers: Headers;
+};
+;
+
+export type comAtprotoSpaceConfirmRegistrationResponse = (comAtprotoSpaceConfirmRegistrationResponseSuccess)
+
+export const getComAtprotoSpaceConfirmRegistrationUrl = () => {
+
+
+
+
+  return `/com.atproto.space.confirmRegistration`
+}
+
+/**
+ * Confirm a new notification registration. Called by the space host on an endpoint passed to authorizeSpaceSync, before registering it. The syncing service checks that it issued the token for the space, and echoes back the challenge.
+ */
+export const comAtprotoSpaceConfirmRegistration = async (comAtprotoSpaceConfirmRegistrationBody: ComAtprotoSpaceConfirmRegistrationBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceConfirmRegistrationResponse> => {
+
+  return agentFetch<comAtprotoSpaceConfirmRegistrationResponse>(getComAtprotoSpaceConfirmRegistrationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceConfirmRegistrationBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceConfirmRegistrationMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceConfirmRegistration>>, TError,{data: ComAtprotoSpaceConfirmRegistrationBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceConfirmRegistration>>, TError,{data: ComAtprotoSpaceConfirmRegistrationBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceConfirmRegistration'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceConfirmRegistration>>, {data: ComAtprotoSpaceConfirmRegistrationBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceConfirmRegistration(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceConfirmRegistrationMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceConfirmRegistration>>>
+    export type ComAtprotoSpaceConfirmRegistrationMutationBody = ComAtprotoSpaceConfirmRegistrationBody
+    export type ComAtprotoSpaceConfirmRegistrationMutationError = unknown
+
+    export const useComAtprotoSpaceConfirmRegistration = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceConfirmRegistration>>, TError,{data: ComAtprotoSpaceConfirmRegistrationBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceConfirmRegistration>>,
+        TError,
+        {data: ComAtprotoSpaceConfirmRegistrationBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceConfirmRegistrationMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceCreateRecordResponse200 = {
+  data: ComAtprotoSpaceCreateRecord200
+  status: 200
+}
+
+export type comAtprotoSpaceCreateRecordResponseDefault = {
+  data: ComAtprotoSpaceCreateRecordDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceCreateRecordResponseSuccess = (comAtprotoSpaceCreateRecordResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceCreateRecordResponseError = (comAtprotoSpaceCreateRecordResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceCreateRecordResponse = (comAtprotoSpaceCreateRecordResponseSuccess | comAtprotoSpaceCreateRecordResponseError)
+
+export const getComAtprotoSpaceCreateRecordUrl = () => {
+
+
+
+
+  return `/com.atproto.space.createRecord`
+}
+
+/**
+ * Create a single new record in a space repo. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceCreateRecord = async (comAtprotoSpaceCreateRecordBody: ComAtprotoSpaceCreateRecordBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceCreateRecordResponse> => {
+
+  return agentFetch<comAtprotoSpaceCreateRecordResponse>(getComAtprotoSpaceCreateRecordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceCreateRecordBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceCreateRecordMutationOptions = <TError = ComAtprotoSpaceCreateRecordDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceCreateRecord>>, TError,{data: ComAtprotoSpaceCreateRecordBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceCreateRecord>>, TError,{data: ComAtprotoSpaceCreateRecordBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceCreateRecord'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceCreateRecord>>, {data: ComAtprotoSpaceCreateRecordBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceCreateRecord(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceCreateRecordMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceCreateRecord>>>
+    export type ComAtprotoSpaceCreateRecordMutationBody = ComAtprotoSpaceCreateRecordBody
+    export type ComAtprotoSpaceCreateRecordMutationError = ComAtprotoSpaceCreateRecordDefault
+
+    export const useComAtprotoSpaceCreateRecord = <TError = ComAtprotoSpaceCreateRecordDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceCreateRecord>>, TError,{data: ComAtprotoSpaceCreateRecordBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceCreateRecord>>,
+        TError,
+        {data: ComAtprotoSpaceCreateRecordBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceCreateRecordMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceCreateSpaceResponse200 = {
+  data: ComAtprotoSpaceCreateSpace200
+  status: 200
+}
+
+export type comAtprotoSpaceCreateSpaceResponseDefault = {
+  data: ComAtprotoSpaceCreateSpaceDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceCreateSpaceResponseSuccess = (comAtprotoSpaceCreateSpaceResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceCreateSpaceResponseError = (comAtprotoSpaceCreateSpaceResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceCreateSpaceResponse = (comAtprotoSpaceCreateSpaceResponseSuccess | comAtprotoSpaceCreateSpaceResponseError)
+
+export const getComAtprotoSpaceCreateSpaceUrl = () => {
+
+
+
+
+  return `/com.atproto.space.createSpace`
+}
+
+/**
+ * Create a new space, with the authenticated account as its authority. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceCreateSpace = async (comAtprotoSpaceCreateSpaceBody: ComAtprotoSpaceCreateSpaceBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceCreateSpaceResponse> => {
+
+  return agentFetch<comAtprotoSpaceCreateSpaceResponse>(getComAtprotoSpaceCreateSpaceUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceCreateSpaceBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceCreateSpaceMutationOptions = <TError = ComAtprotoSpaceCreateSpaceDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceCreateSpace>>, TError,{data: ComAtprotoSpaceCreateSpaceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceCreateSpace>>, TError,{data: ComAtprotoSpaceCreateSpaceBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceCreateSpace'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceCreateSpace>>, {data: ComAtprotoSpaceCreateSpaceBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceCreateSpace(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceCreateSpaceMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceCreateSpace>>>
+    export type ComAtprotoSpaceCreateSpaceMutationBody = ComAtprotoSpaceCreateSpaceBody
+    export type ComAtprotoSpaceCreateSpaceMutationError = ComAtprotoSpaceCreateSpaceDefault
+
+    export const useComAtprotoSpaceCreateSpace = <TError = ComAtprotoSpaceCreateSpaceDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceCreateSpace>>, TError,{data: ComAtprotoSpaceCreateSpaceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceCreateSpace>>,
+        TError,
+        {data: ComAtprotoSpaceCreateSpaceBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceCreateSpaceMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceDeleteRecordResponse200 = {
+  data: ComAtprotoSpaceDeleteRecord200
+  status: 200
+}
+
+export type comAtprotoSpaceDeleteRecordResponseDefault = {
+  data: ComAtprotoSpaceDeleteRecordDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceDeleteRecordResponseSuccess = (comAtprotoSpaceDeleteRecordResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceDeleteRecordResponseError = (comAtprotoSpaceDeleteRecordResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceDeleteRecordResponse = (comAtprotoSpaceDeleteRecordResponseSuccess | comAtprotoSpaceDeleteRecordResponseError)
+
+export const getComAtprotoSpaceDeleteRecordUrl = () => {
+
+
+
+
+  return `/com.atproto.space.deleteRecord`
+}
+
+/**
+ * Delete a record from a space repo, or ensure it doesn't exist. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceDeleteRecord = async (comAtprotoSpaceDeleteRecordBody: ComAtprotoSpaceDeleteRecordBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceDeleteRecordResponse> => {
+
+  return agentFetch<comAtprotoSpaceDeleteRecordResponse>(getComAtprotoSpaceDeleteRecordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceDeleteRecordBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceDeleteRecordMutationOptions = <TError = ComAtprotoSpaceDeleteRecordDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceDeleteRecord>>, TError,{data: ComAtprotoSpaceDeleteRecordBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceDeleteRecord>>, TError,{data: ComAtprotoSpaceDeleteRecordBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceDeleteRecord'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceDeleteRecord>>, {data: ComAtprotoSpaceDeleteRecordBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceDeleteRecord(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceDeleteRecordMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceDeleteRecord>>>
+    export type ComAtprotoSpaceDeleteRecordMutationBody = ComAtprotoSpaceDeleteRecordBody
+    export type ComAtprotoSpaceDeleteRecordMutationError = ComAtprotoSpaceDeleteRecordDefault
+
+    export const useComAtprotoSpaceDeleteRecord = <TError = ComAtprotoSpaceDeleteRecordDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceDeleteRecord>>, TError,{data: ComAtprotoSpaceDeleteRecordBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceDeleteRecord>>,
+        TError,
+        {data: ComAtprotoSpaceDeleteRecordBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceDeleteRecordMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceDeleteSpaceResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceDeleteSpaceResponseDefault = {
+  data: ComAtprotoSpaceDeleteSpaceDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceDeleteSpaceResponseSuccess = (comAtprotoSpaceDeleteSpaceResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceDeleteSpaceResponseError = (comAtprotoSpaceDeleteSpaceResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceDeleteSpaceResponse = (comAtprotoSpaceDeleteSpaceResponseSuccess | comAtprotoSpaceDeleteSpaceResponseError)
+
+export const getComAtprotoSpaceDeleteSpaceUrl = () => {
+
+
+
+
+  return `/com.atproto.space.deleteSpace`
+}
+
+/**
+ * Delete a space, along with the authority's space repo. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoSpaceDeleteSpace = async (comAtprotoSpaceDeleteSpaceBody: ComAtprotoSpaceDeleteSpaceBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceDeleteSpaceResponse> => {
+
+  return agentFetch<comAtprotoSpaceDeleteSpaceResponse>(getComAtprotoSpaceDeleteSpaceUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceDeleteSpaceBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceDeleteSpaceMutationOptions = <TError = ComAtprotoSpaceDeleteSpaceDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceDeleteSpace>>, TError,{data: ComAtprotoSpaceDeleteSpaceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceDeleteSpace>>, TError,{data: ComAtprotoSpaceDeleteSpaceBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceDeleteSpace'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceDeleteSpace>>, {data: ComAtprotoSpaceDeleteSpaceBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceDeleteSpace(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceDeleteSpaceMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceDeleteSpace>>>
+    export type ComAtprotoSpaceDeleteSpaceMutationBody = ComAtprotoSpaceDeleteSpaceBody
+    export type ComAtprotoSpaceDeleteSpaceMutationError = ComAtprotoSpaceDeleteSpaceDefault
+
+    export const useComAtprotoSpaceDeleteSpace = <TError = ComAtprotoSpaceDeleteSpaceDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceDeleteSpace>>, TError,{data: ComAtprotoSpaceDeleteSpaceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceDeleteSpace>>,
+        TError,
+        {data: ComAtprotoSpaceDeleteSpaceBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceDeleteSpaceMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceExportSpaceMetaResponseDefault = {
+  data: ComAtprotoSpaceExportSpaceMetaDefault
+  status: number
+}
+
+;
+export type comAtprotoSpaceExportSpaceMetaResponseError = (comAtprotoSpaceExportSpaceMetaResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceExportSpaceMetaResponse = (comAtprotoSpaceExportSpaceMetaResponseError)
+
+export const getComAtprotoSpaceExportSpaceMetaUrl = (params: ComAtprotoSpaceExportSpaceMetaParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.exportSpaceMeta?${stringifiedParams}` : `/com.atproto.space.exportSpaceMeta`
+}
+
+/**
+ * Export a space's state, such as its policy and member list, as a STAR file for account migration. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoSpaceExportSpaceMeta = async (params: ComAtprotoSpaceExportSpaceMetaParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceExportSpaceMetaResponse> => {
+
+  return agentFetch<comAtprotoSpaceExportSpaceMetaResponse>(getComAtprotoSpaceExportSpaceMetaUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceExportSpaceMetaQueryKey = (params?: ComAtprotoSpaceExportSpaceMetaParams,) => {
+    return [
+    `/com.atproto.space.exportSpaceMeta`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceExportSpaceMetaQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError = ComAtprotoSpaceExportSpaceMetaDefault>(params: ComAtprotoSpaceExportSpaceMetaParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceExportSpaceMetaQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>> = ({ signal }) => comAtprotoSpaceExportSpaceMeta(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceExportSpaceMetaQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>>
+export type ComAtprotoSpaceExportSpaceMetaQueryError = ComAtprotoSpaceExportSpaceMetaDefault
+
+
+export function useComAtprotoSpaceExportSpaceMeta<TData = Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError = ComAtprotoSpaceExportSpaceMetaDefault>(
+ params: ComAtprotoSpaceExportSpaceMetaParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceExportSpaceMeta<TData = Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError = ComAtprotoSpaceExportSpaceMetaDefault>(
+ params: ComAtprotoSpaceExportSpaceMetaParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceExportSpaceMeta<TData = Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError = ComAtprotoSpaceExportSpaceMetaDefault>(
+ params: ComAtprotoSpaceExportSpaceMetaParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceExportSpaceMeta<TData = Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError = ComAtprotoSpaceExportSpaceMetaDefault>(
+ params: ComAtprotoSpaceExportSpaceMetaParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceExportSpaceMeta>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceExportSpaceMetaQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceGetBlobResponseDefault = {
+  data: ComAtprotoSpaceGetBlobDefault
+  status: number
+}
+
+;
+export type comAtprotoSpaceGetBlobResponseError = (comAtprotoSpaceGetBlobResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceGetBlobResponse = (comAtprotoSpaceGetBlobResponseError)
+
+export const getComAtprotoSpaceGetBlobUrl = (params: ComAtprotoSpaceGetBlobParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.getBlob?${stringifiedParams}` : `/com.atproto.space.getBlob`
+}
+
+/**
+ * Get a blob referenced by a record in a space repo. Returns the full blob as originally uploaded. Requires auth as the repo's account or with a space credential; implemented by PDS.
+ */
+export const comAtprotoSpaceGetBlob = async (params: ComAtprotoSpaceGetBlobParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceGetBlobResponse> => {
+
+  return agentFetch<comAtprotoSpaceGetBlobResponse>(getComAtprotoSpaceGetBlobUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceGetBlobQueryKey = (params?: ComAtprotoSpaceGetBlobParams,) => {
+    return [
+    `/com.atproto.space.getBlob`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceGetBlobQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError = ComAtprotoSpaceGetBlobDefault>(params: ComAtprotoSpaceGetBlobParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceGetBlobQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>> = ({ signal }) => comAtprotoSpaceGetBlob(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceGetBlobQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>>
+export type ComAtprotoSpaceGetBlobQueryError = ComAtprotoSpaceGetBlobDefault
+
+
+export function useComAtprotoSpaceGetBlob<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError = ComAtprotoSpaceGetBlobDefault>(
+ params: ComAtprotoSpaceGetBlobParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetBlob<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError = ComAtprotoSpaceGetBlobDefault>(
+ params: ComAtprotoSpaceGetBlobParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetBlob<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError = ComAtprotoSpaceGetBlobDefault>(
+ params: ComAtprotoSpaceGetBlobParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceGetBlob<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError = ComAtprotoSpaceGetBlobDefault>(
+ params: ComAtprotoSpaceGetBlobParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetBlob>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceGetBlobQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceGetDelegationTokenResponse200 = {
+  data: ComAtprotoSpaceGetDelegationToken200
+  status: 200
+}
+
+export type comAtprotoSpaceGetDelegationTokenResponseSuccess = (comAtprotoSpaceGetDelegationTokenResponse200) & {
+  headers: Headers;
+};
+;
+
+export type comAtprotoSpaceGetDelegationTokenResponse = (comAtprotoSpaceGetDelegationTokenResponseSuccess)
+
+export const getComAtprotoSpaceGetDelegationTokenUrl = (params: ComAtprotoSpaceGetDelegationTokenParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.getDelegationToken?${stringifiedParams}` : `/com.atproto.space.getDelegationToken`
+}
+
+/**
+ * Get a delegation token for a space, to exchange with the space host for a space credential. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceGetDelegationToken = async (params: ComAtprotoSpaceGetDelegationTokenParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceGetDelegationTokenResponse> => {
+
+  return agentFetch<comAtprotoSpaceGetDelegationTokenResponse>(getComAtprotoSpaceGetDelegationTokenUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceGetDelegationTokenQueryKey = (params?: ComAtprotoSpaceGetDelegationTokenParams,) => {
+    return [
+    `/com.atproto.space.getDelegationToken`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceGetDelegationTokenQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError = unknown>(params: ComAtprotoSpaceGetDelegationTokenParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceGetDelegationTokenQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>> = ({ signal }) => comAtprotoSpaceGetDelegationToken(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceGetDelegationTokenQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>>
+export type ComAtprotoSpaceGetDelegationTokenQueryError = unknown
+
+
+export function useComAtprotoSpaceGetDelegationToken<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError = unknown>(
+ params: ComAtprotoSpaceGetDelegationTokenParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetDelegationToken<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError = unknown>(
+ params: ComAtprotoSpaceGetDelegationTokenParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetDelegationToken<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError = unknown>(
+ params: ComAtprotoSpaceGetDelegationTokenParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceGetDelegationToken<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError = unknown>(
+ params: ComAtprotoSpaceGetDelegationTokenParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetDelegationToken>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceGetDelegationTokenQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceGetLatestCommitResponse200 = {
+  data: ComAtprotoSpaceGetLatestCommit200
+  status: 200
+}
+
+export type comAtprotoSpaceGetLatestCommitResponseDefault = {
+  data: ComAtprotoSpaceGetLatestCommitDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceGetLatestCommitResponseSuccess = (comAtprotoSpaceGetLatestCommitResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceGetLatestCommitResponseError = (comAtprotoSpaceGetLatestCommitResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceGetLatestCommitResponse = (comAtprotoSpaceGetLatestCommitResponseSuccess | comAtprotoSpaceGetLatestCommitResponseError)
+
+export const getComAtprotoSpaceGetLatestCommitUrl = (params: ComAtprotoSpaceGetLatestCommitParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.getLatestCommit?${stringifiedParams}` : `/com.atproto.space.getLatestCommit`
+}
+
+/**
+ * Get the current commit of a space repo. Responses are authenticated with a MAC. Requires auth as the repo's account or with a space credential; implemented by PDS.
+ */
+export const comAtprotoSpaceGetLatestCommit = async (params: ComAtprotoSpaceGetLatestCommitParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceGetLatestCommitResponse> => {
+
+  return agentFetch<comAtprotoSpaceGetLatestCommitResponse>(getComAtprotoSpaceGetLatestCommitUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceGetLatestCommitQueryKey = (params?: ComAtprotoSpaceGetLatestCommitParams,) => {
+    return [
+    `/com.atproto.space.getLatestCommit`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceGetLatestCommitQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError = ComAtprotoSpaceGetLatestCommitDefault>(params: ComAtprotoSpaceGetLatestCommitParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceGetLatestCommitQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>> = ({ signal }) => comAtprotoSpaceGetLatestCommit(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceGetLatestCommitQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>>
+export type ComAtprotoSpaceGetLatestCommitQueryError = ComAtprotoSpaceGetLatestCommitDefault
+
+
+export function useComAtprotoSpaceGetLatestCommit<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError = ComAtprotoSpaceGetLatestCommitDefault>(
+ params: ComAtprotoSpaceGetLatestCommitParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetLatestCommit<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError = ComAtprotoSpaceGetLatestCommitDefault>(
+ params: ComAtprotoSpaceGetLatestCommitParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetLatestCommit<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError = ComAtprotoSpaceGetLatestCommitDefault>(
+ params: ComAtprotoSpaceGetLatestCommitParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceGetLatestCommit<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError = ComAtprotoSpaceGetLatestCommitDefault>(
+ params: ComAtprotoSpaceGetLatestCommitParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetLatestCommit>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceGetLatestCommitQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceGetRecordResponse200 = {
+  data: ComAtprotoSpaceGetRecord200
+  status: 200
+}
+
+export type comAtprotoSpaceGetRecordResponseDefault = {
+  data: ComAtprotoSpaceGetRecordDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceGetRecordResponseSuccess = (comAtprotoSpaceGetRecordResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceGetRecordResponseError = (comAtprotoSpaceGetRecordResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceGetRecordResponse = (comAtprotoSpaceGetRecordResponseSuccess | comAtprotoSpaceGetRecordResponseError)
+
+export const getComAtprotoSpaceGetRecordUrl = (params: ComAtprotoSpaceGetRecordParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.getRecord?${stringifiedParams}` : `/com.atproto.space.getRecord`
+}
+
+/**
+ * Get a single record from a space repo. Responses are authenticated with a MAC. Requires auth as the repo's account or with a space credential; implemented by PDS.
+ */
+export const comAtprotoSpaceGetRecord = async (params: ComAtprotoSpaceGetRecordParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceGetRecordResponse> => {
+
+  return agentFetch<comAtprotoSpaceGetRecordResponse>(getComAtprotoSpaceGetRecordUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceGetRecordQueryKey = (params?: ComAtprotoSpaceGetRecordParams,) => {
+    return [
+    `/com.atproto.space.getRecord`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceGetRecordQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError = ComAtprotoSpaceGetRecordDefault>(params: ComAtprotoSpaceGetRecordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceGetRecordQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>> = ({ signal }) => comAtprotoSpaceGetRecord(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceGetRecordQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>>
+export type ComAtprotoSpaceGetRecordQueryError = ComAtprotoSpaceGetRecordDefault
+
+
+export function useComAtprotoSpaceGetRecord<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError = ComAtprotoSpaceGetRecordDefault>(
+ params: ComAtprotoSpaceGetRecordParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetRecord<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError = ComAtprotoSpaceGetRecordDefault>(
+ params: ComAtprotoSpaceGetRecordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetRecord<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError = ComAtprotoSpaceGetRecordDefault>(
+ params: ComAtprotoSpaceGetRecordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceGetRecord<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError = ComAtprotoSpaceGetRecordDefault>(
+ params: ComAtprotoSpaceGetRecordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRecord>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceGetRecordQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceGetRepoResponseDefault = {
+  data: ComAtprotoSpaceGetRepoDefault
+  status: number
+}
+
+;
+export type comAtprotoSpaceGetRepoResponseError = (comAtprotoSpaceGetRepoResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceGetRepoResponse = (comAtprotoSpaceGetRepoResponseError)
+
+export const getComAtprotoSpaceGetRepoUrl = (params: ComAtprotoSpaceGetRepoParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.getRepo?${stringifiedParams}` : `/com.atproto.space.getRepo`
+}
+
+/**
+ * Download a space repo as a STAR file. Responses are authenticated with a MAC. Requires auth as the repo's account or with a space credential; implemented by PDS.
+ */
+export const comAtprotoSpaceGetRepo = async (params: ComAtprotoSpaceGetRepoParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceGetRepoResponse> => {
+
+  return agentFetch<comAtprotoSpaceGetRepoResponse>(getComAtprotoSpaceGetRepoUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceGetRepoQueryKey = (params?: ComAtprotoSpaceGetRepoParams,) => {
+    return [
+    `/com.atproto.space.getRepo`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceGetRepoQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError = ComAtprotoSpaceGetRepoDefault>(params: ComAtprotoSpaceGetRepoParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceGetRepoQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>> = ({ signal }) => comAtprotoSpaceGetRepo(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceGetRepoQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>>
+export type ComAtprotoSpaceGetRepoQueryError = ComAtprotoSpaceGetRepoDefault
+
+
+export function useComAtprotoSpaceGetRepo<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError = ComAtprotoSpaceGetRepoDefault>(
+ params: ComAtprotoSpaceGetRepoParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetRepo<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError = ComAtprotoSpaceGetRepoDefault>(
+ params: ComAtprotoSpaceGetRepoParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetRepo<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError = ComAtprotoSpaceGetRepoDefault>(
+ params: ComAtprotoSpaceGetRepoParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceGetRepo<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError = ComAtprotoSpaceGetRepoDefault>(
+ params: ComAtprotoSpaceGetRepoParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetRepo>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceGetRepoQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceGetSpaceResponse200 = {
+  data: ComAtprotoSpaceGetSpace200
+  status: 200
+}
+
+export type comAtprotoSpaceGetSpaceResponseDefault = {
+  data: ComAtprotoSpaceGetSpaceDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceGetSpaceResponseSuccess = (comAtprotoSpaceGetSpaceResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceGetSpaceResponseError = (comAtprotoSpaceGetSpaceResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceGetSpaceResponse = (comAtprotoSpaceGetSpaceResponseSuccess | comAtprotoSpaceGetSpaceResponseError)
+
+export const getComAtprotoSpaceGetSpaceUrl = (params: ComAtprotoSpaceGetSpaceParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.getSpace?${stringifiedParams}` : `/com.atproto.space.getSpace`
+}
+
+/**
+ * Get a space and its policy. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoSpaceGetSpace = async (params: ComAtprotoSpaceGetSpaceParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceGetSpaceResponse> => {
+
+  return agentFetch<comAtprotoSpaceGetSpaceResponse>(getComAtprotoSpaceGetSpaceUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceGetSpaceQueryKey = (params?: ComAtprotoSpaceGetSpaceParams,) => {
+    return [
+    `/com.atproto.space.getSpace`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceGetSpaceQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError = ComAtprotoSpaceGetSpaceDefault>(params: ComAtprotoSpaceGetSpaceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceGetSpaceQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>> = ({ signal }) => comAtprotoSpaceGetSpace(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceGetSpaceQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>>
+export type ComAtprotoSpaceGetSpaceQueryError = ComAtprotoSpaceGetSpaceDefault
+
+
+export function useComAtprotoSpaceGetSpace<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError = ComAtprotoSpaceGetSpaceDefault>(
+ params: ComAtprotoSpaceGetSpaceParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetSpace<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError = ComAtprotoSpaceGetSpaceDefault>(
+ params: ComAtprotoSpaceGetSpaceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceGetSpace<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError = ComAtprotoSpaceGetSpaceDefault>(
+ params: ComAtprotoSpaceGetSpaceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceGetSpace<TData = Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError = ComAtprotoSpaceGetSpaceDefault>(
+ params: ComAtprotoSpaceGetSpaceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceGetSpace>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceGetSpaceQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceImportRepoResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceImportRepoResponseDefault = {
+  data: ComAtprotoSpaceImportRepoDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceImportRepoResponseSuccess = (comAtprotoSpaceImportRepoResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceImportRepoResponseError = (comAtprotoSpaceImportRepoResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceImportRepoResponse = (comAtprotoSpaceImportRepoResponseSuccess | comAtprotoSpaceImportRepoResponseError)
+
+export const getComAtprotoSpaceImportRepoUrl = () => {
+
+
+
+
+  return `/com.atproto.space.importRepo`
+}
+
+/**
+ * Import the authenticated account's space repo from a STAR file, for account migration. If the account is the space's authority, the space must first be imported with importSpaceMeta. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceImportRepo = async (comAtprotoSpaceImportRepoBody: Blob, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceImportRepoResponse> => {
+
+  return agentFetch<comAtprotoSpaceImportRepoResponse>(getComAtprotoSpaceImportRepoUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/vnd.dasl.star', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceImportRepoBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceImportRepoMutationOptions = <TError = ComAtprotoSpaceImportRepoDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceImportRepo>>, TError,{data: Blob}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceImportRepo>>, TError,{data: Blob}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceImportRepo'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceImportRepo>>, {data: Blob}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceImportRepo(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceImportRepoMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceImportRepo>>>
+    export type ComAtprotoSpaceImportRepoMutationBody = Blob
+    export type ComAtprotoSpaceImportRepoMutationError = ComAtprotoSpaceImportRepoDefault
+
+    export const useComAtprotoSpaceImportRepo = <TError = ComAtprotoSpaceImportRepoDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceImportRepo>>, TError,{data: Blob}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceImportRepo>>,
+        TError,
+        {data: Blob},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceImportRepoMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceImportSpaceMetaResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceImportSpaceMetaResponseDefault = {
+  data: ComAtprotoSpaceImportSpaceMetaDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceImportSpaceMetaResponseSuccess = (comAtprotoSpaceImportSpaceMetaResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceImportSpaceMetaResponseError = (comAtprotoSpaceImportSpaceMetaResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceImportSpaceMetaResponse = (comAtprotoSpaceImportSpaceMetaResponseSuccess | comAtprotoSpaceImportSpaceMetaResponseError)
+
+export const getComAtprotoSpaceImportSpaceMetaUrl = () => {
+
+
+
+
+  return `/com.atproto.space.importSpaceMeta`
+}
+
+/**
+ * Import a space's state from an archive produced by exportSpaceMeta, for account migration. Must be called before importing the authority's space repo with importRepo. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoSpaceImportSpaceMeta = async (comAtprotoSpaceImportSpaceMetaBody: Blob, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceImportSpaceMetaResponse> => {
+
+  return agentFetch<comAtprotoSpaceImportSpaceMetaResponse>(getComAtprotoSpaceImportSpaceMetaUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/vnd.dasl.star', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceImportSpaceMetaBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceImportSpaceMetaMutationOptions = <TError = ComAtprotoSpaceImportSpaceMetaDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceImportSpaceMeta>>, TError,{data: Blob}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceImportSpaceMeta>>, TError,{data: Blob}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceImportSpaceMeta'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceImportSpaceMeta>>, {data: Blob}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceImportSpaceMeta(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceImportSpaceMetaMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceImportSpaceMeta>>>
+    export type ComAtprotoSpaceImportSpaceMetaMutationBody = Blob
+    export type ComAtprotoSpaceImportSpaceMetaMutationError = ComAtprotoSpaceImportSpaceMetaDefault
+
+    export const useComAtprotoSpaceImportSpaceMeta = <TError = ComAtprotoSpaceImportSpaceMetaDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceImportSpaceMeta>>, TError,{data: Blob}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceImportSpaceMeta>>,
+        TError,
+        {data: Blob},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceImportSpaceMetaMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceListBlobsResponse200 = {
+  data: ComAtprotoSpaceListBlobs200
+  status: 200
+}
+
+export type comAtprotoSpaceListBlobsResponseDefault = {
+  data: ComAtprotoSpaceListBlobsDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceListBlobsResponseSuccess = (comAtprotoSpaceListBlobsResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceListBlobsResponseError = (comAtprotoSpaceListBlobsResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceListBlobsResponse = (comAtprotoSpaceListBlobsResponseSuccess | comAtprotoSpaceListBlobsResponseError)
+
+export const getComAtprotoSpaceListBlobsUrl = (params: ComAtprotoSpaceListBlobsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.listBlobs?${stringifiedParams}` : `/com.atproto.space.listBlobs`
+}
+
+/**
+ * List blob CIDs referenced by records in a space repo. Requires auth as the repo's account or with a space credential; implemented by PDS.
+ */
+export const comAtprotoSpaceListBlobs = async (params: ComAtprotoSpaceListBlobsParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceListBlobsResponse> => {
+
+  return agentFetch<comAtprotoSpaceListBlobsResponse>(getComAtprotoSpaceListBlobsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceListBlobsQueryKey = (params?: ComAtprotoSpaceListBlobsParams,) => {
+    return [
+    `/com.atproto.space.listBlobs`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceListBlobsQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError = ComAtprotoSpaceListBlobsDefault>(params: ComAtprotoSpaceListBlobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceListBlobsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>> = ({ signal }) => comAtprotoSpaceListBlobs(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceListBlobsQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>>
+export type ComAtprotoSpaceListBlobsQueryError = ComAtprotoSpaceListBlobsDefault
+
+
+export function useComAtprotoSpaceListBlobs<TData = Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError = ComAtprotoSpaceListBlobsDefault>(
+ params: ComAtprotoSpaceListBlobsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListBlobs<TData = Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError = ComAtprotoSpaceListBlobsDefault>(
+ params: ComAtprotoSpaceListBlobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListBlobs<TData = Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError = ComAtprotoSpaceListBlobsDefault>(
+ params: ComAtprotoSpaceListBlobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceListBlobs<TData = Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError = ComAtprotoSpaceListBlobsDefault>(
+ params: ComAtprotoSpaceListBlobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListBlobs>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceListBlobsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceListRecordsResponse200 = {
+  data: ComAtprotoSpaceListRecords200
+  status: 200
+}
+
+export type comAtprotoSpaceListRecordsResponseDefault = {
+  data: ComAtprotoSpaceListRecordsDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceListRecordsResponseSuccess = (comAtprotoSpaceListRecordsResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceListRecordsResponseError = (comAtprotoSpaceListRecordsResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceListRecordsResponse = (comAtprotoSpaceListRecordsResponseSuccess | comAtprotoSpaceListRecordsResponseError)
+
+export const getComAtprotoSpaceListRecordsUrl = (params: ComAtprotoSpaceListRecordsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.listRecords?${stringifiedParams}` : `/com.atproto.space.listRecords`
+}
+
+/**
+ * List records in a space repo, optionally filtered by collection. Requires auth as the repo's account or with a space credential; implemented by PDS.
+ */
+export const comAtprotoSpaceListRecords = async (params: ComAtprotoSpaceListRecordsParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceListRecordsResponse> => {
+
+  return agentFetch<comAtprotoSpaceListRecordsResponse>(getComAtprotoSpaceListRecordsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceListRecordsQueryKey = (params?: ComAtprotoSpaceListRecordsParams,) => {
+    return [
+    `/com.atproto.space.listRecords`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceListRecordsQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError = ComAtprotoSpaceListRecordsDefault>(params: ComAtprotoSpaceListRecordsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceListRecordsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>> = ({ signal }) => comAtprotoSpaceListRecords(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceListRecordsQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>>
+export type ComAtprotoSpaceListRecordsQueryError = ComAtprotoSpaceListRecordsDefault
+
+
+export function useComAtprotoSpaceListRecords<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError = ComAtprotoSpaceListRecordsDefault>(
+ params: ComAtprotoSpaceListRecordsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListRecords<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError = ComAtprotoSpaceListRecordsDefault>(
+ params: ComAtprotoSpaceListRecordsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListRecords<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError = ComAtprotoSpaceListRecordsDefault>(
+ params: ComAtprotoSpaceListRecordsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceListRecords<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError = ComAtprotoSpaceListRecordsDefault>(
+ params: ComAtprotoSpaceListRecordsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRecords>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceListRecordsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceListRepoOpsResponse200 = {
+  data: ComAtprotoSpaceListRepoOps200
+  status: 200
+}
+
+export type comAtprotoSpaceListRepoOpsResponseDefault = {
+  data: ComAtprotoSpaceListRepoOpsDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceListRepoOpsResponseSuccess = (comAtprotoSpaceListRepoOpsResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceListRepoOpsResponseError = (comAtprotoSpaceListRepoOpsResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceListRepoOpsResponse = (comAtprotoSpaceListRepoOpsResponseSuccess | comAtprotoSpaceListRepoOpsResponseError)
+
+export const getComAtprotoSpaceListRepoOpsUrl = (params: ComAtprotoSpaceListRepoOpsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.listRepoOps?${stringifiedParams}` : `/com.atproto.space.listRepoOps`
+}
+
+/**
+ * List operations on a space repo after a given revision. Used for incremental sync. Hosts may truncate the log, so use getRepo for a full sync. Responses are authenticated with a MAC. Requires auth as the repo's account or with a space credential; implemented by PDS.
+ */
+export const comAtprotoSpaceListRepoOps = async (params: ComAtprotoSpaceListRepoOpsParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceListRepoOpsResponse> => {
+
+  return agentFetch<comAtprotoSpaceListRepoOpsResponse>(getComAtprotoSpaceListRepoOpsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceListRepoOpsQueryKey = (params?: ComAtprotoSpaceListRepoOpsParams,) => {
+    return [
+    `/com.atproto.space.listRepoOps`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceListRepoOpsQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError = ComAtprotoSpaceListRepoOpsDefault>(params: ComAtprotoSpaceListRepoOpsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceListRepoOpsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>> = ({ signal }) => comAtprotoSpaceListRepoOps(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceListRepoOpsQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>>
+export type ComAtprotoSpaceListRepoOpsQueryError = ComAtprotoSpaceListRepoOpsDefault
+
+
+export function useComAtprotoSpaceListRepoOps<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError = ComAtprotoSpaceListRepoOpsDefault>(
+ params: ComAtprotoSpaceListRepoOpsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListRepoOps<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError = ComAtprotoSpaceListRepoOpsDefault>(
+ params: ComAtprotoSpaceListRepoOpsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListRepoOps<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError = ComAtprotoSpaceListRepoOpsDefault>(
+ params: ComAtprotoSpaceListRepoOpsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceListRepoOps<TData = Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError = ComAtprotoSpaceListRepoOpsDefault>(
+ params: ComAtprotoSpaceListRepoOpsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListRepoOps>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceListRepoOpsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceListSpacesResponse200 = {
+  data: ComAtprotoSpaceListSpaces200
+  status: 200
+}
+
+export type comAtprotoSpaceListSpacesResponseDefault = {
+  data: ComAtprotoSpaceListSpacesDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceListSpacesResponseSuccess = (comAtprotoSpaceListSpacesResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceListSpacesResponseError = (comAtprotoSpaceListSpacesResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceListSpacesResponse = (comAtprotoSpaceListSpacesResponseSuccess | comAtprotoSpaceListSpacesResponseError)
+
+export const getComAtprotoSpaceListSpacesUrl = (params?: ComAtprotoSpaceListSpacesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.listSpaces?${stringifiedParams}` : `/com.atproto.space.listSpaces`
+}
+
+/**
+ * List spaces that the authenticated account has written to or is the authority for. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpaceListSpaces = async (params?: ComAtprotoSpaceListSpacesParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceListSpacesResponse> => {
+
+  return agentFetch<comAtprotoSpaceListSpacesResponse>(getComAtprotoSpaceListSpacesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceListSpacesQueryKey = (params?: ComAtprotoSpaceListSpacesParams,) => {
+    return [
+    `/com.atproto.space.listSpaces`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceListSpacesQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError = ComAtprotoSpaceListSpacesDefault>(params?: ComAtprotoSpaceListSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceListSpacesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>> = ({ signal }) => comAtprotoSpaceListSpaces(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceListSpacesQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>>
+export type ComAtprotoSpaceListSpacesQueryError = ComAtprotoSpaceListSpacesDefault
+
+
+export function useComAtprotoSpaceListSpaces<TData = Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError = ComAtprotoSpaceListSpacesDefault>(
+ params: undefined |  ComAtprotoSpaceListSpacesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListSpaces<TData = Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError = ComAtprotoSpaceListSpacesDefault>(
+ params?: ComAtprotoSpaceListSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListSpaces<TData = Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError = ComAtprotoSpaceListSpacesDefault>(
+ params?: ComAtprotoSpaceListSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceListSpaces<TData = Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError = ComAtprotoSpaceListSpacesDefault>(
+ params?: ComAtprotoSpaceListSpacesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListSpaces>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceListSpacesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceListWritersResponse200 = {
+  data: ComAtprotoSpaceListWriters200
+  status: 200
+}
+
+export type comAtprotoSpaceListWritersResponseDefault = {
+  data: ComAtprotoSpaceListWritersDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceListWritersResponseSuccess = (comAtprotoSpaceListWritersResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceListWritersResponseError = (comAtprotoSpaceListWritersResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceListWritersResponse = (comAtprotoSpaceListWritersResponseSuccess | comAtprotoSpaceListWritersResponseError)
+
+export const getComAtprotoSpaceListWritersUrl = (params: ComAtprotoSpaceListWritersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/com.atproto.space.listWriters?${stringifiedParams}` : `/com.atproto.space.listWriters`
+}
+
+/**
+ * List the repos in a space's writer set, with the latest known state of each: its current revision, or its removal from the writer set. Requires a space credential, implemented by the space host.
+ */
+export const comAtprotoSpaceListWriters = async (params: ComAtprotoSpaceListWritersParams, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceListWritersResponse> => {
+
+  return agentFetch<comAtprotoSpaceListWritersResponse>(getComAtprotoSpaceListWritersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceListWritersQueryKey = (params?: ComAtprotoSpaceListWritersParams,) => {
+    return [
+    `/com.atproto.space.listWriters`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getComAtprotoSpaceListWritersQueryOptions = <TData = Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError = ComAtprotoSpaceListWritersDefault>(params: ComAtprotoSpaceListWritersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getComAtprotoSpaceListWritersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>> = ({ signal }) => comAtprotoSpaceListWriters(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ComAtprotoSpaceListWritersQueryResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>>
+export type ComAtprotoSpaceListWritersQueryError = ComAtprotoSpaceListWritersDefault
+
+
+export function useComAtprotoSpaceListWriters<TData = Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError = ComAtprotoSpaceListWritersDefault>(
+ params: ComAtprotoSpaceListWritersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListWriters<TData = Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError = ComAtprotoSpaceListWritersDefault>(
+ params: ComAtprotoSpaceListWritersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>,
+          TError,
+          Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useComAtprotoSpaceListWriters<TData = Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError = ComAtprotoSpaceListWritersDefault>(
+ params: ComAtprotoSpaceListWritersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useComAtprotoSpaceListWriters<TData = Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError = ComAtprotoSpaceListWritersDefault>(
+ params: ComAtprotoSpaceListWritersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof comAtprotoSpaceListWriters>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getComAtprotoSpaceListWritersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type comAtprotoSpaceNotifyCredentialsRevokedResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceNotifyCredentialsRevokedResponseSuccess = (comAtprotoSpaceNotifyCredentialsRevokedResponse200) & {
+  headers: Headers;
+};
+;
+
+export type comAtprotoSpaceNotifyCredentialsRevokedResponse = (comAtprotoSpaceNotifyCredentialsRevokedResponseSuccess)
+
+export const getComAtprotoSpaceNotifyCredentialsRevokedUrl = () => {
+
+
+
+
+  return `/com.atproto.space.notifyCredentialsRevoked`
+}
+
+/**
+ * Notify a repo host that space credentials have been revoked. Sent by the space host. Requires service auth, implemented by PDS.
+ */
+export const comAtprotoSpaceNotifyCredentialsRevoked = async (comAtprotoSpaceNotifyCredentialsRevokedBody: ComAtprotoSpaceNotifyCredentialsRevokedBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceNotifyCredentialsRevokedResponse> => {
+
+  return agentFetch<comAtprotoSpaceNotifyCredentialsRevokedResponse>(getComAtprotoSpaceNotifyCredentialsRevokedUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceNotifyCredentialsRevokedBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceNotifyCredentialsRevokedMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifyCredentialsRevoked>>, TError,{data: ComAtprotoSpaceNotifyCredentialsRevokedBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifyCredentialsRevoked>>, TError,{data: ComAtprotoSpaceNotifyCredentialsRevokedBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceNotifyCredentialsRevoked'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceNotifyCredentialsRevoked>>, {data: ComAtprotoSpaceNotifyCredentialsRevokedBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceNotifyCredentialsRevoked(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceNotifyCredentialsRevokedMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceNotifyCredentialsRevoked>>>
+    export type ComAtprotoSpaceNotifyCredentialsRevokedMutationBody = ComAtprotoSpaceNotifyCredentialsRevokedBody
+    export type ComAtprotoSpaceNotifyCredentialsRevokedMutationError = unknown
+
+    export const useComAtprotoSpaceNotifyCredentialsRevoked = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifyCredentialsRevoked>>, TError,{data: ComAtprotoSpaceNotifyCredentialsRevokedBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceNotifyCredentialsRevoked>>,
+        TError,
+        {data: ComAtprotoSpaceNotifyCredentialsRevokedBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceNotifyCredentialsRevokedMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceNotifyRepoUpdateResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceNotifyRepoUpdateResponseDefault = {
+  data: ComAtprotoSpaceNotifyRepoUpdateDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceNotifyRepoUpdateResponseSuccess = (comAtprotoSpaceNotifyRepoUpdateResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceNotifyRepoUpdateResponseError = (comAtprotoSpaceNotifyRepoUpdateResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceNotifyRepoUpdateResponse = (comAtprotoSpaceNotifyRepoUpdateResponseSuccess | comAtprotoSpaceNotifyRepoUpdateResponseError)
+
+export const getComAtprotoSpaceNotifyRepoUpdateUrl = () => {
+
+
+
+
+  return `/com.atproto.space.notifyRepoUpdate`
+}
+
+/**
+ * Notify the space host that a space repo has been updated. Sent by repo hosts, with service auth.
+ */
+export const comAtprotoSpaceNotifyRepoUpdate = async (comAtprotoSpaceNotifyRepoUpdateBody: ComAtprotoSpaceNotifyRepoUpdateBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceNotifyRepoUpdateResponse> => {
+
+  return agentFetch<comAtprotoSpaceNotifyRepoUpdateResponse>(getComAtprotoSpaceNotifyRepoUpdateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceNotifyRepoUpdateBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceNotifyRepoUpdateMutationOptions = <TError = ComAtprotoSpaceNotifyRepoUpdateDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifyRepoUpdate>>, TError,{data: ComAtprotoSpaceNotifyRepoUpdateBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifyRepoUpdate>>, TError,{data: ComAtprotoSpaceNotifyRepoUpdateBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceNotifyRepoUpdate'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceNotifyRepoUpdate>>, {data: ComAtprotoSpaceNotifyRepoUpdateBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceNotifyRepoUpdate(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceNotifyRepoUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceNotifyRepoUpdate>>>
+    export type ComAtprotoSpaceNotifyRepoUpdateMutationBody = ComAtprotoSpaceNotifyRepoUpdateBody
+    export type ComAtprotoSpaceNotifyRepoUpdateMutationError = ComAtprotoSpaceNotifyRepoUpdateDefault
+
+    export const useComAtprotoSpaceNotifyRepoUpdate = <TError = ComAtprotoSpaceNotifyRepoUpdateDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifyRepoUpdate>>, TError,{data: ComAtprotoSpaceNotifyRepoUpdateBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceNotifyRepoUpdate>>,
+        TError,
+        {data: ComAtprotoSpaceNotifyRepoUpdateBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceNotifyRepoUpdateMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceNotifySpaceUpdateResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceNotifySpaceUpdateResponseSuccess = (comAtprotoSpaceNotifySpaceUpdateResponse200) & {
+  headers: Headers;
+};
+;
+
+export type comAtprotoSpaceNotifySpaceUpdateResponse = (comAtprotoSpaceNotifySpaceUpdateResponseSuccess)
+
+export const getComAtprotoSpaceNotifySpaceUpdateUrl = () => {
+
+
+
+
+  return `/com.atproto.space.notifySpaceUpdate`
+}
+
+/**
+ * Notify a syncing service of an update to a space. Sent by the space host to the notification endpoint registered through authorizeSpaceSync.
+ */
+export const comAtprotoSpaceNotifySpaceUpdate = async (comAtprotoSpaceNotifySpaceUpdateBody: ComAtprotoSpaceNotifySpaceUpdateBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceNotifySpaceUpdateResponse> => {
+
+  return agentFetch<comAtprotoSpaceNotifySpaceUpdateResponse>(getComAtprotoSpaceNotifySpaceUpdateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceNotifySpaceUpdateBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceNotifySpaceUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifySpaceUpdate>>, TError,{data: ComAtprotoSpaceNotifySpaceUpdateBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifySpaceUpdate>>, TError,{data: ComAtprotoSpaceNotifySpaceUpdateBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceNotifySpaceUpdate'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceNotifySpaceUpdate>>, {data: ComAtprotoSpaceNotifySpaceUpdateBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceNotifySpaceUpdate(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceNotifySpaceUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceNotifySpaceUpdate>>>
+    export type ComAtprotoSpaceNotifySpaceUpdateMutationBody = ComAtprotoSpaceNotifySpaceUpdateBody
+    export type ComAtprotoSpaceNotifySpaceUpdateMutationError = unknown
+
+    export const useComAtprotoSpaceNotifySpaceUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceNotifySpaceUpdate>>, TError,{data: ComAtprotoSpaceNotifySpaceUpdateBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceNotifySpaceUpdate>>,
+        TError,
+        {data: ComAtprotoSpaceNotifySpaceUpdateBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceNotifySpaceUpdateMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpacePutRecordResponse200 = {
+  data: ComAtprotoSpacePutRecord200
+  status: 200
+}
+
+export type comAtprotoSpacePutRecordResponseDefault = {
+  data: ComAtprotoSpacePutRecordDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpacePutRecordResponseSuccess = (comAtprotoSpacePutRecordResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpacePutRecordResponseError = (comAtprotoSpacePutRecordResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpacePutRecordResponse = (comAtprotoSpacePutRecordResponseSuccess | comAtprotoSpacePutRecordResponseError)
+
+export const getComAtprotoSpacePutRecordUrl = () => {
+
+
+
+
+  return `/com.atproto.space.putRecord`
+}
+
+/**
+ * Write a record in a space repo, creating or updating it as needed. Requires auth, implemented by PDS.
+ */
+export const comAtprotoSpacePutRecord = async (comAtprotoSpacePutRecordBody: ComAtprotoSpacePutRecordBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpacePutRecordResponse> => {
+
+  return agentFetch<comAtprotoSpacePutRecordResponse>(getComAtprotoSpacePutRecordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpacePutRecordBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpacePutRecordMutationOptions = <TError = ComAtprotoSpacePutRecordDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpacePutRecord>>, TError,{data: ComAtprotoSpacePutRecordBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpacePutRecord>>, TError,{data: ComAtprotoSpacePutRecordBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpacePutRecord'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpacePutRecord>>, {data: ComAtprotoSpacePutRecordBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpacePutRecord(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpacePutRecordMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpacePutRecord>>>
+    export type ComAtprotoSpacePutRecordMutationBody = ComAtprotoSpacePutRecordBody
+    export type ComAtprotoSpacePutRecordMutationError = ComAtprotoSpacePutRecordDefault
+
+    export const useComAtprotoSpacePutRecord = <TError = ComAtprotoSpacePutRecordDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpacePutRecord>>, TError,{data: ComAtprotoSpacePutRecordBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpacePutRecord>>,
+        TError,
+        {data: ComAtprotoSpacePutRecordBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpacePutRecordMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceRemoveWriterResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceRemoveWriterResponseDefault = {
+  data: ComAtprotoSpaceRemoveWriterDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceRemoveWriterResponseSuccess = (comAtprotoSpaceRemoveWriterResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceRemoveWriterResponseError = (comAtprotoSpaceRemoveWriterResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceRemoveWriterResponse = (comAtprotoSpaceRemoveWriterResponseSuccess | comAtprotoSpaceRemoveWriterResponseError)
+
+export const getComAtprotoSpaceRemoveWriterUrl = () => {
+
+
+
+
+  return `/com.atproto.space.removeWriter`
+}
+
+/**
+ * Remove an account from a space's writer set, as returned by listWriters. The removal is sent to registered syncers. The account is added back if it makes another authorized write to the space. Does nothing if the account is not in the writer set. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoSpaceRemoveWriter = async (comAtprotoSpaceRemoveWriterBody: ComAtprotoSpaceRemoveWriterBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceRemoveWriterResponse> => {
+
+  return agentFetch<comAtprotoSpaceRemoveWriterResponse>(getComAtprotoSpaceRemoveWriterUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceRemoveWriterBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceRemoveWriterMutationOptions = <TError = ComAtprotoSpaceRemoveWriterDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceRemoveWriter>>, TError,{data: ComAtprotoSpaceRemoveWriterBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceRemoveWriter>>, TError,{data: ComAtprotoSpaceRemoveWriterBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceRemoveWriter'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceRemoveWriter>>, {data: ComAtprotoSpaceRemoveWriterBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceRemoveWriter(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceRemoveWriterMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceRemoveWriter>>>
+    export type ComAtprotoSpaceRemoveWriterMutationBody = ComAtprotoSpaceRemoveWriterBody
+    export type ComAtprotoSpaceRemoveWriterMutationError = ComAtprotoSpaceRemoveWriterDefault
+
+    export const useComAtprotoSpaceRemoveWriter = <TError = ComAtprotoSpaceRemoveWriterDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceRemoveWriter>>, TError,{data: ComAtprotoSpaceRemoveWriterBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceRemoveWriter>>,
+        TError,
+        {data: ComAtprotoSpaceRemoveWriterBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceRemoveWriterMutationOptions(options), queryClient);
+    }
+
+export type comAtprotoSpaceUpdateSpaceResponse200 = {
+  data: void
+  status: 200
+}
+
+export type comAtprotoSpaceUpdateSpaceResponseDefault = {
+  data: ComAtprotoSpaceUpdateSpaceDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type comAtprotoSpaceUpdateSpaceResponseSuccess = (comAtprotoSpaceUpdateSpaceResponse200) & {
+  headers: Headers;
+};
+export type comAtprotoSpaceUpdateSpaceResponseError = (comAtprotoSpaceUpdateSpaceResponseDefault) & {
+  headers: Headers;
+};
+
+export type comAtprotoSpaceUpdateSpaceResponse = (comAtprotoSpaceUpdateSpaceResponseSuccess | comAtprotoSpaceUpdateSpaceResponseError)
+
+export const getComAtprotoSpaceUpdateSpaceUrl = () => {
+
+
+
+
+  return `/com.atproto.space.updateSpace`
+}
+
+/**
+ * Replace the policy of a space. Changing to a different policy type discards state held by the previous policy, such as a member list. Requires auth as the space authority, implemented by PDS.
+ */
+export const comAtprotoSpaceUpdateSpace = async (comAtprotoSpaceUpdateSpaceBody: ComAtprotoSpaceUpdateSpaceBody, options?: Parameters<typeof agentFetch>[1]): Promise<comAtprotoSpaceUpdateSpaceResponse> => {
+
+  return agentFetch<comAtprotoSpaceUpdateSpaceResponse>(getComAtprotoSpaceUpdateSpaceUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comAtprotoSpaceUpdateSpaceBody)
+  }
+);}
+
+
+
+
+
+export const getComAtprotoSpaceUpdateSpaceMutationOptions = <TError = ComAtprotoSpaceUpdateSpaceDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceUpdateSpace>>, TError,{data: ComAtprotoSpaceUpdateSpaceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceUpdateSpace>>, TError,{data: ComAtprotoSpaceUpdateSpaceBody}, TContext> => {
+
+const mutationKey = ['comAtprotoSpaceUpdateSpace'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof comAtprotoSpaceUpdateSpace>>, {data: ComAtprotoSpaceUpdateSpaceBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  comAtprotoSpaceUpdateSpace(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ComAtprotoSpaceUpdateSpaceMutationResult = NonNullable<Awaited<ReturnType<typeof comAtprotoSpaceUpdateSpace>>>
+    export type ComAtprotoSpaceUpdateSpaceMutationBody = ComAtprotoSpaceUpdateSpaceBody
+    export type ComAtprotoSpaceUpdateSpaceMutationError = ComAtprotoSpaceUpdateSpaceDefault
+
+    export const useComAtprotoSpaceUpdateSpace = <TError = ComAtprotoSpaceUpdateSpaceDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof comAtprotoSpaceUpdateSpace>>, TError,{data: ComAtprotoSpaceUpdateSpaceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof comAtprotoSpaceUpdateSpace>>,
+        TError,
+        {data: ComAtprotoSpaceUpdateSpaceBody},
+        TContext
+      > => {
+      return useMutation(getComAtprotoSpaceUpdateSpaceMutationOptions(options), queryClient);
     }
 
 export type comAtprotoSyncGetBlobResponseDefault = {
@@ -26276,131 +30936,6 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getComAtprotoTempRevokeAccountCredentialsMutationOptions(options), queryClient);
     }
 
-export type internalBskyActorGetProfilesResponse200 = {
-  data: InternalBskyActorGetProfiles200
-  status: 200
-}
-
-export type internalBskyActorGetProfilesResponseSuccess = (internalBskyActorGetProfilesResponse200) & {
-  headers: Headers;
-};
-;
-
-export type internalBskyActorGetProfilesResponse = (internalBskyActorGetProfilesResponseSuccess)
-
-export const getInternalBskyActorGetProfilesUrl = (params: InternalBskyActorGetProfilesParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    const explodeParameters = ["dids","socialProof"];
-
-    if (Array.isArray(value) && explodeParameters.includes(key)) {
-      value.forEach((v) => {
-        normalizedParams.append(key, v === null ? 'null' : String(v));
-      });
-      return;
-    }
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/internal.bsky.actor.getProfiles?${stringifiedParams}` : `/internal.bsky.actor.getProfiles`
-}
-
-/**
- * Get detailed profile views of multiple actors, hydrating social proof (known followers) only for a subset of them. Intended for internal service-to-service use.
- */
-export const internalBskyActorGetProfiles = async (params: InternalBskyActorGetProfilesParams, options?: Parameters<typeof agentFetch>[1]): Promise<internalBskyActorGetProfilesResponse> => {
-
-  return agentFetch<internalBskyActorGetProfilesResponse>(getInternalBskyActorGetProfilesUrl(params),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getInternalBskyActorGetProfilesQueryKey = (params?: InternalBskyActorGetProfilesParams,) => {
-    return [
-    `/internal.bsky.actor.getProfiles`, ...(params ? [params] : [])
-    ] as const;
-    }
-
-
-export const getInternalBskyActorGetProfilesQueryOptions = <TData = Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError = unknown>(params: InternalBskyActorGetProfilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getInternalBskyActorGetProfilesQueryKey(params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>> = ({ signal }) => internalBskyActorGetProfiles(params, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type InternalBskyActorGetProfilesQueryResult = NonNullable<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>>
-export type InternalBskyActorGetProfilesQueryError = unknown
-
-
-export function useInternalBskyActorGetProfiles<TData = Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError = unknown>(
- params: InternalBskyActorGetProfilesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof internalBskyActorGetProfiles>>,
-          TError,
-          Awaited<ReturnType<typeof internalBskyActorGetProfiles>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof agentFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useInternalBskyActorGetProfiles<TData = Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError = unknown>(
- params: InternalBskyActorGetProfilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof internalBskyActorGetProfiles>>,
-          TError,
-          Awaited<ReturnType<typeof internalBskyActorGetProfiles>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof agentFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useInternalBskyActorGetProfiles<TData = Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError = unknown>(
- params: InternalBskyActorGetProfilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
-export function useInternalBskyActorGetProfiles<TData = Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError = unknown>(
- params: InternalBskyActorGetProfilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof internalBskyActorGetProfiles>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getInternalBskyActorGetProfilesQueryOptions(params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
 export type toolsOzoneCommunicationCreateTemplateResponse200 = {
   data: ToolsOzoneCommunicationDefsTemplateView
   status: 200
@@ -26890,6 +31425,1202 @@ export function useToolsOzoneHostingGetAccountHistory<TData = Awaited<ReturnType
 
 
 
+export type toolsOzoneInboxAppealActionedSubjectResponse200 = {
+  data: ToolsOzoneInboxDefsSubjectView
+  status: 200
+}
+
+export type toolsOzoneInboxAppealActionedSubjectResponseDefault = {
+  data: ToolsOzoneInboxAppealActionedSubjectDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type toolsOzoneInboxAppealActionedSubjectResponseSuccess = (toolsOzoneInboxAppealActionedSubjectResponse200) & {
+  headers: Headers;
+};
+export type toolsOzoneInboxAppealActionedSubjectResponseError = (toolsOzoneInboxAppealActionedSubjectResponseDefault) & {
+  headers: Headers;
+};
+
+export type toolsOzoneInboxAppealActionedSubjectResponse = (toolsOzoneInboxAppealActionedSubjectResponseSuccess | toolsOzoneInboxAppealActionedSubjectResponseError)
+
+export const getToolsOzoneInboxAppealActionedSubjectUrl = () => {
+
+
+
+
+  return `/tools.ozone.inbox.appealActionedSubject`
+}
+
+/**
+ * Appeal a moderation action affecting the user's account or content.
+ */
+export const toolsOzoneInboxAppealActionedSubject = async (toolsOzoneInboxAppealActionedSubjectBody: ToolsOzoneInboxAppealActionedSubjectBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxAppealActionedSubjectResponse> => {
+
+  return agentFetch<toolsOzoneInboxAppealActionedSubjectResponse>(getToolsOzoneInboxAppealActionedSubjectUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(toolsOzoneInboxAppealActionedSubjectBody)
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxAppealActionedSubjectMutationOptions = <TError = ToolsOzoneInboxAppealActionedSubjectDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxAppealActionedSubject>>, TError,{data: ToolsOzoneInboxAppealActionedSubjectBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxAppealActionedSubject>>, TError,{data: ToolsOzoneInboxAppealActionedSubjectBody}, TContext> => {
+
+const mutationKey = ['toolsOzoneInboxAppealActionedSubject'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toolsOzoneInboxAppealActionedSubject>>, {data: ToolsOzoneInboxAppealActionedSubjectBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toolsOzoneInboxAppealActionedSubject(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToolsOzoneInboxAppealActionedSubjectMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxAppealActionedSubject>>>
+    export type ToolsOzoneInboxAppealActionedSubjectMutationBody = ToolsOzoneInboxAppealActionedSubjectBody
+    export type ToolsOzoneInboxAppealActionedSubjectMutationError = ToolsOzoneInboxAppealActionedSubjectDefault
+
+    export const useToolsOzoneInboxAppealActionedSubject = <TError = ToolsOzoneInboxAppealActionedSubjectDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxAppealActionedSubject>>, TError,{data: ToolsOzoneInboxAppealActionedSubjectBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof toolsOzoneInboxAppealActionedSubject>>,
+        TError,
+        {data: ToolsOzoneInboxAppealActionedSubjectBody},
+        TContext
+      > => {
+      return useMutation(getToolsOzoneInboxAppealActionedSubjectMutationOptions(options), queryClient);
+    }
+
+export type toolsOzoneInboxGetAccountStatusResponse200 = {
+  data: ToolsOzoneInboxGetAccountStatus200
+  status: 200
+}
+
+export type toolsOzoneInboxGetAccountStatusResponseSuccess = (toolsOzoneInboxGetAccountStatusResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxGetAccountStatusResponse = (toolsOzoneInboxGetAccountStatusResponseSuccess)
+
+export const getToolsOzoneInboxGetAccountStatusUrl = (params?: ToolsOzoneInboxGetAccountStatusParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.getAccountStatus?${stringifiedParams}` : `/tools.ozone.inbox.getAccountStatus`
+}
+
+/**
+ * Get the authenticated account's current standing with this moderation service.
+ */
+export const toolsOzoneInboxGetAccountStatus = async (params?: ToolsOzoneInboxGetAccountStatusParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxGetAccountStatusResponse> => {
+
+  return agentFetch<toolsOzoneInboxGetAccountStatusResponse>(getToolsOzoneInboxGetAccountStatusUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxGetAccountStatusQueryKey = (params?: ToolsOzoneInboxGetAccountStatusParams,) => {
+    return [
+    `/tools.ozone.inbox.getAccountStatus`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxGetAccountStatusQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError = unknown>(params?: ToolsOzoneInboxGetAccountStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxGetAccountStatusQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>> = ({ signal }) => toolsOzoneInboxGetAccountStatus(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxGetAccountStatusQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>>
+export type ToolsOzoneInboxGetAccountStatusQueryError = unknown
+
+
+export function useToolsOzoneInboxGetAccountStatus<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError = unknown>(
+ params: undefined |  ToolsOzoneInboxGetAccountStatusParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetAccountStatus<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetAccountStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetAccountStatus<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetAccountStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxGetAccountStatus<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetAccountStatusParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetAccountStatus>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxGetAccountStatusQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxGetActionedSubjectResponse200 = {
+  data: ToolsOzoneInboxDefsSubjectViewDetail
+  status: 200
+}
+
+export type toolsOzoneInboxGetActionedSubjectResponseDefault = {
+  data: ToolsOzoneInboxGetActionedSubjectDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type toolsOzoneInboxGetActionedSubjectResponseSuccess = (toolsOzoneInboxGetActionedSubjectResponse200) & {
+  headers: Headers;
+};
+export type toolsOzoneInboxGetActionedSubjectResponseError = (toolsOzoneInboxGetActionedSubjectResponseDefault) & {
+  headers: Headers;
+};
+
+export type toolsOzoneInboxGetActionedSubjectResponse = (toolsOzoneInboxGetActionedSubjectResponseSuccess | toolsOzoneInboxGetActionedSubjectResponseError)
+
+export const getToolsOzoneInboxGetActionedSubjectUrl = (params: ToolsOzoneInboxGetActionedSubjectParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.getActionedSubject?${stringifiedParams}` : `/tools.ozone.inbox.getActionedSubject`
+}
+
+/**
+ * Get a subject belonging to the authenticated account, including its moderation action history from this moderation service.
+ */
+export const toolsOzoneInboxGetActionedSubject = async (params: ToolsOzoneInboxGetActionedSubjectParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxGetActionedSubjectResponse> => {
+
+  return agentFetch<toolsOzoneInboxGetActionedSubjectResponse>(getToolsOzoneInboxGetActionedSubjectUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxGetActionedSubjectQueryKey = (params?: ToolsOzoneInboxGetActionedSubjectParams,) => {
+    return [
+    `/tools.ozone.inbox.getActionedSubject`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxGetActionedSubjectQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError = ToolsOzoneInboxGetActionedSubjectDefault>(params: ToolsOzoneInboxGetActionedSubjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxGetActionedSubjectQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>> = ({ signal }) => toolsOzoneInboxGetActionedSubject(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxGetActionedSubjectQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>>
+export type ToolsOzoneInboxGetActionedSubjectQueryError = ToolsOzoneInboxGetActionedSubjectDefault
+
+
+export function useToolsOzoneInboxGetActionedSubject<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError = ToolsOzoneInboxGetActionedSubjectDefault>(
+ params: ToolsOzoneInboxGetActionedSubjectParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetActionedSubject<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError = ToolsOzoneInboxGetActionedSubjectDefault>(
+ params: ToolsOzoneInboxGetActionedSubjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetActionedSubject<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError = ToolsOzoneInboxGetActionedSubjectDefault>(
+ params: ToolsOzoneInboxGetActionedSubjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxGetActionedSubject<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError = ToolsOzoneInboxGetActionedSubjectDefault>(
+ params: ToolsOzoneInboxGetActionedSubjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetActionedSubject>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxGetActionedSubjectQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxGetNotificationPreferencesResponse200 = {
+  data: ToolsOzoneInboxGetNotificationPreferences200
+  status: 200
+}
+
+export type toolsOzoneInboxGetNotificationPreferencesResponseSuccess = (toolsOzoneInboxGetNotificationPreferencesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxGetNotificationPreferencesResponse = (toolsOzoneInboxGetNotificationPreferencesResponseSuccess)
+
+export const getToolsOzoneInboxGetNotificationPreferencesUrl = (params?: ToolsOzoneInboxGetNotificationPreferencesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.getNotificationPreferences?${stringifiedParams}` : `/tools.ozone.inbox.getNotificationPreferences`
+}
+
+/**
+ * Get moderation push notification preferences for report outcomes, account actions, and labeling. Returns all three categories, defaulting to enabled for an account without saved preferences.
+ */
+export const toolsOzoneInboxGetNotificationPreferences = async (params?: ToolsOzoneInboxGetNotificationPreferencesParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxGetNotificationPreferencesResponse> => {
+
+  return agentFetch<toolsOzoneInboxGetNotificationPreferencesResponse>(getToolsOzoneInboxGetNotificationPreferencesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxGetNotificationPreferencesQueryKey = (params?: ToolsOzoneInboxGetNotificationPreferencesParams,) => {
+    return [
+    `/tools.ozone.inbox.getNotificationPreferences`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxGetNotificationPreferencesQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError = unknown>(params?: ToolsOzoneInboxGetNotificationPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxGetNotificationPreferencesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>> = ({ signal }) => toolsOzoneInboxGetNotificationPreferences(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxGetNotificationPreferencesQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>>
+export type ToolsOzoneInboxGetNotificationPreferencesQueryError = unknown
+
+
+export function useToolsOzoneInboxGetNotificationPreferences<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError = unknown>(
+ params: undefined |  ToolsOzoneInboxGetNotificationPreferencesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetNotificationPreferences<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetNotificationPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetNotificationPreferences<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetNotificationPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxGetNotificationPreferences<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetNotificationPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetNotificationPreferences>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxGetNotificationPreferencesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxGetReportResponse200 = {
+  data: ToolsOzoneInboxGetReport200
+  status: 200
+}
+
+export type toolsOzoneInboxGetReportResponseDefault = {
+  data: ToolsOzoneInboxGetReportDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type toolsOzoneInboxGetReportResponseSuccess = (toolsOzoneInboxGetReportResponse200) & {
+  headers: Headers;
+};
+export type toolsOzoneInboxGetReportResponseError = (toolsOzoneInboxGetReportResponseDefault) & {
+  headers: Headers;
+};
+
+export type toolsOzoneInboxGetReportResponse = (toolsOzoneInboxGetReportResponseSuccess | toolsOzoneInboxGetReportResponseError)
+
+export const getToolsOzoneInboxGetReportUrl = (params: ToolsOzoneInboxGetReportParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.getReport?${stringifiedParams}` : `/tools.ozone.inbox.getReport`
+}
+
+/**
+ * Get a moderation report submitted by the authenticated account to this moderation service.
+ */
+export const toolsOzoneInboxGetReport = async (params: ToolsOzoneInboxGetReportParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxGetReportResponse> => {
+
+  return agentFetch<toolsOzoneInboxGetReportResponse>(getToolsOzoneInboxGetReportUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxGetReportQueryKey = (params?: ToolsOzoneInboxGetReportParams,) => {
+    return [
+    `/tools.ozone.inbox.getReport`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxGetReportQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError = ToolsOzoneInboxGetReportDefault>(params: ToolsOzoneInboxGetReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxGetReportQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>> = ({ signal }) => toolsOzoneInboxGetReport(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxGetReportQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>>
+export type ToolsOzoneInboxGetReportQueryError = ToolsOzoneInboxGetReportDefault
+
+
+export function useToolsOzoneInboxGetReport<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError = ToolsOzoneInboxGetReportDefault>(
+ params: ToolsOzoneInboxGetReportParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetReport<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError = ToolsOzoneInboxGetReportDefault>(
+ params: ToolsOzoneInboxGetReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetReport<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError = ToolsOzoneInboxGetReportDefault>(
+ params: ToolsOzoneInboxGetReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxGetReport<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError = ToolsOzoneInboxGetReportDefault>(
+ params: ToolsOzoneInboxGetReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetReport>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxGetReportQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxGetUnreadCountResponse200 = {
+  data: ToolsOzoneInboxGetUnreadCount200
+  status: 200
+}
+
+export type toolsOzoneInboxGetUnreadCountResponseSuccess = (toolsOzoneInboxGetUnreadCountResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxGetUnreadCountResponse = (toolsOzoneInboxGetUnreadCountResponseSuccess)
+
+export const getToolsOzoneInboxGetUnreadCountUrl = (params?: ToolsOzoneInboxGetUnreadCountParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.getUnreadCount?${stringifiedParams}` : `/tools.ozone.inbox.getUnreadCount`
+}
+
+export const toolsOzoneInboxGetUnreadCount = async (params?: ToolsOzoneInboxGetUnreadCountParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxGetUnreadCountResponse> => {
+
+  return agentFetch<toolsOzoneInboxGetUnreadCountResponse>(getToolsOzoneInboxGetUnreadCountUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxGetUnreadCountQueryKey = (params?: ToolsOzoneInboxGetUnreadCountParams,) => {
+    return [
+    `/tools.ozone.inbox.getUnreadCount`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxGetUnreadCountQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError = unknown>(params?: ToolsOzoneInboxGetUnreadCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxGetUnreadCountQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>> = ({ signal }) => toolsOzoneInboxGetUnreadCount(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxGetUnreadCountQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>>
+export type ToolsOzoneInboxGetUnreadCountQueryError = unknown
+
+
+export function useToolsOzoneInboxGetUnreadCount<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError = unknown>(
+ params: undefined |  ToolsOzoneInboxGetUnreadCountParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetUnreadCount<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetUnreadCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxGetUnreadCount<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetUnreadCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxGetUnreadCount<TData = Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError = unknown>(
+ params?: ToolsOzoneInboxGetUnreadCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxGetUnreadCount>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxGetUnreadCountQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxListActionedSubjectsResponse200 = {
+  data: ToolsOzoneInboxListActionedSubjects200
+  status: 200
+}
+
+export type toolsOzoneInboxListActionedSubjectsResponseSuccess = (toolsOzoneInboxListActionedSubjectsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxListActionedSubjectsResponse = (toolsOzoneInboxListActionedSubjectsResponseSuccess)
+
+export const getToolsOzoneInboxListActionedSubjectsUrl = (params?: ToolsOzoneInboxListActionedSubjectsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.listActionedSubjects?${stringifiedParams}` : `/tools.ozone.inbox.listActionedSubjects`
+}
+
+/**
+ * List subjects belonging to the authenticated account that have moderation actions from this moderation service.
+ */
+export const toolsOzoneInboxListActionedSubjects = async (params?: ToolsOzoneInboxListActionedSubjectsParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxListActionedSubjectsResponse> => {
+
+  return agentFetch<toolsOzoneInboxListActionedSubjectsResponse>(getToolsOzoneInboxListActionedSubjectsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxListActionedSubjectsQueryKey = (params?: ToolsOzoneInboxListActionedSubjectsParams,) => {
+    return [
+    `/tools.ozone.inbox.listActionedSubjects`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxListActionedSubjectsQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError = unknown>(params?: ToolsOzoneInboxListActionedSubjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxListActionedSubjectsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>> = ({ signal }) => toolsOzoneInboxListActionedSubjects(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxListActionedSubjectsQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>>
+export type ToolsOzoneInboxListActionedSubjectsQueryError = unknown
+
+
+export function useToolsOzoneInboxListActionedSubjects<TData = Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError = unknown>(
+ params: undefined |  ToolsOzoneInboxListActionedSubjectsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxListActionedSubjects<TData = Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError = unknown>(
+ params?: ToolsOzoneInboxListActionedSubjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxListActionedSubjects<TData = Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError = unknown>(
+ params?: ToolsOzoneInboxListActionedSubjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxListActionedSubjects<TData = Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError = unknown>(
+ params?: ToolsOzoneInboxListActionedSubjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListActionedSubjects>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxListActionedSubjectsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxListNotificationsResponse200 = {
+  data: ToolsOzoneInboxListNotifications200
+  status: 200
+}
+
+export type toolsOzoneInboxListNotificationsResponseSuccess = (toolsOzoneInboxListNotificationsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxListNotificationsResponse = (toolsOzoneInboxListNotificationsResponseSuccess)
+
+export const getToolsOzoneInboxListNotificationsUrl = (params?: ToolsOzoneInboxListNotificationsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["reasons"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.listNotifications?${stringifiedParams}` : `/tools.ozone.inbox.listNotifications`
+}
+
+export const toolsOzoneInboxListNotifications = async (params?: ToolsOzoneInboxListNotificationsParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxListNotificationsResponse> => {
+
+  return agentFetch<toolsOzoneInboxListNotificationsResponse>(getToolsOzoneInboxListNotificationsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxListNotificationsQueryKey = (params?: ToolsOzoneInboxListNotificationsParams,) => {
+    return [
+    `/tools.ozone.inbox.listNotifications`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxListNotificationsQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError = unknown>(params?: ToolsOzoneInboxListNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxListNotificationsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>> = ({ signal }) => toolsOzoneInboxListNotifications(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxListNotificationsQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>>
+export type ToolsOzoneInboxListNotificationsQueryError = unknown
+
+
+export function useToolsOzoneInboxListNotifications<TData = Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError = unknown>(
+ params: undefined |  ToolsOzoneInboxListNotificationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxListNotifications<TData = Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError = unknown>(
+ params?: ToolsOzoneInboxListNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxListNotifications<TData = Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError = unknown>(
+ params?: ToolsOzoneInboxListNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxListNotifications<TData = Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError = unknown>(
+ params?: ToolsOzoneInboxListNotificationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListNotifications>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxListNotificationsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxListReportsResponse200 = {
+  data: ToolsOzoneInboxListReports200
+  status: 200
+}
+
+export type toolsOzoneInboxListReportsResponseSuccess = (toolsOzoneInboxListReportsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxListReportsResponse = (toolsOzoneInboxListReportsResponseSuccess)
+
+export const getToolsOzoneInboxListReportsUrl = (params?: ToolsOzoneInboxListReportsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.inbox.listReports?${stringifiedParams}` : `/tools.ozone.inbox.listReports`
+}
+
+/**
+ * List moderation reports submitted by the authenticated account to this moderation service.
+ */
+export const toolsOzoneInboxListReports = async (params?: ToolsOzoneInboxListReportsParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxListReportsResponse> => {
+
+  return agentFetch<toolsOzoneInboxListReportsResponse>(getToolsOzoneInboxListReportsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxListReportsQueryKey = (params?: ToolsOzoneInboxListReportsParams,) => {
+    return [
+    `/tools.ozone.inbox.listReports`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneInboxListReportsQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError = unknown>(params?: ToolsOzoneInboxListReportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneInboxListReportsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>> = ({ signal }) => toolsOzoneInboxListReports(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneInboxListReportsQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>>
+export type ToolsOzoneInboxListReportsQueryError = unknown
+
+
+export function useToolsOzoneInboxListReports<TData = Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError = unknown>(
+ params: undefined |  ToolsOzoneInboxListReportsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxListReports>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxListReports>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxListReports<TData = Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError = unknown>(
+ params?: ToolsOzoneInboxListReportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneInboxListReports>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneInboxListReports>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneInboxListReports<TData = Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError = unknown>(
+ params?: ToolsOzoneInboxListReportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneInboxListReports<TData = Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError = unknown>(
+ params?: ToolsOzoneInboxListReportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneInboxListReports>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneInboxListReportsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneInboxPutNotificationPreferencesResponse200 = {
+  data: ToolsOzoneInboxPutNotificationPreferences200
+  status: 200
+}
+
+export type toolsOzoneInboxPutNotificationPreferencesResponseSuccess = (toolsOzoneInboxPutNotificationPreferencesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxPutNotificationPreferencesResponse = (toolsOzoneInboxPutNotificationPreferencesResponseSuccess)
+
+export const getToolsOzoneInboxPutNotificationPreferencesUrl = () => {
+
+
+
+
+  return `/tools.ozone.inbox.putNotificationPreferences`
+}
+
+/**
+ * Update the authenticated account's moderation push notification preferences. Only provided categories are updated; omitted categories retain their values. At least one category must be provided. Returns all three preferences. These preferences do not hide in-app inbox activity.
+ */
+export const toolsOzoneInboxPutNotificationPreferences = async (toolsOzoneInboxPutNotificationPreferencesBody: ToolsOzoneInboxPutNotificationPreferencesBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxPutNotificationPreferencesResponse> => {
+
+  return agentFetch<toolsOzoneInboxPutNotificationPreferencesResponse>(getToolsOzoneInboxPutNotificationPreferencesUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(toolsOzoneInboxPutNotificationPreferencesBody)
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxPutNotificationPreferencesMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxPutNotificationPreferences>>, TError,{data: ToolsOzoneInboxPutNotificationPreferencesBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxPutNotificationPreferences>>, TError,{data: ToolsOzoneInboxPutNotificationPreferencesBody}, TContext> => {
+
+const mutationKey = ['toolsOzoneInboxPutNotificationPreferences'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toolsOzoneInboxPutNotificationPreferences>>, {data: ToolsOzoneInboxPutNotificationPreferencesBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toolsOzoneInboxPutNotificationPreferences(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToolsOzoneInboxPutNotificationPreferencesMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxPutNotificationPreferences>>>
+    export type ToolsOzoneInboxPutNotificationPreferencesMutationBody = ToolsOzoneInboxPutNotificationPreferencesBody
+    export type ToolsOzoneInboxPutNotificationPreferencesMutationError = unknown
+
+    export const useToolsOzoneInboxPutNotificationPreferences = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxPutNotificationPreferences>>, TError,{data: ToolsOzoneInboxPutNotificationPreferencesBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof toolsOzoneInboxPutNotificationPreferences>>,
+        TError,
+        {data: ToolsOzoneInboxPutNotificationPreferencesBody},
+        TContext
+      > => {
+      return useMutation(getToolsOzoneInboxPutNotificationPreferencesMutationOptions(options), queryClient);
+    }
+
+export type toolsOzoneInboxUpdateSeenResponse200 = {
+  data: ToolsOzoneInboxUpdateSeen200
+  status: 200
+}
+
+export type toolsOzoneInboxUpdateSeenResponseSuccess = (toolsOzoneInboxUpdateSeenResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneInboxUpdateSeenResponse = (toolsOzoneInboxUpdateSeenResponseSuccess)
+
+export const getToolsOzoneInboxUpdateSeenUrl = () => {
+
+
+
+
+  return `/tools.ozone.inbox.updateSeen`
+}
+
+export const toolsOzoneInboxUpdateSeen = async (toolsOzoneInboxUpdateSeenBody: ToolsOzoneInboxUpdateSeenBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneInboxUpdateSeenResponse> => {
+
+  return agentFetch<toolsOzoneInboxUpdateSeenResponse>(getToolsOzoneInboxUpdateSeenUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(toolsOzoneInboxUpdateSeenBody)
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneInboxUpdateSeenMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxUpdateSeen>>, TError,{data: ToolsOzoneInboxUpdateSeenBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxUpdateSeen>>, TError,{data: ToolsOzoneInboxUpdateSeenBody}, TContext> => {
+
+const mutationKey = ['toolsOzoneInboxUpdateSeen'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toolsOzoneInboxUpdateSeen>>, {data: ToolsOzoneInboxUpdateSeenBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toolsOzoneInboxUpdateSeen(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToolsOzoneInboxUpdateSeenMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneInboxUpdateSeen>>>
+    export type ToolsOzoneInboxUpdateSeenMutationBody = ToolsOzoneInboxUpdateSeenBody
+    export type ToolsOzoneInboxUpdateSeenMutationError = unknown
+
+    export const useToolsOzoneInboxUpdateSeen = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneInboxUpdateSeen>>, TError,{data: ToolsOzoneInboxUpdateSeenBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof toolsOzoneInboxUpdateSeen>>,
+        TError,
+        {data: ToolsOzoneInboxUpdateSeenBody},
+        TContext
+      > => {
+      return useMutation(getToolsOzoneInboxUpdateSeenMutationOptions(options), queryClient);
+    }
+
 export type toolsOzoneModerationCancelScheduledActionsResponse200 = {
   data: ToolsOzoneModerationCancelScheduledActionsCancellationResults
   status: 200
@@ -27056,6 +32787,210 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getToolsOzoneModerationEmitEventMutationOptions(options), queryClient);
     }
+
+export type toolsOzoneModerationEmitEventsResponse200 = {
+  data: ToolsOzoneModerationEmitEvents200
+  status: 200
+}
+
+export type toolsOzoneModerationEmitEventsResponseDefault = {
+  data: ToolsOzoneModerationEmitEventsDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type toolsOzoneModerationEmitEventsResponseSuccess = (toolsOzoneModerationEmitEventsResponse200) & {
+  headers: Headers;
+};
+export type toolsOzoneModerationEmitEventsResponseError = (toolsOzoneModerationEmitEventsResponseDefault) & {
+  headers: Headers;
+};
+
+export type toolsOzoneModerationEmitEventsResponse = (toolsOzoneModerationEmitEventsResponseSuccess | toolsOzoneModerationEmitEventsResponseError)
+
+export const getToolsOzoneModerationEmitEventsUrl = () => {
+
+
+
+
+  return `/tools.ozone.moderation.emitEvents`
+}
+
+/**
+ * Take a moderation action on multiple subjects at once. Each subject is processed independently; failures are listed in failedEvents. Only the listed event types are supported.
+ */
+export const toolsOzoneModerationEmitEvents = async (toolsOzoneModerationEmitEventsBody: ToolsOzoneModerationEmitEventsBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneModerationEmitEventsResponse> => {
+
+  return agentFetch<toolsOzoneModerationEmitEventsResponse>(getToolsOzoneModerationEmitEventsUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(toolsOzoneModerationEmitEventsBody)
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneModerationEmitEventsMutationOptions = <TError = ToolsOzoneModerationEmitEventsDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneModerationEmitEvents>>, TError,{data: ToolsOzoneModerationEmitEventsBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneModerationEmitEvents>>, TError,{data: ToolsOzoneModerationEmitEventsBody}, TContext> => {
+
+const mutationKey = ['toolsOzoneModerationEmitEvents'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toolsOzoneModerationEmitEvents>>, {data: ToolsOzoneModerationEmitEventsBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toolsOzoneModerationEmitEvents(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToolsOzoneModerationEmitEventsMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneModerationEmitEvents>>>
+    export type ToolsOzoneModerationEmitEventsMutationBody = ToolsOzoneModerationEmitEventsBody
+    export type ToolsOzoneModerationEmitEventsMutationError = ToolsOzoneModerationEmitEventsDefault
+
+    export const useToolsOzoneModerationEmitEvents = <TError = ToolsOzoneModerationEmitEventsDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneModerationEmitEvents>>, TError,{data: ToolsOzoneModerationEmitEventsBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof toolsOzoneModerationEmitEvents>>,
+        TError,
+        {data: ToolsOzoneModerationEmitEventsBody},
+        TContext
+      > => {
+      return useMutation(getToolsOzoneModerationEmitEventsMutationOptions(options), queryClient);
+    }
+
+export type toolsOzoneModerationGetAccountPreferencesResponse200 = {
+  data: ToolsOzoneModerationGetAccountPreferences200
+  status: 200
+}
+
+export type toolsOzoneModerationGetAccountPreferencesResponseSuccess = (toolsOzoneModerationGetAccountPreferencesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneModerationGetAccountPreferencesResponse = (toolsOzoneModerationGetAccountPreferencesResponseSuccess)
+
+export const getToolsOzoneModerationGetAccountPreferencesUrl = (params: ToolsOzoneModerationGetAccountPreferencesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.moderation.getAccountPreferences?${stringifiedParams}` : `/tools.ozone.moderation.getAccountPreferences`
+}
+
+/**
+ * Get private preferences for an account. Requires moderator or admin auth.
+ */
+export const toolsOzoneModerationGetAccountPreferences = async (params: ToolsOzoneModerationGetAccountPreferencesParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneModerationGetAccountPreferencesResponse> => {
+
+  return agentFetch<toolsOzoneModerationGetAccountPreferencesResponse>(getToolsOzoneModerationGetAccountPreferencesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneModerationGetAccountPreferencesQueryKey = (params?: ToolsOzoneModerationGetAccountPreferencesParams,) => {
+    return [
+    `/tools.ozone.moderation.getAccountPreferences`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneModerationGetAccountPreferencesQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError = unknown>(params: ToolsOzoneModerationGetAccountPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneModerationGetAccountPreferencesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>> = ({ signal }) => toolsOzoneModerationGetAccountPreferences(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneModerationGetAccountPreferencesQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>>
+export type ToolsOzoneModerationGetAccountPreferencesQueryError = unknown
+
+
+export function useToolsOzoneModerationGetAccountPreferences<TData = Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError = unknown>(
+ params: ToolsOzoneModerationGetAccountPreferencesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneModerationGetAccountPreferences<TData = Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError = unknown>(
+ params: ToolsOzoneModerationGetAccountPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneModerationGetAccountPreferences<TData = Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError = unknown>(
+ params: ToolsOzoneModerationGetAccountPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneModerationGetAccountPreferences<TData = Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError = unknown>(
+ params: ToolsOzoneModerationGetAccountPreferencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneModerationGetAccountPreferences>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneModerationGetAccountPreferencesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export type toolsOzoneModerationGetAccountTimelineResponse200 = {
   data: ToolsOzoneModerationGetAccountTimeline200
@@ -28680,7 +34615,7 @@ export const getToolsOzoneQueueCreateQueueUrl = () => {
 }
 
 /**
- * Create a new moderation queue. A queue can have optional matching criteria that ozone's queue router will use to match reports. A queue with no criteria must have reports assigned to it manually via (1) `modTool.meta.queueId` in `tools.ozone.moderation.emitEvent` or (2) `tools.ozone.report.reassignQueue`.
+ * Create a new moderation queue. A queue with omitted or empty subjectTypes or reportTypes must have reports assigned to it manually via (1) `modTool.meta.queueId` in `tools.ozone.moderation.emitEvent` or (2) `tools.ozone.report.reassignQueue`.
  */
 export const toolsOzoneQueueCreateQueue = async (toolsOzoneQueueCreateQueueBody: ToolsOzoneQueueCreateQueueBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneQueueCreateQueueResponse> => {
 
@@ -29417,6 +35352,93 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getToolsOzoneReportAssignModeratorMutationOptions(options), queryClient);
     }
 
+export type toolsOzoneReportCloseReportResponse200 = {
+  data: ToolsOzoneReportCloseReport200
+  status: 200
+}
+
+export type toolsOzoneReportCloseReportResponseDefault = {
+  data: ToolsOzoneReportCloseReportDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type toolsOzoneReportCloseReportResponseSuccess = (toolsOzoneReportCloseReportResponse200) & {
+  headers: Headers;
+};
+export type toolsOzoneReportCloseReportResponseError = (toolsOzoneReportCloseReportResponseDefault) & {
+  headers: Headers;
+};
+
+export type toolsOzoneReportCloseReportResponse = (toolsOzoneReportCloseReportResponseSuccess | toolsOzoneReportCloseReportResponseError)
+
+export const getToolsOzoneReportCloseReportUrl = () => {
+
+
+
+
+  return `/tools.ozone.report.closeReport`
+}
+
+/**
+ * Close a report as actioned with provided `actionEventId` or no-action if it is omitted.
+ */
+export const toolsOzoneReportCloseReport = async (toolsOzoneReportCloseReportBody: ToolsOzoneReportCloseReportBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneReportCloseReportResponse> => {
+
+  return agentFetch<toolsOzoneReportCloseReportResponse>(getToolsOzoneReportCloseReportUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(toolsOzoneReportCloseReportBody)
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneReportCloseReportMutationOptions = <TError = ToolsOzoneReportCloseReportDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneReportCloseReport>>, TError,{data: ToolsOzoneReportCloseReportBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneReportCloseReport>>, TError,{data: ToolsOzoneReportCloseReportBody}, TContext> => {
+
+const mutationKey = ['toolsOzoneReportCloseReport'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toolsOzoneReportCloseReport>>, {data: ToolsOzoneReportCloseReportBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toolsOzoneReportCloseReport(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToolsOzoneReportCloseReportMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneReportCloseReport>>>
+    export type ToolsOzoneReportCloseReportMutationBody = ToolsOzoneReportCloseReportBody
+    export type ToolsOzoneReportCloseReportMutationError = ToolsOzoneReportCloseReportDefault
+
+    export const useToolsOzoneReportCloseReport = <TError = ToolsOzoneReportCloseReportDefault,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneReportCloseReport>>, TError,{data: ToolsOzoneReportCloseReportBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof toolsOzoneReportCloseReport>>,
+        TError,
+        {data: ToolsOzoneReportCloseReportBody},
+        TContext
+      > => {
+      return useMutation(getToolsOzoneReportCloseReportMutationOptions(options), queryClient);
+    }
+
 export type toolsOzoneReportCloseReportsResponse200 = {
   data: ToolsOzoneReportCloseReports200
   status: 200
@@ -29438,7 +35460,7 @@ export const getToolsOzoneReportCloseReportsUrl = () => {
 }
 
 /**
- * Close all reports on a subject matching the given criteria. Reports whose current status does not permit a transition to closed are skipped silently. Intended for automated flows that resolve reports without taking action on the subject.
+ * Close eligible reports on a subject matching the given criteria, optionally linking an existing moderation action. Assigned, escalated, and actively assigned reports are excluded unless explicitly targeted by reportId. Reports whose current status does not permit a transition to closed are skipped silently.
  */
 export const toolsOzoneReportCloseReports = async (toolsOzoneReportCloseReportsBody: ToolsOzoneReportCloseReportsBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneReportCloseReportsResponse> => {
 
@@ -29987,7 +36009,7 @@ export const getToolsOzoneReportGetLiveStatsUrl = (params?: ToolsOzoneReportGetL
 }
 
 /**
- * Get live report statistics from the past 24 hours. Filter by queue, moderator, or report type. Omit all parameters for aggregate stats.
+ * Get live report statistics for the current UTC calendar day. Filter by queue, moderator, or report type. Omit all parameters for aggregate stats.
  */
 export const toolsOzoneReportGetLiveStats = async (params?: ToolsOzoneReportGetLiveStatsParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneReportGetLiveStatsResponse> => {
 
@@ -30188,6 +36210,138 @@ export function useToolsOzoneReportGetReport<TData = Awaited<ReturnType<typeof t
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getToolsOzoneReportGetReportQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneReportGetStatGroupDetailsResponse200 = {
+  data: ToolsOzoneReportGetStatGroupDetails200
+  status: 200
+}
+
+export type toolsOzoneReportGetStatGroupDetailsResponseDefault = {
+  data: ToolsOzoneReportGetStatGroupDetailsDefault
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type toolsOzoneReportGetStatGroupDetailsResponseSuccess = (toolsOzoneReportGetStatGroupDetailsResponse200) & {
+  headers: Headers;
+};
+export type toolsOzoneReportGetStatGroupDetailsResponseError = (toolsOzoneReportGetStatGroupDetailsResponseDefault) & {
+  headers: Headers;
+};
+
+export type toolsOzoneReportGetStatGroupDetailsResponse = (toolsOzoneReportGetStatGroupDetailsResponseSuccess | toolsOzoneReportGetStatGroupDetailsResponseError)
+
+export const getToolsOzoneReportGetStatGroupDetailsUrl = (params?: ToolsOzoneReportGetStatGroupDetailsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["reportTypes"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.report.getStatGroupDetails?${stringifiedParams}` : `/tools.ozone.report.getStatGroupDetails`
+}
+
+/**
+ * Get additional details for a stat group. Omit all group selectors for aggregate details.
+ */
+export const toolsOzoneReportGetStatGroupDetails = async (params?: ToolsOzoneReportGetStatGroupDetailsParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneReportGetStatGroupDetailsResponse> => {
+
+  return agentFetch<toolsOzoneReportGetStatGroupDetailsResponse>(getToolsOzoneReportGetStatGroupDetailsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneReportGetStatGroupDetailsQueryKey = (params?: ToolsOzoneReportGetStatGroupDetailsParams,) => {
+    return [
+    `/tools.ozone.report.getStatGroupDetails`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneReportGetStatGroupDetailsQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError = ToolsOzoneReportGetStatGroupDetailsDefault>(params?: ToolsOzoneReportGetStatGroupDetailsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneReportGetStatGroupDetailsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>> = ({ signal }) => toolsOzoneReportGetStatGroupDetails(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneReportGetStatGroupDetailsQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>>
+export type ToolsOzoneReportGetStatGroupDetailsQueryError = ToolsOzoneReportGetStatGroupDetailsDefault
+
+
+export function useToolsOzoneReportGetStatGroupDetails<TData = Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError = ToolsOzoneReportGetStatGroupDetailsDefault>(
+ params: undefined |  ToolsOzoneReportGetStatGroupDetailsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneReportGetStatGroupDetails<TData = Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError = ToolsOzoneReportGetStatGroupDetailsDefault>(
+ params?: ToolsOzoneReportGetStatGroupDetailsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneReportGetStatGroupDetails<TData = Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError = ToolsOzoneReportGetStatGroupDetailsDefault>(
+ params?: ToolsOzoneReportGetStatGroupDetailsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneReportGetStatGroupDetails<TData = Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError = ToolsOzoneReportGetStatGroupDetailsDefault>(
+ params?: ToolsOzoneReportGetStatGroupDetailsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportGetStatGroupDetails>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneReportGetStatGroupDetailsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -30442,6 +36596,131 @@ export function useToolsOzoneReportQueryActivities<TData = Awaited<ReturnType<ty
 
 
 
+export type toolsOzoneReportQueryModeratorActivityResponse200 = {
+  data: ToolsOzoneReportQueryModeratorActivity200
+  status: 200
+}
+
+export type toolsOzoneReportQueryModeratorActivityResponseSuccess = (toolsOzoneReportQueryModeratorActivityResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneReportQueryModeratorActivityResponse = (toolsOzoneReportQueryModeratorActivityResponseSuccess)
+
+export const getToolsOzoneReportQueryModeratorActivityUrl = (params: ToolsOzoneReportQueryModeratorActivityParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["types"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.report.queryModeratorActivity?${stringifiedParams}` : `/tools.ozone.report.queryModeratorActivity`
+}
+
+/**
+ * Read authorized moderator events and report activity in one chronological history.
+ */
+export const toolsOzoneReportQueryModeratorActivity = async (params: ToolsOzoneReportQueryModeratorActivityParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneReportQueryModeratorActivityResponse> => {
+
+  return agentFetch<toolsOzoneReportQueryModeratorActivityResponse>(getToolsOzoneReportQueryModeratorActivityUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneReportQueryModeratorActivityQueryKey = (params?: ToolsOzoneReportQueryModeratorActivityParams,) => {
+    return [
+    `/tools.ozone.report.queryModeratorActivity`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneReportQueryModeratorActivityQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError = unknown>(params: ToolsOzoneReportQueryModeratorActivityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneReportQueryModeratorActivityQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>> = ({ signal }) => toolsOzoneReportQueryModeratorActivity(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneReportQueryModeratorActivityQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>>
+export type ToolsOzoneReportQueryModeratorActivityQueryError = unknown
+
+
+export function useToolsOzoneReportQueryModeratorActivity<TData = Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError = unknown>(
+ params: ToolsOzoneReportQueryModeratorActivityParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneReportQueryModeratorActivity<TData = Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError = unknown>(
+ params: ToolsOzoneReportQueryModeratorActivityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneReportQueryModeratorActivity<TData = Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError = unknown>(
+ params: ToolsOzoneReportQueryModeratorActivityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneReportQueryModeratorActivity<TData = Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError = unknown>(
+ params: ToolsOzoneReportQueryModeratorActivityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneReportQueryModeratorActivity>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneReportQueryModeratorActivityQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export type toolsOzoneReportQueryReportsResponse200 = {
   data: ToolsOzoneReportQueryReports200
   status: 200
@@ -30675,7 +36954,7 @@ export const getToolsOzoneReportRefreshStatsUrl = () => {
 }
 
 /**
- * Recompute report statistics for a date range. Useful for backfilling after failures or data corrections.
+ * Recompute report statistics for a date range.
  */
 export const toolsOzoneReportRefreshStats = async (toolsOzoneReportRefreshStatsBody: ToolsOzoneReportRefreshStatsBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneReportRefreshStatsResponse> => {
 
@@ -31155,6 +37434,86 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getToolsOzoneSafelinkRemoveRuleMutationOptions(options), queryClient);
     }
 
+export type toolsOzoneSafelinkSyncSourceResponse200 = {
+  data: ToolsOzoneSafelinkSyncSource200
+  status: 200
+}
+
+export type toolsOzoneSafelinkSyncSourceResponseSuccess = (toolsOzoneSafelinkSyncSourceResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneSafelinkSyncSourceResponse = (toolsOzoneSafelinkSyncSourceResponseSuccess)
+
+export const getToolsOzoneSafelinkSyncSourceUrl = () => {
+
+
+
+
+  return `/tools.ozone.safelink.syncSource`
+}
+
+/**
+ * Replace stored rules for one source from a complete snapshot. Existing rules owned by another source remain unchanged.
+ */
+export const toolsOzoneSafelinkSyncSource = async (toolsOzoneSafelinkSyncSourceBody: ToolsOzoneSafelinkSyncSourceBody, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneSafelinkSyncSourceResponse> => {
+
+  return agentFetch<toolsOzoneSafelinkSyncSourceResponse>(getToolsOzoneSafelinkSyncSourceUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(toolsOzoneSafelinkSyncSourceBody)
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneSafelinkSyncSourceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneSafelinkSyncSource>>, TError,{data: ToolsOzoneSafelinkSyncSourceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneSafelinkSyncSource>>, TError,{data: ToolsOzoneSafelinkSyncSourceBody}, TContext> => {
+
+const mutationKey = ['toolsOzoneSafelinkSyncSource'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toolsOzoneSafelinkSyncSource>>, {data: ToolsOzoneSafelinkSyncSourceBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toolsOzoneSafelinkSyncSource(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToolsOzoneSafelinkSyncSourceMutationResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneSafelinkSyncSource>>>
+    export type ToolsOzoneSafelinkSyncSourceMutationBody = ToolsOzoneSafelinkSyncSourceBody
+    export type ToolsOzoneSafelinkSyncSourceMutationError = unknown
+
+    export const useToolsOzoneSafelinkSyncSource = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toolsOzoneSafelinkSyncSource>>, TError,{data: ToolsOzoneSafelinkSyncSourceBody}, TContext>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof toolsOzoneSafelinkSyncSource>>,
+        TError,
+        {data: ToolsOzoneSafelinkSyncSourceBody},
+        TContext
+      > => {
+      return useMutation(getToolsOzoneSafelinkSyncSourceMutationOptions(options), queryClient);
+    }
+
 export type toolsOzoneSafelinkUpdateRuleResponse200 = {
   data: ToolsOzoneSafelinkDefsEvent
   status: 200
@@ -31241,6 +37600,113 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getToolsOzoneSafelinkUpdateRuleMutationOptions(options), queryClient);
     }
+
+export type toolsOzoneServerGetCapabilitiesResponse200 = {
+  data: ToolsOzoneServerGetCapabilities200
+  status: 200
+}
+
+export type toolsOzoneServerGetCapabilitiesResponseSuccess = (toolsOzoneServerGetCapabilitiesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneServerGetCapabilitiesResponse = (toolsOzoneServerGetCapabilitiesResponseSuccess)
+
+export const getToolsOzoneServerGetCapabilitiesUrl = () => {
+
+
+
+
+  return `/tools.ozone.server.getCapabilities`
+}
+
+export const toolsOzoneServerGetCapabilities = async ( options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneServerGetCapabilitiesResponse> => {
+
+  return agentFetch<toolsOzoneServerGetCapabilitiesResponse>(getToolsOzoneServerGetCapabilitiesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneServerGetCapabilitiesQueryKey = () => {
+    return [
+    `/tools.ozone.server.getCapabilities`
+    ] as const;
+    }
+
+
+export const getToolsOzoneServerGetCapabilitiesQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneServerGetCapabilitiesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>> = ({ signal }) => toolsOzoneServerGetCapabilities({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneServerGetCapabilitiesQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>>
+export type ToolsOzoneServerGetCapabilitiesQueryError = unknown
+
+
+export function useToolsOzoneServerGetCapabilities<TData = Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneServerGetCapabilities<TData = Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneServerGetCapabilities<TData = Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneServerGetCapabilities<TData = Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneServerGetCapabilities>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneServerGetCapabilitiesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export type toolsOzoneServerGetConfigResponse200 = {
   data: ToolsOzoneServerGetConfig200
@@ -32864,6 +39330,123 @@ export function useToolsOzoneTeamListMembers<TData = Awaited<ReturnType<typeof t
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getToolsOzoneTeamListMembersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type toolsOzoneTeamListOnlineMembersResponse200 = {
+  data: ToolsOzoneTeamListOnlineMembers200
+  status: 200
+}
+
+export type toolsOzoneTeamListOnlineMembersResponseSuccess = (toolsOzoneTeamListOnlineMembersResponse200) & {
+  headers: Headers;
+};
+;
+
+export type toolsOzoneTeamListOnlineMembersResponse = (toolsOzoneTeamListOnlineMembersResponseSuccess)
+
+export const getToolsOzoneTeamListOnlineMembersUrl = (params?: ToolsOzoneTeamListOnlineMembersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/tools.ozone.team.listOnlineMembers?${stringifiedParams}` : `/tools.ozone.team.listOnlineMembers`
+}
+
+/**
+ * List recent active team members, ordered by latest activity.
+ */
+export const toolsOzoneTeamListOnlineMembers = async (params?: ToolsOzoneTeamListOnlineMembersParams, options?: Parameters<typeof agentFetch>[1]): Promise<toolsOzoneTeamListOnlineMembersResponse> => {
+
+  return agentFetch<toolsOzoneTeamListOnlineMembersResponse>(getToolsOzoneTeamListOnlineMembersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getToolsOzoneTeamListOnlineMembersQueryKey = (params?: ToolsOzoneTeamListOnlineMembersParams,) => {
+    return [
+    `/tools.ozone.team.listOnlineMembers`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getToolsOzoneTeamListOnlineMembersQueryOptions = <TData = Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError = unknown>(params?: ToolsOzoneTeamListOnlineMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getToolsOzoneTeamListOnlineMembersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>> = ({ signal }) => toolsOzoneTeamListOnlineMembers(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ToolsOzoneTeamListOnlineMembersQueryResult = NonNullable<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>>
+export type ToolsOzoneTeamListOnlineMembersQueryError = unknown
+
+
+export function useToolsOzoneTeamListOnlineMembers<TData = Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError = unknown>(
+ params: undefined |  ToolsOzoneTeamListOnlineMembersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneTeamListOnlineMembers<TData = Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError = unknown>(
+ params?: ToolsOzoneTeamListOnlineMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>,
+          TError,
+          Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useToolsOzoneTeamListOnlineMembers<TData = Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError = unknown>(
+ params?: ToolsOzoneTeamListOnlineMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useToolsOzoneTeamListOnlineMembers<TData = Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError = unknown>(
+ params?: ToolsOzoneTeamListOnlineMembersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof toolsOzoneTeamListOnlineMembers>>, TError, TData>>, request?: SecondParameter<typeof agentFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getToolsOzoneTeamListOnlineMembersQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

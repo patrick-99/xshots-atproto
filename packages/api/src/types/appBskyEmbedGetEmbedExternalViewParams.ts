@@ -7,12 +7,16 @@
 
 export type AppBskyEmbedGetEmbedExternalViewParams = {
 /**
- * AT-URIs of any Atmosphere records that can be resolved and used to construct #externalView views. Example: a site.standard.document and optionally its associated site.standard.publication.
+ * The canonical AT URI of the atproto record found on the webpage. When provided, takes precedence over `uris`, which is then ignored.
+ */
+canonicalUri?: string;
+/**
+ * Legacy input for Standard.site callers, ignored when `canonicalUri` is provided. A single record is selected from it: the first site.standard.document URI, otherwise the first site.standard.publication URI. Other entries are ignored; a document's publication is discovered from the document itself.
  * @maxItems 4
  */
-uris: string[];
+uris?: string[];
 /**
- * The canonical web URL the embed represents (typically the URL the user pasted into the composer). Used as the returned view's `uri`. May be used for validation in the future.
+ * The canonical web URL the embed represents (typically the URL the user pasted into the composer). Used as the returned view's `uri`, and validated against the resolved records.
  */
 url: string;
 };

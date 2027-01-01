@@ -16,4 +16,8 @@ limit?: number;
  * Reference (AT-URI) to the list record.
  */
 list: string;
+/**
+ * Return only items newer than the position identified by this cursor value, newest first. Use the startCursor from a previous response. The item at that position is not returned because the caller already holds it. When the bounded range is exhausted, the returned cursor equals this value so that pagination continues below the boundary.
+ */
+since?: string;
 };

@@ -15,7 +15,7 @@ import {
 } from '../../../../pipeline.js'
 import type { BookmarkInfo } from '../../../../proto/bsky_pb.js'
 import type { Views } from '../../../../views/index.js'
-import { resHeaders } from '../../../util.js'
+import { fillPage, resHeaders } from '../../../util.js'
 
 export default function (server: Server, ctx: AppContext) {
   const getBookmarks = createPipeline(
@@ -25,16 +25,23 @@ export default function (server: Server, ctx: AppContext) {
     presentation,
   )
   server.add(app.bsky.bookmark.getBookmarks, {
-    auth: ctx.authVerifier.standard,
+    auth: ctx.authVerifier.standardRead(),
     handler: async ({ params, auth, req }) => {
       const viewer = auth.credentials.iss
       const labelers = ctx.reqLabelers(req)
       const hydrateCtx = await ctx.hydrator.createContext({
+        xrpcEndpoint: app.bsky.bookmark.getBookmarks.$lxm,
         labelers,
         viewer,
       })
 
-      const result = await getBookmarks({ ...params, hydrateCtx }, ctx)
+      const result = await fillPage({
+        cursor: params.cursor,
+        limit: params.limit,
+        fetch: ({ cursor, limit }) =>
+          getBookmarks({ ...params, cursor, limit, hydrateCtx }, ctx),
+        items: (r) => r.bookmarks,
+      })
 
       return {
         encoding: 'application/json',
@@ -58,7 +65,7 @@ const skeleton = async (
   return {
     actorDid,
     bookmarkInfos: bookmarks,
-    cursor: cursor || undefined,
+    cursor,
   }
 }
 

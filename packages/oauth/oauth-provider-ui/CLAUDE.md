@@ -26,9 +26,7 @@ pnpm test
 pnpm run build:ui
 ```
 
-**Run eslint from the repo root, not the package.** `.eslintrc`'s
-`import/resolver` project globs are repo-root-relative, so running it per-package
-produces phantom `import/no-unresolved` errors:
+**Run eslint from the repo root, not the package.**
 
 ```bash
 cd /path/to/atproto
@@ -46,6 +44,62 @@ The account page starts signed out. The account rows in the picker are not
 `<button>`s — click `[aria-label^="Sign in as"]`. The router uses real paths, not
 hashes, so navigate by clicking sidebar links rather than setting
 `location.hash`.
+
+Every path under `/account` serves the account page, as it does behind the PDS
+(the `mock-account-paths` plugin in `vite.config.js`), so deep links and
+refreshes work. That is what makes the mock usable for anything to do with URL
+state — `account-page.html` must therefore keep its imports absolute and leave
+the path alone when it is already under `/account/`.
+
+## Routing
+
+**File-based.** `src/routes/` is the route tree, and `src/routeTree.gen.ts` is
+generated from it by `@tanstack/router-plugin` on every dev run and build. The
+generated file is committed; don't edit it, and don't add it to a lint or format
+pass (it is already in `.prettierignore`). `autoCodeSplitting` gives every route
+component its own chunk — no `lazyRouteComponent` by hand.
+
+Naming follows TanStack's conventions: `__root.tsx`, `index.tsx` for a path's
+own page, a `$` prefix for params, `route.tsx` for a directory's layout, and a
+`-` prefix for files that are colocated content rather than routes (the About
+page's localized copies live in `-about/`).
+
+**Guards go in `beforeLoad`, never in render.** `/account` decides where the
+device's sessions belong (welcome / picker / the selected account) and
+`/account/u/$accountId` resolves the account the URL names, each throwing
+`redirect()`. `beforeLoad` returns `{ session }`, so descendants read the
+account from `Route.useRouteContext()` instead of resolving it again. Rendering
+a `<Navigate>` to gate a page reintroduces a render-then-bounce and a window
+where children fetch as the wrong account.
+
+**Router context** carries what the guards and loaders need but can't reach
+through React: `auth` (the session store), `api`, and `queryClient`. It is
+supplied at `<RouterProvider context={…}/>` in `account-page.tsx`.
+
+Two consequences that are easy to get wrong:
+
+- `auth` is `SessionContextType.store`, whose fields are **getters**, not a
+  render snapshot. A guard runs during a navigation that is usually dispatched
+  from the same event handler that just mutated the session, so a captured
+  value would be one render stale and the guard would reject the account it was
+  just sent to.
+- Changing the context does not re-run the guards. `account-page.tsx`
+  invalidates the router when the sessions change, which is what makes signing
+  out move the user with no navigation wired into the action.
+
+Data pages load through the route: `loader` calls
+`queryClient.ensureQueryData(…QueryOptions(api, …))` and the component reads the
+same query with `useSuspenseQuery`, so there is no in-component loading state.
+Failures surface through the route's `errorComponent` (whose `reset` retries).
+
+The third-party consent flow has no router at all — it is a linear wizard and
+keeps `AuthenticationProvider`.
+
+A link's `to` is a path _template_ (`/account/u/$accountId/manage`) — it never
+equals `location.pathname`. Test the current page with `useMatchRoute`
+(`useIsCurrentTarget` in `AccountShell`) and mark active links with
+`activeOptions={{ exact: true }}`; without `exact`, the account home matches
+every page below it.
 
 ## Components
 
@@ -67,10 +121,9 @@ hashes, so navigate by clicking sidebar links rather than setting
 - `components/forms/*` — `FormShell` (the form frame: action row, submit/cancel/
   back, root error), `fields/*` (one wrapper per input type), plus
   `AsyncButton`, `CopyButton`, `RequestCodeButton`, `SignUpWizard`.
-- `components/dialogs/*` — `DialogShell` (frame) and `ConfirmForm` (a form with
-  no fields, just content + action row).
-- `components/feedback/*` — `Notice`, `ErrorNotice`, `ErrorDetails`,
-  `PasswordStrength`.
+- `components/dialogs/*` — `DialogShell` (frame).
+- `components/feedback/*` — `Notice`, `ErrorNotice`, `ErrorCard`,
+  `ErrorDetails`, `PasswordStrength`.
 - `components/identity/*` — account/client avatars, names, identifiers, the
   account menu.
 - `components/layouts/*` — `AuthShell` (the centred auth card) and
@@ -95,7 +148,13 @@ library, no schema layer, and no store: the DOM is the source of truth, and
 ```
 
 Shared regexes for `pattern` attributes live in `src/lib/form-patterns.ts`.
-Note `pattern` sources are implicitly anchored — no `^`/`$`.
+Note `pattern` sources are implicitly anchored — no `^`/`$` — and compiled with
+the `v` flag, under which a literal `-` in a character class must be escaped
+(`[a-z0-9\-]`). A pattern that fails to compile is silently ignored by the
+browser (Chrome logs "Pattern attribute value … is not a valid regular
+expression"), disabling the constraint. The pds `oauth.test.ts` asserts
+`validity.patternMismatch` on the sign-in identifier to catch this in a real
+browser.
 
 Base UI rules this layer depends on — each one was a real, browser-only bug:
 
@@ -106,7 +165,7 @@ Base UI rules this layer depends on — each one was a real, browser-only bug:
 - **`Form` defaults to `noValidate`.** `FormShell` re-enables the browser's
   gate; without it, any control outside a `Field.Root` is validated by no one.
 - **A `Field.Root` binds every descendant control to its own name**, even over
-  an explicit `name` prop. A field composed of two controls (`HandleField`)
+  an explicit `name` prop. A field composed of two controls (`NewHandleField`)
   must opt out of `Field` entirely.
 - **A `disabled` control is omitted from form values.** Use `readOnly` when the
   value must still submit.
@@ -127,11 +186,13 @@ click on a different element and silently swallows it.
 
 The `name` attribute on each control is selected on by the pds e2e suite and by
 password managers. These names are owned by this package and must not be
-renamed: `username`, `password`, `remember`, `code`, `email`, `newEmail`,
-`handle`, `domain`, `inviteCode`.
+renamed: `identifier`, `password`, `remember`, `token`, `emailOtp`, `email`,
+`handle`, `domain`, `inviteCode`, `acknowledge`.
 
-Where the API field differs from the input name, map it in `onSubmit` — e.g. the
-form field is `code` but the API takes `token`.
+Controls are named after the API field they feed (`identifier`, `token`,
+`emailOtp`), so values pass through without remapping. Keep it that way when
+adding one. Identifier fields also keep `autoComplete="username"`, which is
+what marks them for password managers.
 
 ## i18n (Lingui)
 

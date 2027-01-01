@@ -4,9 +4,11 @@
  * Generated API
  * OpenAPI spec version: 0.0.1
  */
+import type { AppBskyEmbedExternalViewData } from './appBskyEmbedExternalViewData.js';
 import type { AppBskyEmbedExternalViewExternal } from './appBskyEmbedExternalViewExternal.js';
 
 export interface AppBskyEmbedExternalView {
   $type?: 'app.bsky.embed.external#view';
   external: AppBskyEmbedExternalViewExternal;
+  data?: AppBskyEmbedExternalViewData;
 }

@@ -1,6 +1,5 @@
-.git
-
 **/*.log
+**/.gitignore
 **/.DS_Store
 **/Dockerfile
 **/node_modules
@@ -9,13 +8,33 @@
 **/tests
 **/*.test.ts
 
+.git
+
+# Repository files the service builds do not read. Each service image builds
+# from the repository root, so any of these changing would rebuild all of them.
+.agents
+.changeset
+.claude
+.github
+.vscode
+.zed
+coverage
+docker-bake.hcl
+interop-test-files
+*.md
+eslint.config.js
+Makefile
+prettier.config.js
+scripts
+vitest.config.ts
+vitest.durations.json
+
 # buf
 packages/bsky/src/proto
 packages/bsync/src/proto
 
 # codegen
 packages/api/src/client
-packages/ozone/src/lexicon
 
 # @atproto/lex
 packages/lexicon-resolver/src/lexicons

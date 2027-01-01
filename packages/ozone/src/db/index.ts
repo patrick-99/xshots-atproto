@@ -9,6 +9,7 @@ import {
   type QueryResult,
   type RootOperationNode,
   type UnknownRow,
+  sql,
 } from 'kysely'
 import { Migrator } from 'kysely/migration'
 import pg from 'pg'
@@ -20,10 +21,7 @@ import { CtxMigrationProvider } from './migrations/provider.js'
 import type { DatabaseSchema, DatabaseSchemaType } from './schema/index.js'
 import type { PgOptions } from './types.js'
 
-// Stable pg advisory lock IDs used to coordinate daemon work across
-// instances. Centralized here so IDs can never silently collide.
-export const STATS_COMPUTER_LOCK_ID = 7_239_401
-export const MATERIALIZED_VIEW_REFRESH_LOCK_ID = 7_239_402
+export { STATS_COMPUTER_LOCK_ID } from '../daemon/locks.js'
 
 export class Database {
   pool: PgPool
@@ -136,6 +134,16 @@ export class Database {
     if (this.destroyed) return
     await this.db.destroy()
     this.destroyed = true
+  }
+
+  async [Symbol.asyncDispose](): Promise<void> {
+    await this.close()
+  }
+
+  // Lightweight connectivity check for readiness probes. Throws if the database
+  // is unreachable.
+  async ping(): Promise<void> {
+    await sql`select 1`.execute(this.db)
   }
 
   async migrateToOrThrow(migration: string) {

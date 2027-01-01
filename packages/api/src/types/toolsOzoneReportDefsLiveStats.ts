@@ -10,18 +10,59 @@
  */
 export interface ToolsOzoneReportDefsLiveStats {
   $type?: 'tools.ozone.report.defs#liveStats';
-  /** Number of reports currently not closed. */
+  /** Number of unmuted reports currently not closed. */
   pendingCount?: number;
-  /** Number of reports closed today. */
+  /**
+     * Unmuted pending reports past their closure target.
+     * @minimum 0
+     */
+  closureTargetOverdueCount?: number;
+  /**
+     * Reports whose closure meets their closure target.
+     * @minimum 0
+     */
+  closureTargetMetCount?: number;
+  /**
+     * Reports whose closure exceeds their closure target.
+     * @minimum 0
+     */
+  closureTargetMissedCount?: number;
+  /**
+     * Percent of reports meeting their closure target.
+     * @minimum 0
+     * @maximum 100
+     */
+  closureTargetMetRate?: number;
+  /** Number of close transitions. */
+  closedCount?: number;
+  /** Number of closures whose last report action is label, tag, or takedown. */
   actionedCount?: number;
-  /** Number of reports escalated today. */
+  /** Number of closures whose last report action is not label, tag, or takedown. */
+  acknowledgedCount?: number;
+  /** Number of reports escalated. */
   escalatedCount?: number;
-  /** Reports received today. */
+  /** Reports received. */
   inboundCount?: number;
-  /** Percentage of reports actioned (actionedCount / inboundCount * 100), rounded to nearest integer. */
+  /** Closures whose last report action is a label event. */
+  labelActionCount?: number;
+  /** Closures whose last report action is a tag event. */
+  tagActionCount?: number;
+  /** Closures whose last report action is a takedown event. */
+  takedownActionCount?: number;
+  /** Sum of report assignment-to-close seconds. */
+  ahtDurationSec?: number;
+  /** Number of assigned closed-report samples in ahtDurationSec. */
+  ahtSampleCount?: number;
+  /** Sum of report creation-to-close seconds. */
+  resolutionDurationSec?: number;
+  /** Number of closed-report samples in resolutionDurationSec. */
+  resolutionSampleCount?: number;
+  /** Percentage of closures actioned (actionedCount / closedCount * 100), rounded to nearest integer. */
   actionRate?: number;
-  /** Average time in seconds from report creation (or moderator assignment) to close. */
+  /** Average handling time in seconds from report assignment to close. */
   avgHandlingTimeSec?: number;
+  /** Average resolution time in seconds from report creation to close. */
+  avgResolutionTimeSec?: number;
   /** When these statistics were last computed. */
   lastUpdated?: string;
 }

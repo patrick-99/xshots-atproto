@@ -7,6 +7,8 @@
 
 export interface AppBskyActorDefsInterestsPref {
   $type?: 'app.bsky.actor.defs#interestsPref';
+  /** The timestamp when the account owner last updated their interests. */
+  updatedAt?: string;
   /**
      * A list of tags which describe the account owner's interests gathered during onboarding.
      * @maxItems 100

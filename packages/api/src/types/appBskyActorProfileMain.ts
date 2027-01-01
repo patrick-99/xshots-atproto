@@ -22,6 +22,7 @@ export interface AppBskyActorProfileMain {
      * @maxLength 200
      */
   pronouns?: string;
+  /** Deprecated: use links instead. */
   website?: string;
   /** Small image to be displayed next to posts from account. AKA, 'profile picture' */
   avatar?: AppBskyActorProfileMainAvatar;
@@ -30,5 +31,10 @@ export interface AppBskyActorProfileMain {
   labels?: AppBskyActorProfileMainLabels;
   joinedViaStarterPack?: ComAtprotoRepoStrongRefMain;
   pinnedPost?: ComAtprotoRepoStrongRefMain;
+  /**
+     * Links shown on the profile, in display order. Each ref points to an app.bsky.actor.link record in this repo.
+     * @maxItems 10
+     */
+  links?: ComAtprotoRepoStrongRefMain[];
   createdAt?: string;
 }

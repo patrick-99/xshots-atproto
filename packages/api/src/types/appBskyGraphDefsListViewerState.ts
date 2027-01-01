@@ -9,4 +9,6 @@ export interface AppBskyGraphDefsListViewerState {
   $type?: 'app.bsky.graph.defs#listViewerState';
   muted?: boolean;
   blocked?: string;
+  /** The authenticated viewer's app.bsky.graph.referencelistoptout record URI for this reference list. Only set for reference lists. A client can delete this record to undo the opt-out. */
+  referenceListOptOut?: string;
 }

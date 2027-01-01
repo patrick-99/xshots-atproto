@@ -4,6 +4,7 @@
  * Generated API
  * OpenAPI spec version: 0.0.1
  */
+import type { AppBskyFeedDefsKnownLikers } from './appBskyFeedDefsKnownLikers.js';
 
 /**
  * Metadata about the requesting account's relationship with the subject content. Only has meaningful content for authed requests.
@@ -17,4 +18,6 @@ export interface AppBskyFeedDefsViewerState {
   replyDisabled?: boolean;
   embeddingDisabled?: boolean;
   pinned?: boolean;
+  /** This property is present only in selected cases, as an optimization. */
+  knownLikers?: AppBskyFeedDefsKnownLikers;
 }

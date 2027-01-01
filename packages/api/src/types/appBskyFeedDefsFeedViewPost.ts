@@ -12,6 +12,10 @@ export interface AppBskyFeedDefsFeedViewPost {
   $type?: 'app.bsky.feed.defs#feedViewPost';
   post: AppBskyFeedDefsPostView;
   reply?: AppBskyFeedDefsReplyRef;
+  /** The 1-indexed position of this post within the contiguous OP thread. Only present when this post is part of the OP thread. */
+  opThreadPostIndex?: number;
+  /** The total number of posts in the contiguous OP thread that this post belongs to. Only present when this post is part of the OP thread. */
+  opThreadPostCount?: number;
   reason?: AppBskyFeedDefsFeedViewPostReason;
   /**
      * Context provided by feed generator that may be passed back alongside interactions.

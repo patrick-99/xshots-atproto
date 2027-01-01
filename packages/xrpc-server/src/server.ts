@@ -1,5 +1,5 @@
 import assert from 'node:assert'
-import type { IncomingMessage } from 'node:http'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import express, {
@@ -17,7 +17,7 @@ import {
   type LexXrpcSubscription,
   type LexiconDoc,
   Lexicons,
-  lexToJson,
+  stringifyLex,
 } from '@atproto/lexicon'
 import {
   InternalServerError,
@@ -71,6 +71,7 @@ import {
   type StreamContext,
   isHandlerPipeThroughBuffer,
   isHandlerPipeThroughStream,
+  isHandlerRedirect,
   isHandlerSuccess,
   isSharedRateLimitOpts,
 } from './types.js'
@@ -303,6 +304,13 @@ export class Server {
         `paramsParseLoose is not supported with method(), use add() instead`,
       )
     }
+    // @NOTE A server-wide payload.inputProcessingOptions is not rejected: it
+    // only applies to the routes registered with add().
+    if (config.opts && 'inputProcessingOptions' in config.opts) {
+      throw new Error(
+        `inputProcessingOptions is not supported with method(), use add() instead`,
+      )
+    }
     const def = this.lex.getDef(nsid)
     if (def?.type === 'query' || def?.type === 'procedure') {
       this.addRoute(nsid, def, config)
@@ -378,6 +386,9 @@ export class Server {
         await this.globalRateLimiter.handle({
           req,
           res,
+          // The rate limiter does not use the signal; supply a non-aborting one
+          // to satisfy the handler context shape.
+          signal: new AbortController().signal,
           auth: undefined,
           params: {},
           input: undefined,
@@ -446,6 +457,21 @@ export class Server {
     validateResOutput: null | OutputVerifierInternal<O>,
   ): RequestHandler {
     return async function (req, res, next) {
+      const controller = new AbortController()
+      // Only queries (GET) are cancelled when the client disconnects.
+      // Procedures may modify state, so a mid-flight abort could leave it
+      // half-applied; let those run to completion.
+      const onClose =
+        req.method === 'GET'
+          ? () => {
+              if (!res.writableFinished) controller.abort()
+            }
+          : undefined
+      if (onClose) {
+        // 'close' won't replay for a late listener; if already closed, abort now.
+        if (res.destroyed) onClose()
+        else res.once('close', onClose)
+      }
       try {
         // parse & validate params
         const params = paramsVerifier(req)
@@ -464,6 +490,7 @@ export class Server {
           auth,
           req,
           res,
+          signal: controller.signal,
           resetRouteRateLimits: async () => routeLimiter?.reset(ctx),
         }
 
@@ -477,11 +504,16 @@ export class Server {
           validateResOutput?.(output)
           res.status(200)
           res.end()
+        } else if (isHandlerRedirect(output)) {
+          setHeaders(res, output.headers)
+          res.status(output.status)
+          res.setHeader('Location', output.location)
+          res.end()
         } else if (isHandlerPipeThroughStream(output)) {
           setHeaders(res, output.headers)
           res.status(200)
           res.header('Content-Type', output.encoding)
-          await pipeline(output.stream, res)
+          await pipeToResponse(output.stream, res)
         } else if (isHandlerPipeThroughBuffer(output)) {
           setHeaders(res, output.headers)
           res.status(200)
@@ -501,10 +533,13 @@ export class Server {
           if (output.body instanceof Readable) {
             // The "Readable" check comes first to avoid calling "lexToJson" on
             // a stream, which would be a bug.
-            await pipeline(output.body, res)
+            await pipeToResponse(output.body, res)
           } else if (encoding === 'application/json') {
-            const json = lexToJson(output.body)
-            res.json(json)
+            // @NOTE using "stringifyLex" instead of
+            // "JSON.stringify(lexToJson(...))" because stringifyLex handles
+            // deeply nested LexValues better.
+            res.header('Content-Type', `${encoding}; charset=utf-8`)
+            res.send(stringifyLex(output.body))
           } else {
             res.send(
               Buffer.isBuffer(output.body)
@@ -518,6 +553,20 @@ export class Server {
           next(XRPCError.fromError(output))
         }
       } catch (err: unknown) {
+        // Once the client has disconnected the socket is closed and no
+        // response is deliverable, so we don't forward the rejection. We key on
+        // the abort flag rather than the error's type on purpose: cancellation
+        // surfaces in different shapes (fetch AbortError, Connect-RPC "canceled"
+        // ConnectError, ...) and matching on one would miss the others. The
+        // error is still logged so a genuine error racing with a disconnect
+        // leaves a trace rather than vanishing.
+        if (controller.signal.aborted) {
+          log.info(
+            { method: req.method, url: req.url, err },
+            'request aborted after client disconnect',
+          )
+          return
+        }
         // Express will not call the next middleware (errorMiddleware in this case)
         // if the value passed to next is false-y (e.g. null, undefined, 0).
         // Hence we replace it with an InternalServerError.
@@ -526,6 +575,8 @@ export class Server {
         } else {
           next(err)
         }
+      } finally {
+        if (onClose) res.off('close', onClose)
       }
     }
   }
@@ -642,6 +693,9 @@ export class Server {
       blobLimit: opts?.blobLimit ?? this.options.payload?.blobLimit,
       jsonLimit: opts?.jsonLimit ?? this.options.payload?.jsonLimit,
       textLimit: opts?.textLimit ?? this.options.payload?.textLimit,
+      inputProcessingOptions:
+        opts?.inputProcessingOptions ??
+        this.options.payload?.inputProcessingOptions,
     })
   }
 
@@ -698,9 +752,11 @@ export class Server {
     // `rateLimits` options was not provided to the constructor.
     if (!rateLimits) return globalRateLimiter
 
-    const { creator, bypass } = rateLimits
+    const { creator, bypass, skipDefaultKeyedRouteLimits } = rateLimits
 
-    const rateLimiters = asArray(config.rateLimit).map((options, i) => {
+    // @NOTE `i` indexes the unfiltered list so that key prefixes don't shift
+    // when `skipDefaultKeyedRouteLimits` drops some of the route's limits.
+    const rateLimiters = asArray(config.rateLimit).flatMap((options, i) => {
       if (isSharedRateLimitOpts(options)) {
         const rateLimiter = this.sharedRateLimiters?.get(options.name) as
           RateLimiterI<HandlerContext<A, P, I>> | undefined
@@ -709,21 +765,34 @@ export class Server {
         // exist. This is a configuration error.
         assert(rateLimiter, `Shared rate limiter "${options.name}" not defined`)
 
-        return WrappedRateLimiter.from<HandlerContext<A, P, I>>(
-          rateLimiter,
-          options,
-        )
+        return [
+          WrappedRateLimiter.from<HandlerContext<A, P, I>>(
+            rateLimiter,
+            options,
+          ),
+        ]
+      } else if (!options.calcKey && skipDefaultKeyedRouteLimits) {
+        return []
       } else {
-        return creator({
-          ...options,
-          calcKey: options.calcKey ?? defaultKey,
-          calcPoints: options.calcPoints ?? defaultPoints,
-          keyPrefix: `${nsid}-${i}`,
-        })
+        return [
+          creator({
+            ...options,
+            calcKey: options.calcKey ?? defaultKey,
+            calcPoints: options.calcPoints ?? defaultPoints,
+            keyPrefix: `${nsid}-${i}`,
+            // As for global and shared limits: when the store fails (Redis
+            // down, say), log and let the request through unless the route
+            // asks to fail closed.
+            onError: options.failClosed
+              ? undefined
+              : rateLimiterLoggerErrorHandler,
+          }),
+        ]
       }
     })
 
-    // If the route config contains an empty array, use global rate limiter.
+    // If the route config contains an empty array, or all of its limits were
+    // skipped, use global rate limiter.
     if (!rateLimiters.length) return globalRateLimiter
 
     // The global rate limiter (if present) should be applied in addition to
@@ -734,6 +803,13 @@ export class Server {
       bypass,
     })
   }
+}
+
+// pipeline() adds 7 'close' listeners to a ServerResponse. 0 means unlimited.
+function pipeToResponse(stream: Readable, res: ServerResponse) {
+  const max = res.getMaxListeners()
+  if (max > 0) res.setMaxListeners(max + 7)
+  return pipeline(stream, res)
 }
 
 function createErrorMiddleware({

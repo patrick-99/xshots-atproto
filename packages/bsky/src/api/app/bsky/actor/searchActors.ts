@@ -1,5 +1,5 @@
 import { mapDefined } from '@atproto/common'
-import type { Client, DidString } from '@atproto/lex'
+import type { DidString } from '@atproto/lex-schema'
 import type { Server } from '@atproto/xrpc-server'
 import type { AppContext } from '../../../../context.js'
 import {
@@ -17,7 +17,7 @@ import {
   createPipeline,
 } from '../../../../pipeline.js'
 import type { Views } from '../../../../views/index.js'
-import { resHeaders, resolveSearchV2Override } from '../../../util.js'
+import { fillPage, resHeaders } from '../../../util.js'
 
 export default function (server: Server, ctx: AppContext) {
   const searchActors = createPipeline(
@@ -27,12 +27,13 @@ export default function (server: Server, ctx: AppContext) {
     presentation,
   )
   server.add(app.bsky.actor.searchActors, {
-    auth: ctx.authVerifier.standardOptional,
-    handler: async ({ auth, params, req }) => {
+    auth: ctx.authVerifier.standardReadOrModServiceOptional(),
+    handler: async ({ auth, params, req, signal }) => {
       const { viewer, includeTakedowns, skipViewerBlocks } =
         ctx.authVerifier.parseCreds(auth)
       const labelers = ctx.reqLabelers(req)
       const hydrateCtx = await ctx.hydrator.createContext({
+        xrpcEndpoint: app.bsky.actor.searchActors.$lxm,
         viewer,
         labelers,
         includeTakedowns,
@@ -44,14 +45,22 @@ export default function (server: Server, ctx: AppContext) {
           }),
         ),
       })
-      const results = await searchActors(
-        {
-          ...params,
-          hydrateCtx,
-          isV2Override: resolveSearchV2Override(req, ctx.cfg),
-        },
-        ctx,
-      )
+      const results = await fillPage({
+        cursor: params.cursor,
+        limit: params.limit,
+        fetch: ({ cursor, limit }) =>
+          searchActors(
+            {
+              ...params,
+              cursor,
+              limit,
+              hydrateCtx,
+              signal,
+            },
+            ctx,
+          ),
+        items: (r) => r.actors,
+      })
       return {
         encoding: 'application/json',
         body: results,
@@ -61,7 +70,7 @@ export default function (server: Server, ctx: AppContext) {
   })
 }
 
-const skeletonV1 = async (
+const skeleton = async (
   inputs: SkeletonFnInput<Context, Params>,
 ): Promise<Skeleton> => {
   const { ctx, params } = inputs
@@ -70,64 +79,25 @@ const skeletonV1 = async (
   // @TODO
   // add hits total
 
-  if (ctx.searchClient) {
-    // @NOTE cursors won't change on appview swap
-    const res = await ctx.searchClient.call(
-      app.bsky.unspecced.searchActorsSkeleton,
+  // @NOTE cursors won't change on appview swap
+  // Surface InvalidArgument errors as a 400 rather than a 500.
+  const res = await ctx.searchClient
+    .searchActorsV2(
       {
-        q: term,
-        cursor: params.cursor,
-        limit: params.limit,
-        viewer: params.hydrateCtx.viewer ?? undefined,
+        params: {
+          query: term,
+          viewer: params.hydrateCtx.viewer ?? undefined,
+          limit: params.limit,
+          cursor: params.cursor,
+        },
       },
+      { signal: params.signal },
     )
-    return {
-      dids: res.actors.map(({ did }) => did as DidString),
-      cursor: parseString(res.cursor),
-    }
-  }
-
-  const res = await ctx.dataplane.searchActors({
-    term,
-    limit: params.limit,
-    cursor: params.cursor,
-  })
-  return {
-    dids: res.dids as DidString[],
-    cursor: parseString(res.cursor),
-  }
-}
-
-const skeletonV2 = async (
-  inputs: SkeletonFnInput<Context, Params>,
-): Promise<Skeleton> => {
-  const { ctx, params } = inputs
-  const term = params.q ?? params.term ?? ''
-
-  // Surface dataplane InvalidArgument errors as a 400 rather than a 500.
-  const res = await ctx.dataplane
-    .searchActorsV2({
-      params: {
-        query: term,
-        viewer: params.hydrateCtx.viewer ?? undefined,
-        limit: params.limit,
-        cursor: params.cursor,
-      },
-    })
     .catch(asInvalidRequest())
   return {
     dids: res.actors.map(({ did }) => did as DidString),
     cursor: parseString(res.pageInfo?.cursor),
   }
-}
-
-const skeleton = async (input: SkeletonFnInput<Context, Params>) => {
-  const useV2 =
-    input.params.hydrateCtx.features.checkGate(
-      input.params.hydrateCtx.features.Gate.SearchV2Enable,
-    ) || input.params.isV2Override
-  const skeletonFn = useV2 ? skeletonV2 : skeletonV1
-  return skeletonFn(input)
 }
 
 const hydration = async (
@@ -159,15 +129,14 @@ const presentation = (
 }
 
 type Context = {
-  dataplane: DataPlaneClient
+  searchClient: DataPlaneClient
   hydrator: Hydrator
   views: Views
-  searchClient?: Client
 }
 
 type Params = app.bsky.actor.searchActors.$Params & {
   hydrateCtx: HydrateCtx
-  isV2Override: boolean
+  signal: AbortSignal
 }
 
 type Skeleton = {

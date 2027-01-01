@@ -22,6 +22,8 @@ export interface ToolsOzoneSafelinkDefsEvent {
   pattern: ToolsOzoneSafelinkDefsPatternType;
   action: ToolsOzoneSafelinkDefsActionType;
   reason: ToolsOzoneSafelinkDefsReasonType;
+  /** Source of the decision */
+  source?: string;
   /** DID of the user who created this rule */
   createdBy: string;
   createdAt: string;

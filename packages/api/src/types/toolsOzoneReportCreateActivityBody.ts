@@ -5,6 +5,7 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { ToolsOzoneReportCreateActivityBodyActivity } from './toolsOzoneReportCreateActivityBodyActivity.js';
+import type { ToolsOzoneReportCreateActivityBodyMeta } from './toolsOzoneReportCreateActivityBodyMeta.js';
 
 export type ToolsOzoneReportCreateActivityBody = {
   /** ID of the report to record activity on. Exactly one of reportId or eventId must be provided. */
@@ -18,4 +19,6 @@ export type ToolsOzoneReportCreateActivityBody = {
   publicNote?: string;
   /** Set true when this activity is triggered by an automated process. Defaults to false. */
   isAutomated?: boolean;
+  /** Optional metadata for the report activities. Lifecycle and resolution fields are controlled by the service. */
+  meta?: ToolsOzoneReportCreateActivityBodyMeta;
 };

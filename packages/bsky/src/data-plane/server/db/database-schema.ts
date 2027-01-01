@@ -27,12 +27,14 @@ import type * as opThreadReply from './tables/op-thread-reply.js'
 import type * as postAgg from './tables/post-agg.js'
 import type * as postEmbed from './tables/post-embed.js'
 import type * as postgate from './tables/post-gate.js'
+import type * as postVersion from './tables/post-version.js'
 import type * as post from './tables/post.js'
 import type * as privateData from './tables/private-data.js'
 import type * as profileAgg from './tables/profile-agg.js'
 import type * as profile from './tables/profile.js'
 import type * as quote from './tables/quote.js'
 import type * as record from './tables/record.js'
+import type * as referenceListOptOut from './tables/reference-list-opt-out.js'
 import type * as repost from './tables/repost.js'
 import type * as starterPack from './tables/starter-pack.js'
 import type * as subscription from './tables/subscription.js'
@@ -50,6 +52,7 @@ export type DatabaseSchemaType = duplicateRecord.PartialDB &
   post.PartialDB &
   postEmbed.PartialDB &
   postAgg.PartialDB &
+  postVersion.PartialDB &
   repost.PartialDB &
   threadgate.PartialDB &
   postgate.PartialDB &
@@ -69,6 +72,7 @@ export type DatabaseSchemaType = duplicateRecord.PartialDB &
   actorState.PartialDB &
   actorSync.PartialDB &
   record.PartialDB &
+  referenceListOptOut.PartialDB &
   notification.PartialDB &
   notificationPushToken.PartialDB &
   didCache.PartialDB &

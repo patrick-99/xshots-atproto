@@ -8,4 +8,6 @@ import type { AppBskyGraphDefsStarterPackView } from './appBskyGraphDefsStarterP
 
 export type AppBskyUnspeccedGetOnboardingSuggestedStarterPacks200 = {
   starterPacks: AppBskyGraphDefsStarterPackView[];
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string;
 };

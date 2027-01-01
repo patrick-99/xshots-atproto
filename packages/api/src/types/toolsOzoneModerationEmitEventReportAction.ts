@@ -4,6 +4,8 @@
  * Generated API
  * OpenAPI spec version: 0.0.1
  */
+import type { ToolsOzoneModerationEmitEventReportActionSubjectsItem } from './toolsOzoneModerationEmitEventReportActionSubjectsItem.js';
+import type { ToolsOzoneModerationEmitEventReportActionSubjectTypesItem } from './toolsOzoneModerationEmitEventReportActionSubjectTypesItem.js';
 
 /**
  * Target specific reports when emitting a moderation event
@@ -12,10 +14,24 @@ export interface ToolsOzoneModerationEmitEventReportAction {
   $type?: 'tools.ozone.moderation.emitEvent#reportAction';
   /** Target specific report IDs */
   ids?: number[];
-  /** Target reports matching these report types on the subject (fully qualified NSIDs) */
+  /** Target reports matching these report types on the subject (fully qualified NSIDs). Excludes assigned and escalated reports. */
   types?: string[];
-  /** Target ALL reports on the subject */
+  /** Target ALL reports on the subject. Excludes assigned and escalated reports. */
   all?: boolean;
+  /** Target all eligible reports on the account and its owned subjects, including records, messages, and conversations. Only valid for account subjects and events that close reports. Excludes assigned, escalated, and actively assigned reports unless explicitly targeted by ID. */
+  allOwned?: boolean;
+  /**
+     * Expands report targeting to include additional subjects. Requires event subject to be an account. Mutually exclusive with `subjectTypes`.
+     * @maxItems 100
+     */
+  subjects?: ToolsOzoneModerationEmitEventReportActionSubjectsItem[];
+  /**
+     * Expands report targeting to include owned subjects of these types. Requires event subject to be an account. Mutually exclusive with `subjects`.
+     * @maxItems 4
+     */
+  subjectTypes?: ToolsOzoneModerationEmitEventReportActionSubjectTypesItem[];
   /** Note to send to reporter(s) when actioning their report */
   note?: string;
+  /** Set true when the report activities are created by an automated process. */
+  isAutomated?: boolean;
 }

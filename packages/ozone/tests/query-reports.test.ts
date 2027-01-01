@@ -1,28 +1,54 @@
+import { describe, expect } from 'vitest'
 import {
   ComAtprotoModerationDefs,
+  ToolsOzoneModerationDefs,
   type ToolsOzoneReportAssignModerator,
   type ToolsOzoneReportUnassignModerator,
+  ids,
 } from '@atproto/api'
-import {
-  type ModeratorClient,
-  type SeedClient,
-  TestNetwork,
-  basicSeed,
-} from '@atproto/dev-env'
+import { type TestNetwork, postsSeed } from '@atproto/dev-env'
+import { toDatetimeString } from '@atproto/lex'
 import { AtUri } from '@atproto/syntax'
-import { ids } from '../src/lexicon/lexicons.js'
-import {
-  REASONMISLEADING,
-  REASONSPAM,
-} from '../src/lexicon/types/com/atproto/moderation/defs.js'
-import { REVIEWOPEN } from '../src/lexicon/types/tools/ozone/moderation/defs.js'
+import { ozoneTest } from './_fixtures.js'
 
-describe('query-reports', () => {
-  let network: TestNetwork
-  let sc: SeedClient
-  let modClient: ModeratorClient
+const assignReport = async (
+  network: TestNetwork,
+  input: ToolsOzoneReportAssignModerator.InputSchema,
+  callerRole: 'admin' | 'moderator' | 'triage' = 'admin',
+) => {
+  const agent = network.ozone.getAgent()
+  const { data } = await agent.tools.ozone.report.assignModerator(input, {
+    encoding: 'application/json',
+    headers: await network.ozone.modHeaders(
+      ids.ToolsOzoneReportAssignModerator,
+      callerRole,
+    ),
+  })
+  return data
+}
 
-  const seedReports = async () => {
+const unassignReport = async (
+  network: TestNetwork,
+  input: ToolsOzoneReportUnassignModerator.InputSchema,
+  callerRole: 'admin' | 'moderator' | 'triage' = 'admin',
+) => {
+  const agent = network.ozone.getAgent()
+  const { data } = await agent.tools.ozone.report.unassignModerator(input, {
+    encoding: 'application/json',
+    headers: await network.ozone.modHeaders(
+      ids.ToolsOzoneReportUnassignModerator,
+      callerRole,
+    ),
+  })
+  return data
+}
+
+// @NOTE auto: the first tests count the reports the seed creates.
+const it = ozoneTest
+  .extend('sc', { scope: 'file', auto: true }, async ({ network }) => {
+    const sc = network.getSeedClient()
+    await postsSeed(sc)
+    await network.processAll()
     const bobsAccount = {
       $type: 'com.atproto.admin.defs#repoRef',
       did: sc.dids.bob,
@@ -45,7 +71,10 @@ describe('query-reports', () => {
     // Create various reports
     for (let i = 0; i < 3; i++) {
       await sc.createReport({
-        reasonType: i % 2 ? REASONSPAM : REASONMISLEADING,
+        reasonType:
+          i % 2
+            ? ComAtprotoModerationDefs.REASONSPAM
+            : ComAtprotoModerationDefs.REASONMISLEADING,
         reason: `Report ${i} on bob's account`,
         subject: bobsAccount,
         reportedBy: sc.dids.alice,
@@ -54,7 +83,7 @@ describe('query-reports', () => {
 
     for (let i = 0; i < 2; i++) {
       await sc.createReport({
-        reasonType: REASONSPAM,
+        reasonType: ComAtprotoModerationDefs.REASONSPAM,
         reason: `Report ${i} on alice's account`,
         subject: alicesAccount,
         reportedBy: sc.dids.bob,
@@ -62,41 +91,170 @@ describe('query-reports', () => {
     }
 
     await sc.createReport({
-      reasonType: REASONSPAM,
+      reasonType: ComAtprotoModerationDefs.REASONSPAM,
       reason: "Report on bob's post",
       subject: bobsPost,
       reportedBy: sc.dids.alice,
     })
 
     await sc.createReport({
-      reasonType: REASONMISLEADING,
+      reasonType: ComAtprotoModerationDefs.REASONMISLEADING,
       reason: "Report on alice's post",
       subject: alicesPost,
       reportedBy: sc.dids.bob,
     })
-  }
+    return sc
+  })
+  // Reports on a conversation and a message of carol's, and on her account.
+  .extend('chatReports', { scope: 'file' }, async ({ network, sc }) => {
+    const convoId = 'query-reports-convo-1'
+    const messageId = 'query-reports-message-1'
 
-  beforeAll(async () => {
-    network = await TestNetwork.create({
-      dbPostgresSchema: 'ozone_query_reports',
+    await sc.createReport({
+      reasonType: ComAtprotoModerationDefs.REASONSPAM,
+      reason: 'Report on a conversation',
+      subject: {
+        $type: 'chat.bsky.convo.defs#convoRef',
+        did: sc.dids.carol,
+        convoId,
+      },
+      reportedBy: sc.dids.alice,
     })
-    sc = network.getSeedClient()
-    modClient = network.ozone.getModClient()
-    await basicSeed(sc)
+    await sc.createReport({
+      reasonType: ComAtprotoModerationDefs.REASONSPAM,
+      reason: 'Report on a message',
+      subject: {
+        $type: 'chat.bsky.convo.defs#messageRef',
+        did: sc.dids.carol,
+        convoId,
+        messageId,
+      },
+      reportedBy: sc.dids.alice,
+    })
+    // Give carol an account-level subject status, distinct from the
+    // convo-keyed status rows created by the chat reports above.
+    await sc.createReport({
+      reasonType: ComAtprotoModerationDefs.REASONSPAM,
+      reason: "Report on carol's account",
+      subject: {
+        $type: 'com.atproto.admin.defs#repoRef',
+        did: sc.dids.carol,
+      },
+      reportedBy: sc.dids.alice,
+    })
+    // @NOTE Flush queue assignment before querying routed reports.
     await network.processAll()
-    await seedReports()
+
+    return { convoId, messageId }
+  })
+  // A report by a muted reporter, and one on a muted subject.
+  .extend('mutedReports', { scope: 'file' }, async ({ network, sc }) => {
+    const modClient = network.ozone.getModClient()
+    // Mute carol as a reporter, then have carol file a report
+    await modClient.emitEvent({
+      event: {
+        $type: 'tools.ozone.moderation.defs#modEventMuteReporter',
+        durationInHours: 24,
+      },
+      subject: {
+        $type: 'com.atproto.admin.defs#repoRef',
+        did: sc.dids.carol,
+      },
+    })
+
+    await sc.createReport({
+      reportedBy: sc.dids.carol,
+      reasonType: ComAtprotoModerationDefs.REASONMISLEADING,
+      reason: 'muted reporter report',
+      subject: {
+        $type: 'com.atproto.admin.defs#repoRef',
+        did: sc.dids.bob,
+      },
+    })
+
+    // @NOTE Flush queue assignment before querying routed reports.
+    await network.processAll()
+
+    // Find the report we just created (most recent)
+    const allReports = await modClient.queryReports({
+      status: 'open',
+      isMuted: true,
+    })
+    const mutedReporterReportId = allReports.reports[0].id
+
+    // Unmute carol so it doesn't affect other tests
+    await modClient.emitEvent({
+      event: {
+        $type: 'tools.ozone.moderation.defs#modEventUnmuteReporter',
+      },
+      subject: {
+        $type: 'com.atproto.admin.defs#repoRef',
+        did: sc.dids.carol,
+      },
+    })
+
+    // Mute alice as a subject, then have bob report alice
+    await modClient.emitEvent({
+      event: {
+        $type: 'tools.ozone.moderation.defs#modEventMute',
+        durationInHours: 24,
+      },
+      subject: {
+        $type: 'com.atproto.admin.defs#repoRef',
+        did: sc.dids.alice,
+      },
+    })
+
+    await sc.createReport({
+      reportedBy: sc.dids.bob,
+      reasonType: ComAtprotoModerationDefs.REASONSPAM,
+      reason: 'muted subject report',
+      subject: {
+        $type: 'com.atproto.admin.defs#repoRef',
+        did: sc.dids.alice,
+      },
+    })
+
+    // @NOTE Flush queue assignment before querying routed reports.
+    await network.processAll()
+
+    // Find the muted subject report
+    const mutedReports = await modClient.queryReports({
+      status: 'open',
+      isMuted: true,
+    })
+    const mutedSubjectReportId = mutedReports.reports[0].id
+
+    return { mutedReporterReportId, mutedSubjectReportId }
+  })
+  // The first two open, unmuted reports, assigned for good to the admin.
+  .extend('assignedReportIds', { scope: 'file' }, async ({ network }) => {
+    const modClient = network.ozone.getModClient()
+    // Get all current non-muted reports and permanently assign the first 2
+    // The admin caller's own DID is used as the assignee (not the ozone service DID)
+    const allReports = await modClient.queryReports({
+      status: 'open',
+      isMuted: false,
+    })
+    const assignedReportIds = allReports.reports.slice(0, 2).map((r) => r.id)
+
+    for (const reportId of assignedReportIds) {
+      await assignReport(network, { reportId, isPermanent: true })
+    }
+
+    return assignedReportIds
   })
 
-  beforeEach(async () => {
+describe('query-reports', () => {
+  it.beforeEach(async ({ network }) => {
     await network.processAll()
-  })
-
-  afterAll(async () => {
-    await network?.close()
   })
 
   describe('queryReports', () => {
-    it('returns all open reports when only status is provided', async () => {
+    it('returns all open reports when only status is provided', async ({
+      network,
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({ status: 'open' })
 
       // We created 7 reports total (3 on bob's account, 2 on alice's account, 1 on bob's post, 1 on alice's post)
@@ -114,7 +272,8 @@ describe('query-reports', () => {
       })
     })
 
-    it('filters reports by subjectType (account)', async () => {
+    it('filters reports by subjectType (account)', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'account',
@@ -130,7 +289,8 @@ describe('query-reports', () => {
       })
     })
 
-    it('filters reports by subjectType (record)', async () => {
+    it('filters reports by subjectType (record)', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'record',
@@ -146,7 +306,8 @@ describe('query-reports', () => {
       })
     })
 
-    it('filters reports by specific subject DID', async () => {
+    it('filters reports by specific subject DID', async ({ network, sc }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subject: sc.dids.bob,
@@ -160,7 +321,11 @@ describe('query-reports', () => {
       })
     })
 
-    it('filters reports by did across account and record subjects', async () => {
+    it('filters reports by did across account and record subjects', async ({
+      network,
+      sc,
+    }) => {
+      const modClient = network.ozone.getModClient()
       // Bob has 3 account reports and 1 report on his post — 4 total tied to his DID
       const response = await modClient.queryReports({
         status: 'open',
@@ -192,7 +357,8 @@ describe('query-reports', () => {
       expect(recordCount).toBe(1)
     })
 
-    it('filters reports by specific subject URI', async () => {
+    it('filters reports by specific subject URI', async ({ network, sc }) => {
+      const modClient = network.ozone.getModClient()
       const bobsPostUri = sc.posts[sc.dids.bob][0].ref.uriStr
 
       const response = await modClient.queryReports({
@@ -205,31 +371,35 @@ describe('query-reports', () => {
       expect(response.reports[0].subject.subject).toBe(bobsPostUri)
     })
 
-    it('filters reports by report type', async () => {
+    it('filters reports by report type', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const spamResponse = await modClient.queryReports({
         status: 'open',
-        reportTypes: [REASONSPAM],
+        reportTypes: [ComAtprotoModerationDefs.REASONSPAM],
       })
 
       // Should return 4 spam reports
       expect(spamResponse.reports.length).toBe(4)
       spamResponse.reports.forEach((report) => {
-        expect(report.reportType).toBe(REASONSPAM)
+        expect(report.reportType).toBe(ComAtprotoModerationDefs.REASONSPAM)
       })
 
       const misleadingResponse = await modClient.queryReports({
         status: 'open',
-        reportTypes: [REASONMISLEADING],
+        reportTypes: [ComAtprotoModerationDefs.REASONMISLEADING],
       })
 
       // Should return 3 misleading reports
       expect(misleadingResponse.reports.length).toBe(3)
       misleadingResponse.reports.forEach((report) => {
-        expect(report.reportType).toBe(REASONMISLEADING)
+        expect(report.reportType).toBe(
+          ComAtprotoModerationDefs.REASONMISLEADING,
+        )
       })
     })
 
-    it('filters reports by collection', async () => {
+    it('filters reports by collection', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         collections: ['app.bsky.feed.post'],
@@ -244,7 +414,8 @@ describe('query-reports', () => {
       })
     })
 
-    it('filters reports by status', async () => {
+    it('filters reports by status', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const openResponse = await modClient.queryReports({
         status: 'open',
       })
@@ -263,7 +434,8 @@ describe('query-reports', () => {
       expect(closedResponse.reports.length).toBe(0)
     })
 
-    it('supports pagination with limit and cursor', async () => {
+    it('supports pagination with limit and cursor', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const firstPage = await modClient.queryReports({
         status: 'open',
         limit: 3,
@@ -290,7 +462,10 @@ describe('query-reports', () => {
       expect(intersection.length).toBe(0)
     })
 
-    it('sorts reports by createdAt descending by default', async () => {
+    it('sorts reports by createdAt descending by default', async ({
+      network,
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({ status: 'open' })
 
       // Check that reports are sorted by createdAt descending
@@ -301,7 +476,8 @@ describe('query-reports', () => {
       }
     })
 
-    it('supports sorting by createdAt ascending', async () => {
+    it('supports sorting by createdAt ascending', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         sortField: 'createdAt',
@@ -316,7 +492,71 @@ describe('query-reports', () => {
       }
     })
 
-    it('includes subject details in report view', async () => {
+    it('paginates reports with identical timestamps in ascending order', async ({
+      network,
+      sc,
+    }) => {
+      const modClient = network.ozone.getModClient()
+      const db = network.ozone.ctx.db.db
+      const reports = await db
+        .selectFrom('report')
+        .select(['id', 'createdAt'])
+        .where('did', '=', sc.dids.bob)
+        .where('recordPath', '=', '')
+        .where('subjectMessageId', 'is', null)
+        .where('subjectConvoId', 'is', null)
+        .orderBy('id', 'asc')
+        .execute()
+
+      await db
+        .updateTable('report')
+        .set({
+          createdAt: toDatetimeString('2026-01-01T00:00:00.000Z'),
+        })
+        .where(
+          'id',
+          'in',
+          reports.map((report) => report.id),
+        )
+        .execute()
+
+      try {
+        const firstPage = await modClient.queryReports({
+          status: 'open',
+          subject: sc.dids.bob,
+          sortField: 'createdAt',
+          sortDirection: 'asc',
+          limit: 2,
+        })
+        const secondPage = await modClient.queryReports({
+          status: 'open',
+          subject: sc.dids.bob,
+          sortField: 'createdAt',
+          sortDirection: 'asc',
+          limit: 2,
+          cursor: firstPage.cursor,
+        })
+
+        expect(
+          [...firstPage.reports, ...secondPage.reports].map(
+            (report) => report.id,
+          ),
+        ).toEqual(reports.map((report) => report.id))
+      } finally {
+        await Promise.all(
+          reports.map((report) =>
+            db
+              .updateTable('report')
+              .set({ createdAt: report.createdAt })
+              .where('id', '=', report.id)
+              .execute(),
+          ),
+        )
+      }
+    })
+
+    it('includes subject details in report view', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         limit: 1,
@@ -337,64 +577,29 @@ describe('query-reports', () => {
       }
     })
 
-    it('combines multiple filters correctly', async () => {
+    it('combines multiple filters correctly', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'account',
-        reportTypes: [REASONSPAM],
+        reportTypes: [ComAtprotoModerationDefs.REASONSPAM],
       })
 
       // Should return spam reports on accounts only
       response.reports.forEach((report) => {
         expect(report.subject.type).toBe('account')
-        expect(report.reportType).toBe(REASONSPAM)
+        expect(report.reportType).toBe(ComAtprotoModerationDefs.REASONSPAM)
       })
     })
   })
 
   describe('message and conversation subjectType filtering', () => {
-    const convoId = 'query-reports-convo-1'
-    const messageId = 'query-reports-message-1'
-
-    beforeAll(async () => {
-      await sc.createReport({
-        reasonType: REASONSPAM,
-        reason: 'Report on a conversation',
-        subject: {
-          $type: 'chat.bsky.convo.defs#convoRef',
-          did: sc.dids.carol,
-          convoId,
-        },
-        reportedBy: sc.dids.alice,
-      })
-      await sc.createReport({
-        reasonType: REASONSPAM,
-        reason: 'Report on a message',
-        subject: {
-          $type: 'chat.bsky.convo.defs#messageRef',
-          did: sc.dids.carol,
-          convoId,
-          messageId,
-        },
-        reportedBy: sc.dids.alice,
-      })
-      // Give carol an account-level subject status, distinct from the
-      // convo-keyed status rows created by the chat reports above.
-      await sc.createReport({
-        reasonType: REASONSPAM,
-        reason: "Report on carol's account",
-        subject: {
-          $type: 'com.atproto.admin.defs#repoRef',
-          did: sc.dids.carol,
-        },
-        reportedBy: sc.dids.alice,
-      })
-      // Report rows are inserted asynchronously by the queue-router daemon —
-      // drain it before querying.
-      await network.processAll()
-    })
-
-    it('filters reports by subjectType (conversation)', async () => {
+    it('filters reports by subjectType (conversation)', async ({
+      network,
+      sc,
+      chatReports: { convoId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'conversation',
@@ -411,7 +616,12 @@ describe('query-reports', () => {
       )
     })
 
-    it('filters reports by conversation subject at-uri', async () => {
+    it('filters reports by conversation subject at-uri', async ({
+      network,
+      sc,
+      chatReports: { convoId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subject: `at://${sc.dids.carol}/chat.bsky.convo/${convoId}`,
@@ -421,7 +631,12 @@ describe('query-reports', () => {
       expect(response.reports[0].comment).toBe('Report on a conversation')
     })
 
-    it('filters reports by subjectType (message)', async () => {
+    it('filters reports by subjectType (message)', async ({
+      network,
+      sc,
+      chatReports: { messageId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'message',
@@ -438,7 +653,12 @@ describe('query-reports', () => {
       )
     })
 
-    it('filters reports by message subject at-uri', async () => {
+    it('filters reports by message subject at-uri', async ({
+      network,
+      sc,
+      chatReports: { messageId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subject: `at://${sc.dids.carol}/chat.bsky.convo.message/${messageId}`,
@@ -448,7 +668,12 @@ describe('query-reports', () => {
       expect(response.reports[0].comment).toBe('Report on a message')
     })
 
-    it("includes the convo's own subject status on conversation reports", async () => {
+    it("includes the convo's own subject status on conversation reports", async ({
+      network,
+      sc,
+      chatReports: { convoId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'conversation',
@@ -459,7 +684,7 @@ describe('query-reports', () => {
       // account's.
       const status = response.reports[0].subject.status
       expect(status).toBeDefined()
-      expect(status?.reviewState).toBe(REVIEWOPEN)
+      expect(status?.reviewState).toBe(ToolsOzoneModerationDefs.REVIEWOPEN)
       expect(status?.subject).toMatchObject({
         $type: 'chat.bsky.convo.defs#convoRef',
         did: sc.dids.carol,
@@ -467,23 +692,32 @@ describe('query-reports', () => {
       })
     })
 
-    it('maps message reports to the account subject status', async () => {
+    it('includes the message subject status on message reports', async ({
+      network,
+      sc,
+      chatReports: { convoId, messageId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'message',
       })
 
-      // Messages don't have their own subject status; the account's status is
-      // surfaced instead.
       const status = response.reports[0].subject.status
       expect(status).toBeDefined()
       expect(status?.subject).toMatchObject({
-        $type: 'com.atproto.admin.defs#repoRef',
+        $type: 'chat.bsky.convo.defs#messageRef',
         did: sc.dids.carol,
+        convoId,
+        messageId,
       })
     })
 
-    it('excludes message and conversation reports from a DID subject query', async () => {
+    it('excludes message and conversation reports from a DID subject query', async ({
+      network,
+      sc,
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subject: sc.dids.carol,
@@ -497,7 +731,10 @@ describe('query-reports', () => {
       })
     })
 
-    it('excludes message and conversation reports from the account filter', async () => {
+    it('excludes message and conversation reports from the account filter', async ({
+      network,
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         subjectType: 'account',
@@ -515,89 +752,11 @@ describe('query-reports', () => {
   })
 
   describe('isMuted filtering', () => {
-    let mutedReporterReportId: number
-    let mutedSubjectReportId: number
-
-    beforeAll(async () => {
-      // Mute carol as a reporter, then have carol file a report
-      await modClient.emitEvent({
-        event: {
-          $type: 'tools.ozone.moderation.defs#modEventMuteReporter',
-          durationInHours: 24,
-        },
-        subject: {
-          $type: 'com.atproto.admin.defs#repoRef',
-          did: sc.dids.carol,
-        },
-      })
-
-      await sc.createReport({
-        reportedBy: sc.dids.carol,
-        reasonType: ComAtprotoModerationDefs.REASONMISLEADING,
-        reason: 'muted reporter report',
-        subject: {
-          $type: 'com.atproto.admin.defs#repoRef',
-          did: sc.dids.bob,
-        },
-      })
-
-      // Report rows are inserted asynchronously by the queue-router daemon —
-      // drain it before querying.
-      await network.processAll()
-
-      // Find the report we just created (most recent)
-      const allReports = await modClient.queryReports({
-        status: 'open',
-        isMuted: true,
-      })
-      mutedReporterReportId = allReports.reports[0].id
-
-      // Unmute carol so it doesn't affect other tests
-      await modClient.emitEvent({
-        event: {
-          $type: 'tools.ozone.moderation.defs#modEventUnmuteReporter',
-        },
-        subject: {
-          $type: 'com.atproto.admin.defs#repoRef',
-          did: sc.dids.carol,
-        },
-      })
-
-      // Mute alice as a subject, then have bob report alice
-      await modClient.emitEvent({
-        event: {
-          $type: 'tools.ozone.moderation.defs#modEventMute',
-          durationInHours: 24,
-        },
-        subject: {
-          $type: 'com.atproto.admin.defs#repoRef',
-          did: sc.dids.alice,
-        },
-      })
-
-      await sc.createReport({
-        reportedBy: sc.dids.bob,
-        reasonType: ComAtprotoModerationDefs.REASONSPAM,
-        reason: 'muted subject report',
-        subject: {
-          $type: 'com.atproto.admin.defs#repoRef',
-          did: sc.dids.alice,
-        },
-      })
-
-      // Report rows are inserted asynchronously by the queue-router daemon —
-      // drain it before querying.
-      await network.processAll()
-
-      // Find the muted subject report
-      const mutedReports = await modClient.queryReports({
-        status: 'open',
-        isMuted: true,
-      })
-      mutedSubjectReportId = mutedReports.reports[0].id
-    })
-
-    it('marks reports as muted when reporter is muted', async () => {
+    it('marks reports as muted when reporter is muted', async ({
+      network,
+      mutedReports: { mutedReporterReportId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const allMuted = await modClient.queryReports({
         status: 'open',
         isMuted: true,
@@ -609,7 +768,11 @@ describe('query-reports', () => {
       expect(mutedReport!.isMuted).toBe(true)
     })
 
-    it('marks reports as muted when subject is muted', async () => {
+    it('marks reports as muted when subject is muted', async ({
+      network,
+      mutedReports: { mutedSubjectReportId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const allMuted = await modClient.queryReports({
         status: 'open',
         isMuted: true,
@@ -621,7 +784,11 @@ describe('query-reports', () => {
       expect(mutedReport!.isMuted).toBe(true)
     })
 
-    it('excludes muted reports by default (isMuted=false)', async () => {
+    it('excludes muted reports by default (isMuted=false)', async ({
+      network,
+      mutedReports: { mutedReporterReportId, mutedSubjectReportId },
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         isMuted: false,
@@ -635,7 +802,8 @@ describe('query-reports', () => {
       expect(ids).not.toContain(mutedSubjectReportId)
     })
 
-    it('returns only muted reports when isMuted=true', async () => {
+    it('returns only muted reports when isMuted=true', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'open',
         isMuted: true,
@@ -646,7 +814,10 @@ describe('query-reports', () => {
       })
     })
 
-    it('defaults to excluding muted reports when isMuted is not specified', async () => {
+    it('defaults to excluding muted reports when isMuted is not specified', async ({
+      network,
+    }) => {
+      const modClient = network.ozone.getModClient()
       // The lexicon default for isMuted is false, so calling without it
       // should behave the same as isMuted=false
       const defaultReports = await modClient.queryReports({ status: 'open' })
@@ -662,53 +833,11 @@ describe('query-reports', () => {
   })
 
   describe('assignedTo filtering', () => {
-    let assignedReportIds: number[]
-
-    const assignReport = async (
-      input: ToolsOzoneReportAssignModerator.InputSchema,
-      callerRole: 'admin' | 'moderator' | 'triage' = 'admin',
-    ) => {
-      const agent = network.ozone.getAgent()
-      const { data } = await agent.tools.ozone.report.assignModerator(input, {
-        encoding: 'application/json',
-        headers: await network.ozone.modHeaders(
-          ids.ToolsOzoneReportAssignModerator,
-          callerRole,
-        ),
-      })
-      return data
-    }
-
-    const unassignReport = async (
-      input: ToolsOzoneReportUnassignModerator.InputSchema,
-      callerRole: 'admin' | 'moderator' | 'triage' = 'admin',
-    ) => {
-      const agent = network.ozone.getAgent()
-      const { data } = await agent.tools.ozone.report.unassignModerator(input, {
-        encoding: 'application/json',
-        headers: await network.ozone.modHeaders(
-          ids.ToolsOzoneReportUnassignModerator,
-          callerRole,
-        ),
-      })
-      return data
-    }
-
-    beforeAll(async () => {
-      // Get all current non-muted reports and permanently assign the first 2
-      // The admin caller's own DID is used as the assignee (not the ozone service DID)
-      const allReports = await modClient.queryReports({
-        status: 'open',
-        isMuted: false,
-      })
-      assignedReportIds = allReports.reports.slice(0, 2).map((r) => r.id)
-
-      for (const reportId of assignedReportIds) {
-        await assignReport({ reportId, isPermanent: true })
-      }
-    })
-
-    it('filters reports by assignedTo DID', async () => {
+    it('filters reports by assignedTo DID', async ({
+      network,
+      assignedReportIds,
+    }) => {
+      const modClient = network.ozone.getModClient()
       const adminDid = network.ozone.adminAccnt.did
       const response = await modClient.queryReports({
         status: 'assigned',
@@ -726,7 +855,10 @@ describe('query-reports', () => {
       })
     })
 
-    it('returns empty when filtering by a DID with no assignments', async () => {
+    it('returns empty when filtering by a DID with no assignments', async ({
+      network,
+    }) => {
+      const modClient = network.ozone.getModClient()
       const response = await modClient.queryReports({
         status: 'assigned',
         assignedTo: 'did:plc:nonexistent',
@@ -735,7 +867,8 @@ describe('query-reports', () => {
       expect(response.reports.length).toBe(0)
     })
 
-    it('combines assignedTo with status filter', async () => {
+    it('combines assignedTo with status filter', async ({ network }) => {
+      const modClient = network.ozone.getModClient()
       const adminDid = network.ozone.adminAccnt.did
       const response = await modClient.queryReports({
         assignedTo: adminDid,
@@ -751,11 +884,15 @@ describe('query-reports', () => {
       })
     })
 
-    it('stops returning report after unassignment', async () => {
+    it('stops returning report after unassignment', async ({
+      network,
+      assignedReportIds,
+    }) => {
+      const modClient = network.ozone.getModClient()
       const adminDid = network.ozone.adminAccnt.did
       const reportIdToUnassign = assignedReportIds[0]
 
-      await unassignReport({ reportId: reportIdToUnassign })
+      await unassignReport(network, { reportId: reportIdToUnassign })
 
       const response = await modClient.queryReports({
         status: 'assigned',

@@ -22,6 +22,11 @@ export type ToolsOzoneSafelinkQueryRulesBody = {
   actions?: string[];
   /** Filter by reason type */
   reason?: string;
+  /**
+     * Filter by exact rule source. Omit to include all sources.
+     * @maxLength 128
+     */
+  source?: string;
   /** Filter by rule creator */
   createdBy?: string;
   /** Sort direction */

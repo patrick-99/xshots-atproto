@@ -11,4 +11,5 @@ export type ToolsOzoneSafelinkAddRuleDefaultError = typeof ToolsOzoneSafelinkAdd
 export const ToolsOzoneSafelinkAddRuleDefaultError = {
   InvalidUrl: 'InvalidUrl',
   RuleAlreadyExists: 'RuleAlreadyExists',
+  RuleSourceConflict: 'RuleSourceConflict',
 } as const;

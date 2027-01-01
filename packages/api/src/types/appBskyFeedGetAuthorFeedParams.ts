@@ -9,7 +9,7 @@ export type AppBskyFeedGetAuthorFeedParams = {
 actor: string;
 cursor?: string;
 /**
- * Combinations of post/repost types to include in response.
+ * Combinations of post/repost types to include in response. The posts_and_replies_only filter includes authored top-level posts and replies, but excludes reposts.
  */
 filter?: string;
 includePins?: boolean;

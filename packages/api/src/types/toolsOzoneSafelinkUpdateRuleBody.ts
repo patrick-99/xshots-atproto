@@ -14,6 +14,11 @@ export type ToolsOzoneSafelinkUpdateRuleBody = {
   pattern: ToolsOzoneSafelinkDefsPatternType;
   action: ToolsOzoneSafelinkDefsActionType;
   reason: ToolsOzoneSafelinkDefsReasonType;
+  /**
+     * Source of the rule to update
+     * @maxLength 128
+     */
+  source?: string;
   /** Optional comment about the update */
   comment?: string;
   /** Optional DID to credit as the creator. Only respected for admin_token authentication. */

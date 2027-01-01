@@ -8,6 +8,8 @@
  * and bulk updates.
  */
 
+import { tools } from '../lexicons/index.js'
+
 // ---------------------------------------------------------------------------
 // Error types — callers decide how to surface these (throw, skip, etc.)
 // ---------------------------------------------------------------------------
@@ -60,29 +62,63 @@ const ACTIVITY_VALID_FROM_STATES: Record<string, string[]> = {
 }
 
 /** Moderation event types → target status (+ activity type) */
-const EVENT_TYPE_MAP: Record<string, { status: string; activityType: string }> =
+const EVENT_TYPE_MAP = new Map<
+  string,
   {
-    'tools.ozone.moderation.defs#modEventAcknowledge': {
+    status: 'escalated' | 'closed'
+    activityType: 'closeActivity' | 'escalationActivity'
+  }
+>([
+  [
+    tools.ozone.moderation.defs.scheduleTakedownEvent.$type,
+    {
       status: 'closed',
       activityType: 'closeActivity',
     },
-    'tools.ozone.moderation.defs#modEventTakedown': {
+  ],
+  [
+    tools.ozone.moderation.defs.modEventAcknowledge.$type,
+    {
       status: 'closed',
       activityType: 'closeActivity',
     },
-    'tools.ozone.moderation.defs#modEventLabel': {
+  ],
+  [
+    tools.ozone.moderation.defs.modEventTakedown.$type,
+    {
       status: 'closed',
       activityType: 'closeActivity',
     },
-    'tools.ozone.moderation.defs#modEventComment': {
+  ],
+  [
+    tools.ozone.moderation.defs.modEventLabel.$type,
+    {
       status: 'closed',
       activityType: 'closeActivity',
     },
-    'tools.ozone.moderation.defs#modEventEscalate': {
+  ],
+  [
+    tools.ozone.moderation.defs.modEventReverseTakedown.$type,
+    {
+      status: 'closed',
+      activityType: 'closeActivity',
+    },
+  ],
+  [
+    tools.ozone.moderation.defs.modEventComment.$type,
+    {
+      status: 'closed',
+      activityType: 'closeActivity',
+    },
+  ],
+  [
+    tools.ozone.moderation.defs.modEventEscalate.$type,
+    {
       status: 'escalated',
       activityType: 'escalationActivity',
     },
-  }
+  ],
+])
 
 // ---------------------------------------------------------------------------
 // Action types — the three ways a report's status can change
@@ -90,7 +126,7 @@ const EVENT_TYPE_MAP: Record<string, { status: string; activityType: string }> =
 
 export type ReportUpdateAction =
   | { type: 'activity'; activityType: string }
-  | { type: 'event'; eventType: string }
+  | { type: 'event'; eventType: string; scheduledActionId?: number }
   | { type: 'queue' }
 
 // ---------------------------------------------------------------------------
@@ -126,7 +162,11 @@ export function handleReportUpdate(
     case 'activity':
       return handleActivityAction(currentStatus, action.activityType)
     case 'event':
-      return handleEventAction(currentStatus, action.eventType)
+      return handleEventAction(
+        currentStatus,
+        action.eventType,
+        action.scheduledActionId,
+      )
     case 'queue':
       return handleQueueAction(currentStatus)
   }
@@ -164,10 +204,12 @@ function handleActivityAction(
 function handleEventAction(
   currentStatus: string,
   eventType: string,
+  scheduledActionId?: number,
 ): ReportUpdateResult {
-  const mapping = EVENT_TYPE_MAP[eventType]
-  if (!mapping) {
-    // Event type doesn't affect report status
+  const mapping = EVENT_TYPE_MAP.get(eventType)
+  const requiresSchedule =
+    eventType === tools.ozone.moderation.defs.scheduleTakedownEvent.$type
+  if (!mapping || (requiresSchedule && scheduledActionId === undefined)) {
     return { nextStatus: null, activity: null }
   }
 

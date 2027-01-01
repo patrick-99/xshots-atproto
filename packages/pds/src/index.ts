@@ -6,6 +6,7 @@ import 'express-async-errors'
 
 import events, { once } from 'node:events'
 import type http from 'node:http'
+import type net from 'node:net'
 import { PlcClientError } from '@did-plc/lib'
 import cors from 'cors'
 import express from 'express'
@@ -19,6 +20,7 @@ import {
 } from '@atproto/xrpc-server'
 import apiRoutes from './api/index.js'
 import * as authRoutes from './auth-routes.js'
+import { createPublicKeyObject } from './auth-verifier.js'
 import * as basicRoutes from './basic-routes.js'
 import {
   type ServerConfig,
@@ -29,6 +31,10 @@ import {
   readEnv,
 } from './config/index.js'
 import { AppContext, type AppContextOptions } from './context.js'
+import {
+  entrywayAttribution,
+  entrywayRateLimitBypass,
+} from './entryway-attribution.js'
 import * as error from './error.js'
 import type { app } from './lexicons.js'
 import { loggerMiddleware, pdsLogger } from './logger.js'
@@ -38,12 +44,13 @@ import compression from './util/compression.js'
 import * as wellKnown from './well-known.js'
 
 export {
+  type KeyObject,
   bearerTokenFromReq,
   createPublicKeyObject,
   createSecretKeyObject,
 } from './auth-verifier.js'
 export * from './config/index.js'
-export { AppContext } from './context.js'
+export { AppContext, type AppContextOptions } from './context.js'
 export { Database } from './db/index.js'
 export { DiskBlobStore } from './disk-blobstore.js'
 export * from './lexicons.js'
@@ -63,6 +70,14 @@ export type SkeletonHandler = MethodHandler<
   app.bsky.feed.getFeedSkeleton.$Output
 >
 
+export type StartOptions = {
+  /**
+   * A server already listening on the configured port, whose socket the PDS
+   * takes over (`server.listen(handle)`) instead of listening on the port.
+   */
+  socket?: net.Server
+}
+
 export class PDS implements AsyncDisposable {
   public ctx: AppContext
   public app: express.Application
@@ -74,10 +89,13 @@ export class PDS implements AsyncDisposable {
     this.app = opts.app
   }
 
-  static async fromEnv(env: ServerEnvironment = readEnv()): Promise<PDS> {
+  static async fromEnv(
+    env: ServerEnvironment = readEnv(),
+    overrides?: Partial<AppContextOptions>,
+  ): Promise<PDS> {
     const cfg = envToCfg(env)
     const secrets = envToSecrets(env)
-    return PDS.create(cfg, secrets)
+    return PDS.create(cfg, secrets, overrides)
   }
 
   /**
@@ -184,21 +202,37 @@ export class PDS implements AsyncDisposable {
 
         return XRPCError.fromError(err)
       },
-      rateLimits: buildRateLimitsConfig(rateLimits, ctx.redisScratch),
+      rateLimits: buildRateLimitsConfig(
+        rateLimits,
+        ctx.redisScratch,
+        cfg.entryway ? entrywayRateLimitBypass : undefined,
+      ),
     })
 
     apiRoutes(server, ctx)
 
     const app = express()
-    app.set('trust proxy', [
-      // e.g. load balancer
-      'loopback',
-      'linklocal',
-      'uniquelocal',
-      // e.g. trust x-forwarded-for via entryway ip
-      ...getTrustedIps(cfg),
-    ])
+    app.set(
+      'trust proxy',
+      cfg.service.trustedProxies ?? [
+        // e.g. load balancer
+        'loopback',
+        'linklocal',
+        'uniquelocal',
+        // e.g. trust x-forwarded-for via entryway ip
+        ...((cfg.rateLimits.enabled && cfg.rateLimits.bypassIps) || []),
+      ],
+    )
     app.use(loggerMiddleware)
+    if (cfg.entryway) {
+      app.use(
+        entrywayAttribution({
+          entrywayDid: cfg.entryway.did,
+          pdsDid: cfg.service.did,
+          key: createPublicKeyObject(cfg.entryway.jwtPublicKeyHex),
+        }),
+      )
+    }
     app.use(compression())
     app.use(authRoutes.createRouter(ctx)) // Before CORS
     app.use(cors({ maxAge: DAY / SECOND }))
@@ -213,13 +247,28 @@ export class PDS implements AsyncDisposable {
     })
   }
 
-  async start(): Promise<http.Server> {
+  async start({ socket }: StartOptions = {}): Promise<http.Server> {
+    if (socket) {
+      const address = socket.address()
+      if (
+        typeof address !== 'object' ||
+        address?.port !== this.ctx.cfg.service.port
+      ) {
+        throw new Error(
+          `The socket does not listen on the configured port (${this.ctx.cfg.service.port})`,
+        )
+      }
+    }
     await this.ctx.sequencer.start()
-    const server = this.app.listen(this.ctx.cfg.service.port)
+    this.ctx.accountDeleter.start()
+    this.ctx.spacesMigration.publisher.start()
+    this.ctx.spacesMigration.sweep.start()
+    const server = this.app.listen(socket ?? this.ctx.cfg.service.port)
     this.server = server
     this.server.keepAliveTimeout = 90_000
     this.terminator = createHttpTerminator({ server })
     await events.once(server, 'listening')
+    this.ctx.spaceNotifications.start()
     return server
   }
 
@@ -234,11 +283,4 @@ export class PDS implements AsyncDisposable {
   async [Symbol.asyncDispose]() {
     await this.destroy()
   }
-}
-
-export default PDS
-
-const getTrustedIps = (cfg: ServerConfig) => {
-  if (!cfg.rateLimits.enabled) return []
-  return cfg.rateLimits.bypassIps ?? []
 }

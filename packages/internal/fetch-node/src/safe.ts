@@ -1,18 +1,29 @@
 import {
   DEFAULT_FORBIDDEN_DOMAIN_NAMES,
   type Fetch,
+  type FetchContext,
+  type ProtocolConfig,
   asRequest,
+  checkForbiddenDomainNamePolicy,
+  checkHostHeaderPolicy,
+  checkProtocolPolicy,
+  createTimedFetch,
   explicitRedirectCheckRequestTransform,
   fetchMaxSizeProcessor,
   forbiddenDomainNameRequestTransform,
   protocolCheckRequestTransform,
   requireHostHeaderTransform,
-  timedFetch,
 } from '@atproto-labs/fetch'
 import { pipe } from '@atproto-labs/pipe'
-import { type UnicastFetchWrapOptions, unicastFetchWrap } from './unicast.js'
+import {
+  type BuildDispatcherOptions,
+  createDispatcherFetch,
+} from './dispatch.js'
+import { checkUnicastPolicy, createUnicastLookup } from './unicast.js'
+import { asDestroyable } from './util.js'
 
-export type SafeFetchWrapOptions<C> = UnicastFetchWrapOptions<C> & {
+export type SafeFetchOptions<C = FetchContext> = BuildDispatcherOptions & {
+  fetch?: Fetch<C>
   responseMaxSize?: number
   ssrfProtection?: boolean
   allowCustomPort?: boolean
@@ -37,7 +48,15 @@ export type SafeFetchWrapOptions<C> = UnicastFetchWrapOptions<C> & {
  *
  * @see {@link https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html}
  *
- * @note When {@link SafeFetchWrapOptions.allowImplicitRedirect} is `false`
+ * @note The url policy is enforced twice, deliberately. The request transforms
+ * below apply it to the initial url, where a rejection can carry the caller's
+ * own {@link Request} and can reject schemes (`data:`, `file:`) that never
+ * reach the network. The dispatcher guard applies the same policy to every
+ * request that is actually issued, which is the only way to cover redirect
+ * hops: `fetch()` follows redirects internally, above the dispatcher, so a
+ * transform only ever observes the url it was handed.
+ *
+ * @note When {@link SafeFetchOptions.allowImplicitRedirect} is `false`
  * (default), then the returned function **must** be called setting the second
  * argument's `redirect` property to one of the allowed values. Otherwise, if
  * the returned fetch function is called with a `Request` object (and no
@@ -45,13 +64,15 @@ export type SafeFetchWrapOptions<C> = UnicastFetchWrapOptions<C> & {
  * to determine if the `redirect` property was explicitly set or based on the
  * default value (`follow`), causing it to preventively block the request (throw
  * an error). For this reason, unless you set
- * {@link SafeFetchWrapOptions.allowImplicitRedirect} to `true`, you should
+ * {@link SafeFetchOptions.allowImplicitRedirect} to `true`, you should
  * **not** wrap the returned function into another function that creates a
  * {@link Request} object before passing it to the function (as a e.g. a logging
  * function would).
  */
-export function safeFetchWrap<C>({
+export function createSafeFetch<C>({
   fetch = globalThis.fetch as Fetch<C>,
+  lookup = undefined,
+  checkUrl = undefined,
   responseMaxSize = 512 * 1024, // 512kB
   ssrfProtection = true,
   allowCustomPort = !ssrfProtection,
@@ -62,8 +83,47 @@ export function safeFetchWrap<C>({
   timeout = 10e3,
   forbiddenDomainNames = DEFAULT_FORBIDDEN_DOMAIN_NAMES as Iterable<string>,
   allowImplicitRedirect = false,
-}: SafeFetchWrapOptions<C> = {}) {
-  return pipe(
+  ...options // BuildDispatcherOptions
+}: SafeFetchOptions<C> = {}) {
+  /**
+   * Prevent using http:, file: or data: protocols.
+   */
+  const protocols: ProtocolConfig = {
+    'about:': false,
+    'data:': allowData,
+    'file:': false,
+    'http:': allowHttp && { allowCustomPort },
+    'https:': { allowCustomPort },
+  }
+
+  const forbiddenDomainNameSet = new Set<string>(forbiddenDomainNames)
+
+  /**
+   * Since we will be fetching from the network based on user provided
+   * input, we need to make sure that the request is not vulnerable to SSRF
+   * attacks.
+   *
+   * @note The dispatcher is installed even when private IPs are allowed:
+   * relaxing the unicast requirement must not silently disable the
+   * remaining per-hop checks. Only the DNS guard is conditional.
+   *
+   * @note Private IPs are allowed to reach local services, which are commonly
+   * named through `/etc/hosts` or search domains: these fall back to
+   * `dns.lookup`, as {@link createResolverLookup} only suits public hostnames.
+   */
+  const innerFetch = createDispatcherFetch({
+    ...options,
+    fetch,
+    checkUrl: (url) =>
+      checkUrl?.(url) ??
+      checkProtocolPolicy(url, protocols) ??
+      (allowIpHost ? undefined : checkHostHeaderPolicy(url)) ??
+      checkForbiddenDomainNamePolicy(url, forbiddenDomainNameSet) ??
+      (allowPrivateIps ? undefined : checkUnicastPolicy(url)),
+    lookup: allowPrivateIps ? lookup : createUnicastLookup({ lookup }),
+  })
+
+  const composedFetch: Fetch<C> = pipe(
     /**
      * Require explicit {@link RequestInit['redirect']} mode
      */
@@ -74,16 +134,7 @@ export function safeFetchWrap<C>({
      */
     allowIpHost ? asRequest : requireHostHeaderTransform(),
 
-    /**
-     * Prevent using http:, file: or data: protocols.
-     */
-    protocolCheckRequestTransform({
-      'about:': false,
-      'data:': allowData,
-      'file:': false,
-      'http:': allowHttp && { allowCustomPort },
-      'https:': { allowCustomPort },
-    }),
+    protocolCheckRequestTransform(protocols),
 
     /**
      * Disallow fetching from domains we know are not atproto/OIDC client
@@ -96,22 +147,20 @@ export function safeFetchWrap<C>({
     /**
      * Since we will be fetching from the network based on user provided
      * input, let's mitigate resource exhaustion attacks by setting a timeout.
+     *
+     * @note This budget covers the entire redirect chain, since `fetch()`
+     * follows redirects within this single call.
      */
-    timedFetch(
-      timeout,
-
-      /**
-       * Since we will be fetching from the network based on user provided
-       * input, we need to make sure that the request is not vulnerable to SSRF
-       * attacks.
-       */
-      allowPrivateIps ? fetch : unicastFetchWrap({ fetch }),
-    ),
+    createTimedFetch(timeout, innerFetch),
 
     /**
      * Since we will be fetching user owned data, we need to make sure that an
      * attacker cannot force us to download a large amounts of data.
      */
     fetchMaxSizeProcessor(responseMaxSize),
-  ) satisfies Fetch<unknown>
+  )
+
+  return asDestroyable<Fetch<C>>(composedFetch, async () =>
+    innerFetch.destroy(),
+  )
 }

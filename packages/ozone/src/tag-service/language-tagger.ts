@@ -1,10 +1,5 @@
 import lande from 'lande'
-import {
-  AppBskyActorProfile,
-  AppBskyFeedGenerator,
-  AppBskyFeedPost,
-  AppBskyGraphList,
-} from '@atproto/api'
+import { app } from '../lexicons/index.js'
 import { langLogger as log } from '../logger.js'
 import { ContentTagger } from './content-tagger.js'
 import { code3ToCode2 } from './language-data.js'
@@ -18,7 +13,18 @@ export class LanguageTagger extends ContentTagger {
   tagPrefix = 'lang:'
 
   isApplicable(): boolean {
-    return !!this.subjectStatus && !this.tagAlreadyExists()
+    if (!this.subjectStatus || this.tagAlreadyExists()) return false
+    if (this.subject.isConvo() || this.subject.isMessage()) return false
+    const patterns = this.moderationService.cfg.service.languageTagRecordTypes
+    if (!patterns || !this.subject.isRecord()) return true
+    const collection = this.subject.parsedUri.collection
+    return patterns.some(
+      (pattern) =>
+        pattern === '*' ||
+        (pattern.endsWith('.*')
+          ? collection.startsWith(pattern.slice(0, -1))
+          : collection === pattern),
+    )
   }
 
   async buildTags(): Promise<string[]> {
@@ -36,18 +42,18 @@ export class LanguageTagger extends ContentTagger {
   getTextFromRecord(recordValue: Record<string, unknown>): string | undefined {
     let text: string | undefined
 
-    if (AppBskyGraphList.isRecord(recordValue)) {
+    if (app.bsky.graph.list.main.$isTypeOf(recordValue)) {
       text =
         isStringProp(recordValue, 'description') ||
         isStringProp(recordValue, 'name')
     } else if (
-      AppBskyFeedGenerator.isRecord(recordValue) ||
-      AppBskyActorProfile.isRecord(recordValue)
+      app.bsky.feed.generator.main.$isTypeOf(recordValue) ||
+      app.bsky.actor.profile.main.$isTypeOf(recordValue)
     ) {
       text =
         isStringProp(recordValue, 'description') ||
         isStringProp(recordValue, 'displayName')
-    } else if (AppBskyFeedPost.isRecord(recordValue)) {
+    } else if (app.bsky.feed.post.main.$isTypeOf(recordValue)) {
       text = isStringProp(recordValue, 'text')
     }
 

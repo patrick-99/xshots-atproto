@@ -21,6 +21,12 @@ export interface AppBskyEmbedRecordViewRecord {
   repostCount?: number;
   likeCount?: number;
   quoteCount?: number;
+  /** The 1-indexed position of this post within the contiguous OP thread. Only present when this post is part of the OP thread. */
+  opThreadPostIndex?: number;
+  /** The total number of posts in the contiguous OP thread that this post belongs to. Only present when this post is part of the OP thread. */
+  opThreadPostCount?: number;
   embeds?: AppBskyEmbedRecordViewRecordEmbedsItem[];
   indexedAt: string;
+  /** Present if the record has been edited. Timestamp when the current version of the record was indexed. indexedAt is unchanged by edits. */
+  editedAt?: string;
 }

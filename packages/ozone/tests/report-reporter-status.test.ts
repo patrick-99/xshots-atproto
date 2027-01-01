@@ -1,40 +1,22 @@
-import {
-  type ModeratorClient,
-  type SeedClient,
-  TestNetwork,
-  basicSeed,
-} from '@atproto/dev-env'
-import {
-  REASONAPPEAL,
-  REASONMISLEADING,
-} from '../src/lexicon/types/com/atproto/moderation/defs.js'
+import { describe, expect } from 'vitest'
+import { ComAtprotoModerationDefs } from '@atproto/api'
+import type { SeedClient } from '@atproto/dev-env'
+import { postsTest } from './_fixtures.js'
+
+const it = postsTest
+
+const getCarolPostSubject = (sc: SeedClient) => ({
+  $type: 'com.atproto.repo.strongRef',
+  uri: sc.posts[sc.dids.carol][0].ref.uriStr,
+  cid: sc.posts[sc.dids.carol][0].ref.cidStr,
+})
 
 describe('reporter status validation', () => {
-  let network: TestNetwork
-  let sc: SeedClient
-  let modClient: ModeratorClient
-
-  beforeAll(async () => {
-    network = await TestNetwork.create({
-      dbPostgresSchema: 'ozone_report_reporter_status',
-    })
-    sc = network.getSeedClient()
-    modClient = network.ozone.getModClient()
-    await basicSeed(sc)
-    await network.processAll()
-  })
-
-  afterAll(async () => {
-    await network?.close()
-  })
-
-  const getCarolPostSubject = () => ({
-    $type: 'com.atproto.repo.strongRef',
-    uri: sc.posts[sc.dids.carol][0].ref.uriStr,
-    cid: sc.posts[sc.dids.carol][0].ref.cidStr,
-  })
-
-  it('accepts reports from an account that has a takendown record', async () => {
+  it('accepts reports from an account that has a takendown record', async ({
+    network,
+    sc,
+  }) => {
+    const modClient = network.ozone.getModClient()
     // Take down one of alice's posts, creating a record-level subject status
     // with takendown=true while her account remains in good standing
     await modClient.performTakedown({
@@ -48,20 +30,26 @@ describe('reporter status validation', () => {
     await expect(
       sc.createReport({
         reportedBy: sc.dids.alice,
-        reasonType: REASONMISLEADING,
+        reasonType: ComAtprotoModerationDefs.REASONMISLEADING,
         reason: 'lies!',
-        subject: getCarolPostSubject(),
+        subject: getCarolPostSubject(sc),
       }),
-    ).resolves.toMatchObject({ reasonType: REASONMISLEADING })
+    ).resolves.toMatchObject({
+      reasonType: ComAtprotoModerationDefs.REASONMISLEADING,
+    })
   })
 
-  it('accepts an appeal while another record has a pending appeal', async () => {
+  it('accepts an appeal while another record has a pending appeal', async ({
+    network,
+    sc,
+  }) => {
+    const modClient = network.ozone.getModClient()
     // Appeal the record takedown from the previous test, leaving a pending
     // appeal on that record's subject status
     await expect(
       sc.createReport({
         reportedBy: sc.dids.alice,
-        reasonType: REASONAPPEAL,
+        reasonType: ComAtprotoModerationDefs.REASONAPPEAL,
         reason: 'that takedown was wrong',
         subject: {
           $type: 'com.atproto.repo.strongRef',
@@ -69,7 +57,9 @@ describe('reporter status validation', () => {
           cid: sc.posts[sc.dids.alice][0].ref.cidStr,
         },
       }),
-    ).resolves.toMatchObject({ reasonType: REASONAPPEAL })
+    ).resolves.toMatchObject({
+      reasonType: ComAtprotoModerationDefs.REASONAPPEAL,
+    })
 
     // A pending appeal on one record must not block appealing another
     await modClient.performTakedown({
@@ -83,7 +73,7 @@ describe('reporter status validation', () => {
     await expect(
       sc.createReport({
         reportedBy: sc.dids.alice,
-        reasonType: REASONAPPEAL,
+        reasonType: ComAtprotoModerationDefs.REASONAPPEAL,
         reason: 'this one too',
         subject: {
           $type: 'com.atproto.repo.strongRef',
@@ -91,10 +81,13 @@ describe('reporter status validation', () => {
           cid: sc.posts[sc.dids.alice][1].ref.cidStr,
         },
       }),
-    ).resolves.toMatchObject({ reasonType: REASONAPPEAL })
+    ).resolves.toMatchObject({
+      reasonType: ComAtprotoModerationDefs.REASONAPPEAL,
+    })
   })
 
-  it('rejects reports from a takendown account', async () => {
+  it('rejects reports from a takendown account', async ({ network, sc }) => {
+    const modClient = network.ozone.getModClient()
     await modClient.performTakedown({
       subject: {
         $type: 'com.atproto.admin.defs#repoRef',
@@ -105,9 +98,9 @@ describe('reporter status validation', () => {
     await expect(
       sc.createReport({
         reportedBy: sc.dids.bob,
-        reasonType: REASONMISLEADING,
+        reasonType: ComAtprotoModerationDefs.REASONMISLEADING,
         reason: 'lies!',
-        subject: getCarolPostSubject(),
+        subject: getCarolPostSubject(sc),
       }),
     ).rejects.toMatchObject({
       error: 'AccountTakedown',

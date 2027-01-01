@@ -11,7 +11,7 @@ export type ToolsOzoneModerationQueryStatusesSortField = typeof ToolsOzoneModera
 export const ToolsOzoneModerationQueryStatusesSortField = {
   lastReviewedAt: 'lastReviewedAt',
   lastReportedAt: 'lastReportedAt',
+  priorityScore: 'priorityScore',
   reportedRecordsCount: 'reportedRecordsCount',
   takendownRecordsCount: 'takendownRecordsCount',
-  priorityScore: 'priorityScore',
 } as const;

@@ -66,28 +66,16 @@ lastReviewedBy?: string;
  */
 limit?: number;
 /**
- * If specified, only subjects that belong to an account that has at least this many suspensions will be returned.
- */
-minAccountSuspendCount?: number;
-/**
  * If specified, only subjects that have priority score value above the given value will be returned.
  * @minimum 0
  * @maximum 100
  */
 minPriorityScore?: number;
 /**
- * If specified, only subjects that belong to an account that has at least this many reported records will be returned.
- */
-minReportedRecordsCount?: number;
-/**
  * If specified, only subjects that belong to an account that has at least this many active strikes will be returned.
  * @minimum 1
  */
 minStrikeCount?: number;
-/**
- * If specified, only subjects that belong to an account that has at least this many taken down records will be returned.
- */
-minTakendownRecordsCount?: number;
 /**
  * When set to true, only muted subjects and reporters will be returned.
  */
@@ -125,6 +113,9 @@ reviewedAfter?: string;
  */
 reviewedBefore?: string;
 sortDirection?: ToolsOzoneModerationQueryStatusesSortDirection;
+/**
+ * The reportedRecordsCount and takendownRecordsCount values are deprecated and use lastReportedAt instead.
+ */
 sortField?: ToolsOzoneModerationQueryStatusesSortField;
 /**
  * The subject to get the status for.

@@ -14,6 +14,11 @@ export type ToolsOzoneSafelinkAddRuleBody = {
   pattern: ToolsOzoneSafelinkDefsPatternType;
   action: ToolsOzoneSafelinkDefsActionType;
   reason: ToolsOzoneSafelinkDefsReasonType;
+  /**
+     * Source of the rule
+     * @maxLength 128
+     */
+  source?: string;
   /** Optional comment about the decision */
   comment?: string;
   /** Author DID. Only respected when using admin auth */

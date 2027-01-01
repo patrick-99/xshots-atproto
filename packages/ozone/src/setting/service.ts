@@ -1,10 +1,13 @@
 import assert from 'node:assert'
 import type { Selectable } from 'kysely'
+import type { LexMap } from '@atproto/lex-data'
+import { toDatetimeString } from '@atproto/lex-schema'
+import type { DidString, NsidString } from '@atproto/lex-schema'
 import { InvalidRequestError } from '@atproto/xrpc-server'
 import type { Database } from '../db/index.js'
 import type { Member } from '../db/schema/member.js'
 import type { Setting, SettingScope } from '../db/schema/setting.js'
-import type { Option } from '../lexicon/types/tools/ozone/setting/defs.js'
+import type { tools } from '../lexicons/index.js'
 
 export type SettingServiceCreator = (db: Database) => SettingService
 
@@ -25,7 +28,7 @@ export class SettingService {
   }: {
     limit: number
     scope?: 'personal' | 'instance'
-    did?: string
+    did?: DidString
     cursor?: string
     prefix?: string
     keys?: string[]
@@ -70,28 +73,39 @@ export class SettingService {
       createdAt: Date
       updatedAt: Date
     },
-  ): Promise<void> {
-    await this.db.db
+    manageableRoles?: readonly Member['role'][],
+  ): Promise<Selectable<Setting> | undefined> {
+    return this.db.db
       .insertInto('setting')
       .values(option)
       .onConflict((oc) => {
-        return oc.columns(['key', 'scope', 'did']).doUpdateSet({
-          value: option.value,
+        const update = oc.columns(['key', 'scope', 'did']).doUpdateSet({
+          value: option.value as LexMap,
           updatedAt: option.updatedAt,
           description: option.description,
           managerRole: option.managerRole,
           lastUpdatedBy: option.lastUpdatedBy,
         })
+        // @NOTE Check the current role even if it changed since the handler read it.
+        return manageableRoles
+          ? update.where((eb) =>
+              eb.or([
+                eb('setting.managerRole', 'is', null),
+                eb('setting.managerRole', 'in', manageableRoles),
+              ]),
+            )
+          : update
       })
-      .execute()
+      .returningAll()
+      .executeTakeFirst()
   }
 
   async removeOptions(
     keys: string[],
     filters: {
-      did?: string
+      did?: DidString
       scope: SettingScope
-      managerRole: Member['role'][]
+      managerRole: readonly Member['role'][]
     },
   ): Promise<void> {
     if (!keys.length) return
@@ -118,7 +132,7 @@ export class SettingService {
     await qb.execute()
   }
 
-  view(setting: Selectable<Setting>): Option {
+  view(setting: Selectable<Setting>): tools.ozone.setting.defs.Option {
     const {
       key,
       value,
@@ -133,16 +147,16 @@ export class SettingService {
     } = setting
 
     return {
-      key,
-      value,
+      key: key as NsidString,
+      value: value as LexMap,
       did,
       scope,
       createdBy,
       lastUpdatedBy,
       managerRole: managerRole || undefined,
       description: description || undefined,
-      createdAt: createdAt.toISOString(),
-      updatedAt: updatedAt.toISOString(),
+      createdAt: toDatetimeString(createdAt),
+      updatedAt: toDatetimeString(updatedAt),
     }
   }
 }

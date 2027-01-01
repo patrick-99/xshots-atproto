@@ -10,15 +10,28 @@ export type ToolsOzoneQueueCreateQueueBody = {
   name: string;
   /** Subject types this queue accepts */
   subjectTypes?: string[];
-  /** Collection name for record subjects. Required if subjectTypes includes 'record'. */
+  /** Collection name for record subjects. Omit to accept every collection. */
   collection?: string;
-  /**
-     * Report reason types (fully qualified NSIDs)
-     * @maxItems 25
-     */
+  /** Report reason types (fully qualified NSIDs) */
   reportTypes?: string[];
+  /**
+     * Match any listed tag on the account submitting the report.
+     * @maxItems 25
+     * @items.minLength 1
+     */
+  reporterTags?: string[];
+  /**
+     * Match any of these tags on the account that is being reported against.
+     * @maxItems 25
+     * @items.minLength 1
+     */
+  accountTags?: string[];
   /** Optional description of the queue */
   description?: string;
   /** Policy keys to recommend when actioning reports in this queue */
   recommendedPolicies?: string[];
+  /** Labels to recommend for this queue and use as fallback appeal routing mappings */
+  recommendedLabels?: string[];
+  /** Admins can always list this queue and browse its reports. Other roles require an active queue assignment. Individual report and moderation event access is unchanged. */
+  strictAccess?: boolean;
 };

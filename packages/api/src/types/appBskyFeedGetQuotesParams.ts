@@ -17,6 +17,10 @@ cursor?: string;
  */
 limit?: number;
 /**
+ * Ordering of results. 'latest' (default when unset) is newest first; 'top' orders quotes by their like count.
+ */
+sort?: string;
+/**
  * Reference (AT-URI) of post record
  */
 uri: string;

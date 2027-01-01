@@ -5,6 +5,7 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { AppBskyActorDefsProfileAssociated } from './appBskyActorDefsProfileAssociated.js';
+import type { AppBskyActorDefsProfileLinkView } from './appBskyActorDefsProfileLinkView.js';
 import type { AppBskyActorDefsProfileViewDetailedDebug } from './appBskyActorDefsProfileViewDetailedDebug.js';
 import type { AppBskyActorDefsStatusView } from './appBskyActorDefsStatusView.js';
 import type { AppBskyActorDefsVerificationState } from './appBskyActorDefsVerificationState.js';
@@ -22,6 +23,7 @@ export interface AppBskyActorDefsProfileViewDetailed {
   /** @maxLength 2560 */
   description?: string;
   pronouns?: string;
+  /** Deprecated: use links instead. */
   website?: string;
   avatar?: string;
   banner?: string;
@@ -35,6 +37,8 @@ export interface AppBskyActorDefsProfileViewDetailed {
   viewer?: AppBskyActorDefsViewerState;
   labels?: ComAtprotoLabelDefsLabel[];
   pinnedPost?: ComAtprotoRepoStrongRefMain;
+  /** The profile's links, in display order. Links that were taken down or don't resolve are left out. */
+  links?: AppBskyActorDefsProfileLinkView[];
   verification?: AppBskyActorDefsVerificationState;
   status?: AppBskyActorDefsStatusView;
   /** Debug information for internal development */

@@ -1,15 +1,17 @@
-import assert from 'node:assert'
-import { ToolsOzoneTeamDefs } from '@atproto/api'
-import { AuthRequiredError } from '@atproto/xrpc-server'
-import type { AdminTokenOutput, ModeratorOutput } from '../../auth-verifier.js'
+import {
+  AuthRequiredError,
+  InvalidRequestError,
+  type Server,
+} from '@atproto/xrpc-server'
 import type { AppContext } from '../../context.js'
-import type { Member } from '../../db/schema/member.js'
-import type { Server } from '../../lexicon/index.js'
-import type { SettingService } from '../../setting/service.js'
+import type { SettingScope } from '../../db/schema/setting.js'
+import { tools } from '../../lexicons/index.js'
+import { isReportPrioritySetting } from '../../setting/constants.js'
 import { settingValidators } from '../../setting/validators.js'
+import { getManagerRole, getRolesForInstanceOption } from './permissions.js'
 
 export default function (server: Server, ctx: AppContext) {
-  server.tools.ozone.setting.upsertOption({
+  server.add(tools.ozone.setting.upsertOption, {
     auth: ctx.authVerifier.modOrAdminToken,
     handler: async ({ input, auth }) => {
       const access = auth.credentials
@@ -24,6 +26,18 @@ export default function (server: Server, ctx: AppContext) {
         )
       }
 
+      if (isReportPrioritySetting(key)) {
+        if (scope !== 'instance')
+          throw new InvalidRequestError(
+            'Report priority settings must have instance scope',
+          )
+        if (access.type !== 'admin_token' && !access.isAdmin) {
+          throw new AuthRequiredError(
+            'Only admins can manage report priorities',
+          )
+        }
+      }
+
       // if the caller is using moderator auth and storing personal setting
       // use the caller's DID as the owner
       if (scope === 'personal' && access.type === 'moderator') {
@@ -31,10 +45,15 @@ export default function (server: Server, ctx: AppContext) {
       }
 
       const now = new Date()
-      const baseOption = {
+      const settingService = ctx.settingService(db)
+      const settingScope: SettingScope =
+        scope === 'personal' ? 'personal' : 'instance'
+      const option = {
         key,
         value,
         did: ownerDid,
+        scope: settingScope,
+        managerRole: scope === 'personal' ? null : getManagerRole(managerRole),
         createdBy: ownerDid,
         lastUpdatedBy: ownerDid,
         description: description || '',
@@ -42,21 +61,19 @@ export default function (server: Server, ctx: AppContext) {
         updatedAt: now,
       }
 
-      const settingService = ctx.settingService(db)
-      if (scope === 'personal') {
-        await settingService.upsert({
-          ...baseOption,
-          scope: 'personal',
-          managerRole: null,
+      const manageableRoles =
+        option.scope === 'instance'
+          ? getRolesForInstanceOption(access)
+          : undefined
+      if (manageableRoles) {
+        const {
+          options: [existingSetting],
+        } = await settingService.query({
+          scope: 'instance',
+          keys: [key],
+          limit: 1,
+          did: ownerDid,
         })
-      } else {
-        const manageableRoles = getRolesForInstanceOption(access)
-        const existingSetting = await getExistingSetting(
-          settingService,
-          ownerDid,
-          key,
-          'instance',
-        )
 
         if (
           existingSetting?.managerRole &&
@@ -64,26 +81,22 @@ export default function (server: Server, ctx: AppContext) {
         ) {
           throw new AuthRequiredError(`Not permitted to update setting ${key}`)
         }
-        const option = {
-          ...baseOption,
-          scope: 'instance' as const,
-          managerRole: getManagerRole(managerRole),
+        if (
+          option.managerRole &&
+          !manageableRoles.includes(option.managerRole)
+        ) {
+          throw new AuthRequiredError(
+            `Not permitted to assign manager role for ${key}`,
+          )
         }
 
-        if (settingValidators.has(key)) {
-          await settingValidators.get(key)?.(option)
-        }
-
-        await settingService.upsert(option)
+        await settingValidators.get(key)?.(option, settingService)
       }
 
-      const newOption = await getExistingSetting(
-        settingService,
-        ownerDid,
-        key,
-        scope,
-      )
-      assert(newOption, 'Failed to get the updated setting')
+      const newOption = await settingService.upsert(option, manageableRoles)
+      if (!newOption) {
+        throw new AuthRequiredError(`Not permitted to update setting ${key}`)
+      }
 
       return {
         encoding: 'application/json',
@@ -93,64 +106,4 @@ export default function (server: Server, ctx: AppContext) {
       }
     },
   })
-}
-
-const getExistingSetting = async (
-  settingService: SettingService,
-  did: string,
-  key: string,
-  scope: string,
-) => {
-  const result = await settingService.query({
-    scope: scope === 'personal' ? 'personal' : 'instance',
-    keys: [key],
-    limit: 1,
-    did,
-  })
-
-  return result.options[0]
-}
-
-const getRolesForInstanceOption = (
-  access: AdminTokenOutput['credentials'] | ModeratorOutput['credentials'],
-) => {
-  const fullPermission = [
-    ToolsOzoneTeamDefs.ROLEADMIN,
-    ToolsOzoneTeamDefs.ROLEMODERATOR,
-    ToolsOzoneTeamDefs.ROLETRIAGE,
-    ToolsOzoneTeamDefs.ROLEVERIFIER,
-  ]
-  if (access.type === 'admin_token') {
-    return fullPermission
-  }
-
-  if (access.isAdmin) {
-    return fullPermission
-  }
-
-  if (access.isModerator) {
-    return [ToolsOzoneTeamDefs.ROLEMODERATOR, ToolsOzoneTeamDefs.ROLETRIAGE]
-  }
-
-  if (access.isVerifier) {
-    return [ToolsOzoneTeamDefs.ROLEVERIFIER]
-  }
-
-  return [ToolsOzoneTeamDefs.ROLETRIAGE]
-}
-
-const getManagerRole = (role?: string) => {
-  let managerRole: Member['role'] | null = null
-
-  if (role === ToolsOzoneTeamDefs.ROLEADMIN) {
-    managerRole = ToolsOzoneTeamDefs.ROLEADMIN
-  } else if (role === ToolsOzoneTeamDefs.ROLEMODERATOR) {
-    managerRole = ToolsOzoneTeamDefs.ROLEMODERATOR
-  } else if (role === ToolsOzoneTeamDefs.ROLETRIAGE) {
-    managerRole = ToolsOzoneTeamDefs.ROLETRIAGE
-  } else if (role === ToolsOzoneTeamDefs.ROLEVERIFIER) {
-    managerRole = ToolsOzoneTeamDefs.ROLEVERIFIER
-  }
-
-  return managerRole
 }

@@ -10,4 +10,5 @@ export type ToolsOzoneQueueUpdateQueueDefaultError = typeof ToolsOzoneQueueUpdat
 
 export const ToolsOzoneQueueUpdateQueueDefaultError = {
   InvalidRecommendedPolicies: 'InvalidRecommendedPolicies',
+  ConflictingQueue: 'ConflictingQueue',
 } as const;

@@ -16,4 +16,8 @@ export type ToolsOzoneQueueUpdateQueueBody = {
   description?: string;
   /** Policy keys to recommend when actioning reports in this queue */
   recommendedPolicies?: string[];
+  /** Labels to recommend for this queue and use as fallback appeal routing mappings */
+  recommendedLabels?: string[];
+  /** Admins can always list this queue and browse its reports. Other roles require an active queue assignment. Individual report and moderation event access is unchanged. */
+  strictAccess?: boolean;
 };

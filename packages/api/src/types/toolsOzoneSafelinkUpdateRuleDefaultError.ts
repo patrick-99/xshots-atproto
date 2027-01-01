@@ -10,4 +10,5 @@ export type ToolsOzoneSafelinkUpdateRuleDefaultError = typeof ToolsOzoneSafelink
 
 export const ToolsOzoneSafelinkUpdateRuleDefaultError = {
   RuleNotFound: 'RuleNotFound',
+  RuleSourceConflict: 'RuleSourceConflict',
 } as const;

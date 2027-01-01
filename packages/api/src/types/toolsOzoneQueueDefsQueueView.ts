@@ -14,14 +14,28 @@ export interface ToolsOzoneQueueDefsQueueView {
   name: string;
   /** Subject types this queue accepts. */
   subjectTypes?: string[];
-  /** Collection name for record subjects (e.g., 'app.bsky.feed.post') */
+  /** Collection name for record subjects. Omit to accept every collection. */
   collection?: string;
   /** Report reason types this queue accepts (fully qualified NSIDs) */
   reportTypes?: string[];
+  /**
+     * Match any listed tag on the account submitting the report.
+     * @maxItems 25
+     * @items.minLength 1
+     */
+  reporterTags?: string[];
+  /**
+     * Match tags on the account that is being reported against. For record subjects, use the author account. Match any listed tag.
+     * @maxItems 25
+     * @items.minLength 1
+     */
+  accountTags?: string[];
   /** Optional description of the queue */
   description?: string;
   /** Policy keys recommended when actioning reports in this queue */
   recommendedPolicies?: string[];
+  /** Labels recommended for this queue and used as a fallback when routing label appeals */
+  recommendedLabels?: string[];
   /** DID of moderator who created this queue */
   createdBy: string;
   createdAt: string;
@@ -32,4 +46,6 @@ export interface ToolsOzoneQueueDefsQueueView {
   deletedAt?: string;
   /** Statistics about this queue */
   stats: ToolsOzoneQueueDefsQueueStats;
+  /** Admins can always list this queue and browse its reports. Other roles require an active queue assignment. Individual report and moderation event access is unchanged. */
+  strictAccess?: boolean;
 }

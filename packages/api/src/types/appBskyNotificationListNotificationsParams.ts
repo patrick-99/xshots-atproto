@@ -12,10 +12,16 @@ cursor?: string;
  * @maximum 100
  */
 limit?: number;
+/**
+ * Deprecated: this parameter is ignored.
+ */
 priority?: boolean;
 /**
  * Notification reasons to include in response.
  */
 reasons?: string[];
+/**
+ * Deprecated: this parameter is unsupported and will cause an error.
+ */
 seenAt?: string;
 };

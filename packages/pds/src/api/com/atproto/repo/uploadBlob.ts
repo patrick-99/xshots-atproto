@@ -17,6 +17,7 @@ export default function (server: Server, ctx: AppContext) {
       },
     }),
     rateLimit: {
+      calcKey: ({ auth }) => auth.credentials.did,
       durationMs: DAY,
       points: 1000,
     },
@@ -27,15 +28,23 @@ export default function (server: Server, ctx: AppContext) {
         requester,
         async (store) => {
           const metadata = await store.repo.blob
-            .uploadBlobAndGetMetadata(input.encoding, input.body)
+            .uploadBlobAndGetMetadata(
+              input.body,
+              input.encoding,
+              ctx.cfg.service.blobUploadLimit,
+            )
             .catch(throwAbortAsUpstreamError)
 
           return store.transact(async (actorTxn) => {
             const blobRef =
               await actorTxn.repo.blob.trackUntetheredBlob(metadata)
 
-            // make the blob permanent if an associated record is already indexed
-            if (await actorTxn.repo.blob.hasRecordsForBlob(blobRef.ref)) {
+            // make the blob permanent if an associated record is already indexed,
+            // as after a repo import, whether a public repo or a space repo
+            if (
+              (await actorTxn.repo.blob.hasRecordsForBlob(blobRef.ref)) ||
+              (await actorTxn.repo.blob.hasSpaceRecordsForBlob(blobRef.ref))
+            ) {
               await actorTxn.repo.blob.verifyBlobAndMakePermanent(blobRef)
             }
 

@@ -11,7 +11,6 @@ export interface AppBskyEmbedVideoView {
   cid: string;
   playlist: string;
   thumbnail?: string;
-  /** @maxLength 10000 */
   alt?: string;
   aspectRatio?: AppBskyEmbedDefsAspectRatio;
   /** A hint to the client about how to present the video. */

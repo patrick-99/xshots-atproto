@@ -6,6 +6,6 @@
  */
 
 /**
- * The raw record data of the Atmosphere records that backed this view. This is returned for convenience, to avoid the need for the client to separately fetch the record data for the associatedRefs. Example: the site.standard.document and site.standard.publication records that backed this view.
+ * The raw record data of the Atmosphere records selected for persistence, index-aligned with `associatedRefs`. Returned for convenience, to avoid the client separately fetching them. Present only when validation passed.
  */
 export type AppBskyEmbedGetEmbedExternalView200AssociatedRecordsItem = { [key: string]: unknown };

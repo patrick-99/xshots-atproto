@@ -10,6 +10,11 @@ export type ToolsOzoneSafelinkRemoveRuleBody = {
   /** The URL or domain to remove the rule for */
   url: string;
   pattern: ToolsOzoneSafelinkDefsPatternType;
+  /**
+     * Source of the rule to remove
+     * @maxLength 128
+     */
+  source?: string;
   /** Optional comment about why the rule is being removed */
   comment?: string;
   /** Optional DID of the user. Only respected when using admin auth. */

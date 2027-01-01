@@ -7,7 +7,7 @@
 import type { AppBskyEmbedVideoMainVideoRef } from './appBskyEmbedVideoMainVideoRef.js';
 
 /**
- * The mp4 video file. May be up to 100mb, formerly limited to 50mb.
+ * The mp4 video file. May be up to 300mb, formerly limited to 100mb.
  */
 export type AppBskyEmbedVideoMainVideo = {
   $type: 'blob';
@@ -15,7 +15,7 @@ export type AppBskyEmbedVideoMainVideo = {
   mimeType: string;
   /**
      * @minimum 0
-     * @maximum 100000000
+     * @maximum 300000000
      */
   size: number;
 };

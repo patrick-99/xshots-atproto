@@ -50,16 +50,16 @@ export default (db: Database): Partial<ServiceImpl<typeof Service>> => ({
       keyset,
     })
 
-    const mutes = await builder.execute()
+    const page = keyset.page(await builder.execute(), limit)
 
     return {
-      dids: mutes.map((m) => m.did),
-      mutes: mutes.map((m) => ({
+      dids: page.items.map((m) => m.did),
+      mutes: page.items.map((m) => ({
         did: m.did,
         onlyReposts: m.onlyReposts,
         onlyQuoteposts: m.onlyQuoteposts,
       })),
-      cursor: keyset.packFromResult(mutes),
+      cursor: page.cursor,
     }
   },
 
@@ -70,6 +70,18 @@ export default (db: Database): Partial<ServiceImpl<typeof Service>> => ({
       .innerJoin('list_item', 'list_item.listUri', 'list_mute.listUri')
       .where('list_mute.mutedByDid', '=', actorDid)
       .where('list_item.subjectDid', '=', targetDid)
+      // List mutes don't apply to accounts the subscriber follows.
+      .where((eb) =>
+        eb.not(
+          eb.exists(
+            eb
+              .selectFrom('follow')
+              .where('follow.creator', '=', actorDid)
+              .where('follow.subjectDid', '=', targetDid)
+              .select('follow.uri'),
+          ),
+        ),
+      )
       .select('list_mute.listUri')
       .limit(1)
       .executeTakeFirst()
@@ -114,11 +126,11 @@ export default (db: Database): Partial<ServiceImpl<typeof Service>> => ({
       cursor,
       keyset,
     })
-    const lists = await builder.execute()
+    const page = keyset.page(await builder.execute(), limit)
 
     return {
-      listUris: lists.map((l) => l.uri),
-      cursor: keyset.packFromResult(lists),
+      listUris: page.items.map((l) => l.uri),
+      cursor: page.cursor,
     }
   },
 

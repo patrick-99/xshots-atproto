@@ -25,6 +25,7 @@ import type {
   LexiconRecord,
   LexiconRef,
   LexiconRefUnion,
+  LexiconSpace,
   LexiconString,
   LexiconSubscription,
   LexiconToken,
@@ -37,7 +38,7 @@ import {
   type ResolvedRef,
   getPublicIdentifiers,
 } from './ref-resolver.js'
-import { asNamespaceExport } from './ts-lang.js'
+import { asNamespaceExport, isSafeLocalIdentifier } from './ts-lang.js'
 
 /**
  * Configuration options for the {@link LexDefBuilder} class.
@@ -97,22 +98,43 @@ export class LexDefBuilder {
   private addExportedString(
     name: string,
     initializer: string,
-    docs?: OptionalKind<JSDocStructure>,
+    {
+      docs,
+    }: {
+      docs?: (OptionalKind<JSDocStructure> | string)[]
+    } = {},
   ) {
+    if (
+      this.file
+        .getExportDeclarations()
+        .some((exp) => exp.getNamedExports().some((e) => e.getName() === name))
+    ) {
+      throw new Error(`Duplicate export ${name}`)
+    }
+
+    const identifier = isSafeLocalIdentifier(name)
+      ? name
+      : this.refResolver.nextSafeDefinitionIdentifier(name)
+
     this.file.addVariableStatement({
       declarationKind: VariableDeclarationKind.Const,
-      docs: docs ? [docs] : undefined,
-      declarations: [{ name, initializer }],
+      docs,
+      declarations: [{ name: identifier, initializer }],
     })
 
     this.file.addTypeAlias({
-      name,
-      type: `typeof ${name}`,
-      docs: docs ? [docs] : undefined,
+      name: identifier,
+      type: `typeof ${identifier}`,
+      docs,
     })
 
     this.file.addExportDeclaration({
-      namedExports: [{ name }],
+      namedExports: [
+        {
+          name: identifier,
+          alias: name === identifier ? undefined : asNamespaceExport(name),
+        },
+      ],
     })
   }
 
@@ -135,6 +157,8 @@ export class LexDefBuilder {
     switch (def.type) {
       case 'permission-set':
         return this.addPermissionSet(hash, def)
+      case 'space':
+        return this.addSpace(hash, def)
       case 'procedure':
         return this.addProcedure(hash, def)
       case 'query':
@@ -178,6 +202,40 @@ export class LexDefBuilder {
         `l.permissionSet($nsid, [${permission.join(',')}], ${options})`,
       ),
     })
+  }
+
+  private async addSpace(hash: string, def: LexiconSpace) {
+    if (hash !== 'main') {
+      throw new Error(`Definition ${hash} cannot be of type ${def.type}`)
+    }
+
+    const collections = await Promise.all(
+      def.collections.map((nsid) => this.compileSpaceCollectionRef(nsid)),
+    )
+
+    await this.addSchema(hash, def, {
+      schema: markPure(
+        `l.space(${JSON.stringify(def.key)}, $nsid, [${collections.join(',')}])`,
+      ),
+    })
+
+    this.addExportedString('$spaceType', '$nsid')
+  }
+
+  private async compileSpaceCollectionRef(nsid: string): Promise<string> {
+    const { doc, varName } = await this.refResolver.resolve(nsid)
+
+    if (doc.defs.main?.type !== 'record') {
+      throw new Error(
+        `Collection ${nsid} of space ${this.doc.id} is not a record`,
+      )
+    }
+
+    // @NOTE Unlike other refs, the type of the record schema is inferred (no
+    // "as any") so that the space retains the schema types of its collections.
+    // This cannot cause a circular inference since the type of a generated
+    // record schema is derived from its explicit type alias (see addRecord).
+    return markPure(`l.typedRef(() => ${varName})`)
   }
 
   private async addParameters(parameters?: LexiconParameters): Promise<string> {
@@ -379,10 +437,15 @@ export class LexDefBuilder {
   }
 
   private async addToken(hash: string, def: LexiconToken) {
-    await this.addSchema(hash, def, {
+    const ref = await this.addSchema(hash, def, {
       schema: markPure(`l.token($nsid, ${JSON.stringify(hash)})`),
-      type: JSON.stringify(l.$type(this.doc.id, hash)),
       validationUtils: true,
+    })
+
+    const pub = getPublicIdentifiers(hash)
+
+    this.addExportedString(pub.typeName, markPure(`${ref.varName}.value`), {
+      docs: compileDocs(def.description),
     })
   }
 
@@ -835,6 +898,8 @@ export class LexDefBuilder {
         return 'l.LanguageString'
       case 'record-key':
         return 'l.RecordKeyString'
+      case 'space-ref':
+        return 'l.SpaceRefString'
       default:
         throw new Error(`Unknown string format: ${def.format}`)
     }

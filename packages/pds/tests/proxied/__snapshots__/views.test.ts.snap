@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`proxies view requests actor.getProfile 1`] = `
+exports[`proxies view requests > actor.getProfile 1`] = `
 {
   "associated": {
     "activitySubscription": {
@@ -62,7 +62,7 @@ exports[`proxies view requests actor.getProfile 1`] = `
 }
 `;
 
-exports[`proxies view requests actor.getProfiles 1`] = `
+exports[`proxies view requests > actor.getProfiles 1`] = `
 {
   "profiles": [
     {
@@ -112,11 +112,8 @@ exports[`proxies view requests actor.getProfiles 1`] = `
                   "allowSubscriptions": "followers",
                 },
               },
-              "avatar": "https://bsky.public.url/img/avatar/plain/user(3)/cids(0)",
-              "createdAt": "1970-01-01T00:00:00.000Z",
               "did": "user(2)",
-              "displayName": "bobby",
-              "handle": "bob.test",
+              "handle": "carol.test",
               "labels": [],
               "viewer": {
                 "blockedBy": false,
@@ -133,8 +130,11 @@ exports[`proxies view requests actor.getProfiles 1`] = `
                   "allowSubscriptions": "followers",
                 },
               },
-              "did": "user(4)",
-              "handle": "carol.test",
+              "avatar": "https://bsky.public.url/img/avatar/plain/user(4)/cids(0)",
+              "createdAt": "1970-01-01T00:00:00.000Z",
+              "did": "user(3)",
+              "displayName": "bobby",
+              "handle": "bob.test",
               "labels": [],
               "viewer": {
                 "blockedBy": false,
@@ -162,10 +162,10 @@ exports[`proxies view requests actor.getProfiles 1`] = `
         "lists": 0,
         "starterPacks": 0,
       },
-      "avatar": "https://bsky.public.url/img/avatar/plain/user(3)/cids(0)",
+      "avatar": "https://bsky.public.url/img/avatar/plain/user(4)/cids(0)",
       "createdAt": "1970-01-01T00:00:00.000Z",
       "description": "hi im bob label_me",
-      "did": "user(2)",
+      "did": "user(3)",
       "displayName": "bobby",
       "followersCount": 2,
       "followsCount": 2,
@@ -175,8 +175,8 @@ exports[`proxies view requests actor.getProfiles 1`] = `
       "postsCount": 3,
       "viewer": {
         "blockedBy": false,
-        "followedBy": "record(1)",
-        "following": "record(0)",
+        "followedBy": "record(3)",
+        "following": "record(2)",
         "knownFollowers": {
           "count": 1,
           "followers": [
@@ -215,7 +215,7 @@ exports[`proxies view requests actor.getProfiles 1`] = `
 }
 `;
 
-exports[`proxies view requests actor.getSuggestions 1`] = `
+exports[`proxies view requests > actor.getSuggestions 1`] = `
 {
   "actors": [
     {
@@ -346,11 +346,10 @@ exports[`proxies view requests actor.getSuggestions 1`] = `
       },
     },
   ],
-  "cursor": "1:2:3",
 }
 `;
 
-exports[`proxies view requests actor.searchActor 1`] = `
+exports[`proxies view requests > actor.searchActor 1`] = `
 [
   {
     "associated": {
@@ -495,7 +494,7 @@ exports[`proxies view requests actor.searchActor 1`] = `
 ]
 `;
 
-exports[`proxies view requests actor.searchActorTypeahead 1`] = `
+exports[`proxies view requests > actor.searchActorTypeahead 1`] = `
 [
   {
     "associated": {
@@ -632,9 +631,8 @@ exports[`proxies view requests actor.searchActorTypeahead 1`] = `
 ]
 `;
 
-exports[`proxies view requests feed.getAuthorFeed 1`] = `
+exports[`proxies view requests > feed.getAuthorFeed 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "feed": [
     {
       "post": {
@@ -665,7 +663,7 @@ exports[`proxies view requests feed.getAuthorFeed 1`] = `
           "$type": "app.bsky.embed.images#view",
           "images": [
             {
-              "alt": "../dev-env/assets/key-landscape-small.jpg",
+              "alt": "key-landscape-small.jpg",
               "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(1)/cids(2)",
               "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(1)/cids(2)",
             },
@@ -682,7 +680,7 @@ exports[`proxies view requests feed.getAuthorFeed 1`] = `
             "$type": "app.bsky.embed.images",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "image": {
                   "$type": "blob",
                   "mimeType": "image/jpeg",
@@ -926,7 +924,7 @@ exports[`proxies view requests feed.getAuthorFeed 1`] = `
 }
 `;
 
-exports[`proxies view requests feed.getFeedGenerator 1`] = `
+exports[`proxies view requests > feed.getFeedGenerator 1`] = `
 {
   "isOnline": true,
   "isValid": true,
@@ -979,7 +977,7 @@ exports[`proxies view requests feed.getFeedGenerator 1`] = `
 }
 `;
 
-exports[`proxies view requests feed.getFeedGenerators 1`] = `
+exports[`proxies view requests > feed.getFeedGenerators 1`] = `
 {
   "feeds": [
     {
@@ -1032,9 +1030,8 @@ exports[`proxies view requests feed.getFeedGenerators 1`] = `
 }
 `;
 
-exports[`proxies view requests feed.getLikes 1`] = `
+exports[`proxies view requests > feed.getLikes 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "likes": [
     {
       "actor": {
@@ -1108,9 +1105,8 @@ exports[`proxies view requests feed.getLikes 1`] = `
 }
 `;
 
-exports[`proxies view requests feed.getListFeed 1`] = `
+exports[`proxies view requests > feed.getListFeed 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "feed": [
     {
       "post": {
@@ -1242,7 +1238,7 @@ exports[`proxies view requests feed.getListFeed 1`] = `
             "$type": "app.bsky.embed.images#view",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(3)/cids(5)",
                 "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(3)/cids(5)",
               },
@@ -1259,7 +1255,7 @@ exports[`proxies view requests feed.getListFeed 1`] = `
               "$type": "app.bsky.embed.images",
               "images": [
                 {
-                  "alt": "../dev-env/assets/key-landscape-small.jpg",
+                  "alt": "key-landscape-small.jpg",
                   "image": {
                     "$type": "blob",
                     "mimeType": "image/jpeg",
@@ -1379,7 +1375,7 @@ exports[`proxies view requests feed.getListFeed 1`] = `
           "$type": "app.bsky.embed.images#view",
           "images": [
             {
-              "alt": "../dev-env/assets/key-landscape-small.jpg",
+              "alt": "key-landscape-small.jpg",
               "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(3)/cids(5)",
               "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(3)/cids(5)",
             },
@@ -1396,7 +1392,7 @@ exports[`proxies view requests feed.getListFeed 1`] = `
             "$type": "app.bsky.embed.images",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "image": {
                   "$type": "blob",
                   "mimeType": "image/jpeg",
@@ -1651,7 +1647,7 @@ exports[`proxies view requests feed.getListFeed 1`] = `
                         "$type": "app.bsky.embed.images",
                         "images": [
                           {
-                            "alt": "../dev-env/assets/key-landscape-small.jpg",
+                            "alt": "key-landscape-small.jpg",
                             "image": {
                               "$type": "blob",
                               "mimeType": "image/jpeg",
@@ -1662,7 +1658,7 @@ exports[`proxies view requests feed.getListFeed 1`] = `
                             },
                           },
                           {
-                            "alt": "../dev-env/assets/key-alt.jpg",
+                            "alt": "key-alt.jpg",
                             "image": {
                               "$type": "blob",
                               "mimeType": "image/jpeg",
@@ -1970,10 +1966,11 @@ exports[`proxies view requests feed.getListFeed 1`] = `
       },
     },
   ],
+  "startCursor": "0000000000000::bafycid",
 }
 `;
 
-exports[`proxies view requests feed.getPosts 1`] = `
+exports[`proxies view requests > feed.getPosts 1`] = `
 {
   "posts": [
     {
@@ -2049,12 +2046,12 @@ exports[`proxies view requests feed.getPosts 1`] = `
           "$type": "app.bsky.embed.images#view",
           "images": [
             {
-              "alt": "../dev-env/assets/key-landscape-small.jpg",
+              "alt": "key-landscape-small.jpg",
               "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(3)/cids(3)",
               "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(3)/cids(3)",
             },
             {
-              "alt": "../dev-env/assets/key-alt.jpg",
+              "alt": "key-alt.jpg",
               "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(3)/cids(4)",
               "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(3)/cids(4)",
             },
@@ -2118,7 +2115,7 @@ exports[`proxies view requests feed.getPosts 1`] = `
             "$type": "app.bsky.embed.images",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "image": {
                   "$type": "blob",
                   "mimeType": "image/jpeg",
@@ -2129,7 +2126,7 @@ exports[`proxies view requests feed.getPosts 1`] = `
                 },
               },
               {
-                "alt": "../dev-env/assets/key-alt.jpg",
+                "alt": "key-alt.jpg",
                 "image": {
                   "$type": "blob",
                   "mimeType": "image/jpeg",
@@ -2164,9 +2161,8 @@ exports[`proxies view requests feed.getPosts 1`] = `
 }
 `;
 
-exports[`proxies view requests feed.getRepostedBy 1`] = `
+exports[`proxies view requests > feed.getRepostedBy 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "repostedBy": [
     {
       "associated": {
@@ -2191,9 +2187,8 @@ exports[`proxies view requests feed.getRepostedBy 1`] = `
 }
 `;
 
-exports[`proxies view requests feed.getTimeline 1`] = `
+exports[`proxies view requests > feed.getTimeline 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "feed": [
     {
       "post": {
@@ -2355,7 +2350,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
             "$type": "app.bsky.embed.images#view",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(4)/cids(6)",
                 "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(4)/cids(6)",
               },
@@ -2372,7 +2367,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
               "$type": "app.bsky.embed.images",
               "images": [
                 {
-                  "alt": "../dev-env/assets/key-landscape-small.jpg",
+                  "alt": "key-landscape-small.jpg",
                   "image": {
                     "$type": "blob",
                     "mimeType": "image/jpeg",
@@ -2608,12 +2603,12 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                   "$type": "app.bsky.embed.images#view",
                   "images": [
                     {
-                      "alt": "../dev-env/assets/key-landscape-small.jpg",
+                      "alt": "key-landscape-small.jpg",
                       "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(6)/cids(6)",
                       "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(6)/cids(6)",
                     },
                     {
-                      "alt": "../dev-env/assets/key-alt.jpg",
+                      "alt": "key-alt.jpg",
                       "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(6)/cids(10)",
                       "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(6)/cids(10)",
                     },
@@ -2680,7 +2675,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                   "$type": "app.bsky.embed.images",
                   "images": [
                     {
-                      "alt": "../dev-env/assets/key-landscape-small.jpg",
+                      "alt": "key-landscape-small.jpg",
                       "image": {
                         "$type": "blob",
                         "mimeType": "image/jpeg",
@@ -2691,7 +2686,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                       },
                     },
                     {
-                      "alt": "../dev-env/assets/key-alt.jpg",
+                      "alt": "key-alt.jpg",
                       "image": {
                         "$type": "blob",
                         "mimeType": "image/jpeg",
@@ -2908,7 +2903,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
             "$type": "app.bsky.embed.images#view",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(4)/cids(6)",
                 "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(4)/cids(6)",
               },
@@ -2925,7 +2920,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
               "$type": "app.bsky.embed.images",
               "images": [
                 {
-                  "alt": "../dev-env/assets/key-landscape-small.jpg",
+                  "alt": "key-landscape-small.jpg",
                   "image": {
                     "$type": "blob",
                     "mimeType": "image/jpeg",
@@ -3210,7 +3205,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
           "$type": "app.bsky.embed.images#view",
           "images": [
             {
-              "alt": "../dev-env/assets/key-landscape-small.jpg",
+              "alt": "key-landscape-small.jpg",
               "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(4)/cids(6)",
               "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(4)/cids(6)",
             },
@@ -3227,7 +3222,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
             "$type": "app.bsky.embed.images",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "image": {
                   "$type": "blob",
                   "mimeType": "image/jpeg",
@@ -3482,7 +3477,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                         "$type": "app.bsky.embed.images",
                         "images": [
                           {
-                            "alt": "../dev-env/assets/key-landscape-small.jpg",
+                            "alt": "key-landscape-small.jpg",
                             "image": {
                               "$type": "blob",
                               "mimeType": "image/jpeg",
@@ -3493,7 +3488,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                             },
                           },
                           {
-                            "alt": "../dev-env/assets/key-alt.jpg",
+                            "alt": "key-alt.jpg",
                             "image": {
                               "$type": "blob",
                               "mimeType": "image/jpeg",
@@ -3737,12 +3732,12 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                   "$type": "app.bsky.embed.images#view",
                   "images": [
                     {
-                      "alt": "../dev-env/assets/key-landscape-small.jpg",
+                      "alt": "key-landscape-small.jpg",
                       "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(6)/cids(6)",
                       "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(6)/cids(6)",
                     },
                     {
-                      "alt": "../dev-env/assets/key-alt.jpg",
+                      "alt": "key-alt.jpg",
                       "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(6)/cids(10)",
                       "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(6)/cids(10)",
                     },
@@ -3809,7 +3804,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                   "$type": "app.bsky.embed.images",
                   "images": [
                     {
-                      "alt": "../dev-env/assets/key-landscape-small.jpg",
+                      "alt": "key-landscape-small.jpg",
                       "image": {
                         "$type": "blob",
                         "mimeType": "image/jpeg",
@@ -3820,7 +3815,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                       },
                     },
                     {
-                      "alt": "../dev-env/assets/key-alt.jpg",
+                      "alt": "key-alt.jpg",
                       "image": {
                         "$type": "blob",
                         "mimeType": "image/jpeg",
@@ -3958,12 +3953,12 @@ exports[`proxies view requests feed.getTimeline 1`] = `
             "$type": "app.bsky.embed.images#view",
             "images": [
               {
-                "alt": "../dev-env/assets/key-landscape-small.jpg",
+                "alt": "key-landscape-small.jpg",
                 "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(6)/cids(6)",
                 "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(6)/cids(6)",
               },
               {
-                "alt": "../dev-env/assets/key-alt.jpg",
+                "alt": "key-alt.jpg",
                 "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(6)/cids(10)",
                 "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(6)/cids(10)",
               },
@@ -4027,7 +4022,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
               "$type": "app.bsky.embed.images",
               "images": [
                 {
-                  "alt": "../dev-env/assets/key-landscape-small.jpg",
+                  "alt": "key-landscape-small.jpg",
                   "image": {
                     "$type": "blob",
                     "mimeType": "image/jpeg",
@@ -4038,7 +4033,7 @@ exports[`proxies view requests feed.getTimeline 1`] = `
                   },
                 },
                 {
-                  "alt": "../dev-env/assets/key-alt.jpg",
+                  "alt": "key-alt.jpg",
                   "image": {
                     "$type": "blob",
                     "mimeType": "image/jpeg",
@@ -4192,10 +4187,11 @@ exports[`proxies view requests feed.getTimeline 1`] = `
       },
     },
   ],
+  "startCursor": "0000000000000::bafycid",
 }
 `;
 
-exports[`proxies view requests graph.getBlocks 1`] = `
+exports[`proxies view requests > graph.getBlocks 1`] = `
 {
   "blocks": [
     {
@@ -4238,13 +4234,11 @@ exports[`proxies view requests graph.getBlocks 1`] = `
       },
     },
   ],
-  "cursor": "0000000000000::bafycid",
 }
 `;
 
-exports[`proxies view requests graph.getFollowers 1`] = `
+exports[`proxies view requests > graph.getFollowers 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "followers": [
     {
       "associated": {
@@ -4333,9 +4327,8 @@ exports[`proxies view requests graph.getFollowers 1`] = `
 }
 `;
 
-exports[`proxies view requests graph.getFollows 1`] = `
+exports[`proxies view requests > graph.getFollows 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "follows": [
     {
       "associated": {
@@ -4418,9 +4411,8 @@ exports[`proxies view requests graph.getFollows 1`] = `
 }
 `;
 
-exports[`proxies view requests graph.getList 1`] = `
+exports[`proxies view requests > graph.getList 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "items": [
     {
       "subject": {
@@ -4522,9 +4514,8 @@ exports[`proxies view requests graph.getList 1`] = `
 }
 `;
 
-exports[`proxies view requests graph.getListBlocks 1`] = `
+exports[`proxies view requests > graph.getListBlocks 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "lists": [
     {
       "cid": "cids(0)",
@@ -4565,9 +4556,8 @@ exports[`proxies view requests graph.getListBlocks 1`] = `
 }
 `;
 
-exports[`proxies view requests graph.getLists 1`] = `
+exports[`proxies view requests > graph.getLists 1`] = `
 {
-  "cursor": "0000000000000::bafycid",
   "lists": [
     {
       "cid": "cids(0)",
@@ -4645,7 +4635,7 @@ exports[`proxies view requests graph.getLists 1`] = `
 }
 `;
 
-exports[`proxies view requests unspecced.getPopularFeedGenerators 1`] = `
+exports[`proxies view requests > unspecced.getPopularFeedGenerators 1`] = `
 {
   "feeds": [],
 }

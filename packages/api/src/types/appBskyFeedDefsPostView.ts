@@ -25,6 +25,8 @@ export interface AppBskyFeedDefsPostView {
   likeCount?: number;
   quoteCount?: number;
   indexedAt: string;
+  /** Present if the post has been edited. Timestamp when the version of the post in this view was indexed. indexedAt is unchanged by edits. */
+  editedAt?: string;
   viewer?: AppBskyFeedDefsViewerState;
   labels?: ComAtprotoLabelDefsLabel[];
   threadgate?: AppBskyFeedDefsThreadgateView;

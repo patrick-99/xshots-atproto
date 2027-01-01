@@ -29,7 +29,7 @@ exports[`pds quote views > decrements quote count when a quote is deleted 1`] = 
         "$type": "app.bsky.embed.images#view",
         "images": [
           {
-            "alt": "../dev-env/assets/key-landscape-small.jpg",
+            "alt": "key-landscape-small.jpg",
             "fullsize": "https://bsky.public.url/img/feed_fullsize/plain/user(1)/cids(2)",
             "thumb": "https://bsky.public.url/img/feed_thumbnail/plain/user(1)/cids(2)",
           },
@@ -61,7 +61,7 @@ exports[`pds quote views > decrements quote count when a quote is deleted 1`] = 
           "$type": "app.bsky.embed.images",
           "images": [
             {
-              "alt": "../dev-env/assets/key-landscape-small.jpg",
+              "alt": "key-landscape-small.jpg",
               "image": {
                 "$type": "blob",
                 "mimeType": "image/jpeg",
@@ -100,7 +100,6 @@ exports[`pds quote views > decrements quote count when a quote is deleted 1`] = 
 
 exports[`pds quote views > does not return post when quote is deleted 1`] = `
 {
-  "cursor": "0000000000000__bafycid",
   "posts": [
     {
       "author": {
@@ -223,7 +222,6 @@ exports[`pds quote views > does not return post when quote is deleted 1`] = `
 
 exports[`pds quote views > fetches post quotes 1`] = `
 {
-  "cursor": "0000000000000__bafycid",
   "posts": [
     {
       "author": {

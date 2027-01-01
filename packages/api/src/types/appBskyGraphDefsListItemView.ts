@@ -10,4 +10,6 @@ export interface AppBskyGraphDefsListItemView {
   $type?: 'app.bsky.graph.defs#listItemView';
   uri: string;
   subject: AppBskyActorDefsProfileView;
+  /** Set to true when the subject has opted out of appearing in the reference list. Only set when the viewer owns the list. */
+  subjectOptedOut?: boolean;
 }

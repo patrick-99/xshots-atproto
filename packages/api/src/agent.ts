@@ -1,11 +1,15 @@
 import AwaitLock from 'await-lock'
 import { TID, retry } from '@atproto/common-web'
-import { AtUri, type DidString, ensureValidDidRegex } from '@atproto/syntax'
+import {
+  AtUri,
+  type DidString,
+  currentDatetimeString,
+  ensureValidDidRegex,
+  toDatetimeString,
+} from '@atproto/syntax'
 import {
   type FetchHandler,
-  type FetchHandlerObject,
   type FetchHandlerOptions,
-  type Gettable,
   buildFetchHandler,
 } from '@atproto/xrpc'
 import {
@@ -51,6 +55,7 @@ import {
   validateNux,
   validateSavedFeed,
 } from './util.js'
+import { buildBaseUrl } from './build-base-url.js'
 import { OrvalClient } from './orval-client.js'
 
 const FEED_VIEW_PREF_DEFAULTS = {
@@ -66,31 +71,6 @@ const THREAD_VIEW_PREF_DEFAULTS = {
 }
 
 export type { DidString, FetchHandler }
-
-function get<T>(value: Gettable<T>): T {
-  return typeof value === "function"
-    ? (value as () => T)()
-    : value;
-}
-
-function gettableTtoURL(value: Gettable<string | URL>): URL {
-  const resolved = get(value);
-  return resolved instanceof URL
-    ? resolved
-    : new URL(resolved);
-}
-
-export function buildBaseUrl(
-  options: FetchHandler | FetchHandlerObject | FetchHandlerOptions,
-): URL {
-  if (typeof options === 'object' && 'service' in options) return gettableTtoURL(options.service);
-  if (typeof options === 'function')  {
-    throw new TypeError(
-      'XrpcDispatcher not able to define base URL for fetch calls.',
-    )
-  }
-  return new URL(options.toString());
-}
 
 /**
  * An {@link Agent} is an {@link AtpBaseClient} with the following
@@ -162,7 +142,12 @@ export class Agent extends OrvalClient {
           .join(', '),
       )
 
-      return this.sessionManager.fetchHandler(url, { ...init, headers })
+      // OrvalClient passes a full URL on the service's own origin, which the
+      // auth adapters expect, while FetchHandler is typed for a path.
+      return this.sessionManager.fetchHandler(url as `/${string}`, {
+        ...init,
+        headers,
+      })
     }, schemas, sessionManager.serviceUrl)
 
     this.sessionManager = sessionManager
@@ -676,8 +661,14 @@ export class Agent extends OrvalClient {
         const { $type: _, ...v } = pref
         prefs.threadViewPrefs = { ...prefs.threadViewPrefs, ...v }
       } else if (predicate.isValidInterestsPref(pref)) {
-        const { $type: _, ...v } = pref
-        prefs.interests = { ...prefs.interests, ...v }
+        const { $type: _, updatedAt, ...v } = pref
+        prefs.interests = {
+          ...prefs.interests,
+          ...v,
+          ...(updatedAt !== undefined && {
+            updatedAt: toDatetimeString(updatedAt),
+          }),
+        }
       } else if (predicate.isValidMutedWordsPref(pref)) {
         prefs.moderationPrefs.mutedWords = pref.items
 
@@ -1101,6 +1092,7 @@ export class Agent extends OrvalClient {
           ...existing,
           ...pref,
           $type: 'app.bsky.actor.defs#interestsPref',
+          updatedAt: currentDatetimeString(),
         })
     })
   }

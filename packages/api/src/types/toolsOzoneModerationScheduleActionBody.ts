@@ -5,6 +5,7 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { ToolsOzoneModerationDefsModTool } from './toolsOzoneModerationDefsModTool.js';
+import type { ToolsOzoneModerationEmitEventReportAction } from './toolsOzoneModerationEmitEventReportAction.js';
 import type { ToolsOzoneModerationScheduleActionBodyAction } from './toolsOzoneModerationScheduleActionBodyAction.js';
 import type { ToolsOzoneModerationScheduleActionSchedulingConfig } from './toolsOzoneModerationScheduleActionSchedulingConfig.js';
 
@@ -19,4 +20,6 @@ export type ToolsOzoneModerationScheduleActionBody = {
   scheduling: ToolsOzoneModerationScheduleActionSchedulingConfig;
   /** This will be propagated to the moderation event when it is applied */
   modTool?: ToolsOzoneModerationDefsModTool;
+  /** Close selected reports on each scheduled account immediately. Reports are linked to the scheduling event. If execution fails, reports still closed by this schedule are reopened for review. */
+  reportAction?: ToolsOzoneModerationEmitEventReportAction;
 };

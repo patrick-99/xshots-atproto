@@ -10,14 +10,11 @@ import type { AppBskyEmbedVideoMainVideo } from './appBskyEmbedVideoMainVideo.js
 
 export interface AppBskyEmbedVideoMain {
   $type?: 'app.bsky.embed.video#main';
-  /** The mp4 video file. May be up to 100mb, formerly limited to 50mb. */
+  /** The mp4 video file. May be up to 300mb, formerly limited to 100mb. */
   video: AppBskyEmbedVideoMainVideo;
   /** @maxItems 20 */
   captions?: AppBskyEmbedVideoCaption[];
-  /**
-     * Alt text description of the video, for accessibility.
-     * @maxLength 10000
-     */
+  /** Alt text description of the video, for accessibility. */
   alt?: string;
   aspectRatio?: AppBskyEmbedDefsAspectRatio;
   /** A hint to the client about how to present the video. */

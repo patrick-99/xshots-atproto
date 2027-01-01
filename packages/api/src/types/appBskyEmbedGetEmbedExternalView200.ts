@@ -6,12 +6,18 @@
  */
 import type { AppBskyEmbedExternalView } from './appBskyEmbedExternalView.js';
 import type { AppBskyEmbedGetEmbedExternalView200AssociatedRecordsItem } from './appBskyEmbedGetEmbedExternalView200AssociatedRecordsItem.js';
+import type { AppBskyEmbedGetEmbedExternalView200Data } from './appBskyEmbedGetEmbedExternalView200Data.js';
+import type { AppBskyEmbedGetEmbedExternalView200UnverifiedAssociatedRecordsItem } from './appBskyEmbedGetEmbedExternalView200UnverifiedAssociatedRecordsItem.js';
 import type { ComAtprotoRepoStrongRefMain } from './comAtprotoRepoStrongRefMain.js';
 
 export type AppBskyEmbedGetEmbedExternalView200 = {
-  /** Hydrated view of the embed. Present only when the resolved records back the requested URL and supply enough information to populate the required `viewExternal` fields. Omitted alongside the rest of the response when no records resolved or validation failed. */
+  /** Legacy hydrated view of the embed, returned for Standard.site records only. Present only when validation passed and the records supply enough information to populate the required `viewExternal` fields. */
   view?: AppBskyEmbedExternalView;
-  /** StrongRefs (URI+CID) of the Atmosphere records that backed this view, suitable for embedding into a post's external.associatedRefs. */
+  data?: AppBskyEmbedGetEmbedExternalView200Data;
+  /** StrongRefs (URI+CID) of the Atmosphere records selected for persistence in a post, suitable for embedding into its external.associatedRefs: the canonical record, plus only the additional records the service chooses to persist for its collection. This can be a subset of the records used to render `data`, which may also draw on other hydrated records such as recommendations, subscriptions, or favorites. Present only when validation passed. Index-aligned with `associatedRecords`. */
   associatedRefs?: ComAtprotoRepoStrongRefMain[];
   associatedRecords?: AppBskyEmbedGetEmbedExternalView200AssociatedRecordsItem[];
+  /** StrongRefs (URI+CID) of the same persistence-selected Atmosphere records (the canonical record plus chosen additional records) when validation of the requested `url` failed. These must not be written to a post. Index-aligned with `unverifiedAssociatedRecords`. */
+  unverifiedAssociatedRefs?: ComAtprotoRepoStrongRefMain[];
+  unverifiedAssociatedRecords?: AppBskyEmbedGetEmbedExternalView200UnverifiedAssociatedRecordsItem[];
 };

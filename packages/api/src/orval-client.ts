@@ -21,6 +21,7 @@ import {
 
 import type {
   CallOptions,
+  FetchHandler,
   FetchHandlerOptions,
 } from "@atproto/xrpc";
 
@@ -48,13 +49,15 @@ import {
 
 export type OrvalFetchHandlerOptions =
   | AgentFetchHandler
+  | FetchHandler
   | FetchHandlerOptions;
 
 export function normalizeFetchHandler(
   options: OrvalFetchHandlerOptions,
 ): AgentFetchHandler {
   if (typeof options === "function") {
-    return options;
+    // Called with a full URL, see agentFetch.
+    return options as AgentFetchHandler;
   }
 
   if (
@@ -145,9 +148,7 @@ export class OrvalClient {
   private readonly handlers: OperationMap;
 
   constructor(
-    fetchHandlerOptions:
-      | AgentFetchHandler
-      | FetchHandlerOptions,
+    fetchHandlerOptions: OrvalFetchHandlerOptions,
     lexicons:
       | Lexicons
       | Iterable<LexiconDoc>,

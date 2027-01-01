@@ -6,6 +6,9 @@
  */
 
 export type AppBskyNotificationGetUnreadCountParams = {
+/**
+ * Deprecated: this parameter is ignored.
+ */
 priority?: boolean;
 seenAt?: string;
 };

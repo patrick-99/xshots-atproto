@@ -61,7 +61,9 @@ type PostView = app.bsky.feed.defs.PostView // type
 
 **Never write NSID string literals.** Use `$type` / `$lxm` / `$token`: the
 schema stays the single source of truth and each constant is one shared string
-instance (see [STYLE_GUIDE.md](../../../STYLE_GUIDE.md#lexicons)).
+instance (see [STYLE_GUIDE.md](../../../STYLE_GUIDE.md#lexicons)). Tokens are
+also available as PascalCase export (e.g., `app.bsky.feed.defs.RequestLess`),
+prefer this over the `$token` notation.
 
 ## Validation methods
 
@@ -183,6 +185,10 @@ the record body:
 const result = app.bsky.feed.post.keySchema.safeValidate(rkey)
 ```
 
+A space type exposes the same for its space key — `space.keySchema`,
+`space.isKey(skey)`, and `space.matchesRef(ref)` (type and key) for a `SpaceRef`.
+For a bare `LexiconRecordKey`, build one with `l.recordKey('tid')`.
+
 ## Strict mode
 
 Every validating method takes `{ strict?: boolean, path?: PropertyKey[] }`,
@@ -208,14 +214,13 @@ response — prefer it over sprinkling per-call options. See
 
 ## Tokens
 
-A Lexicon `token` def compiles to a schema instance whose constant is `$token`
-(the instance also stringifies to it). Prefer `$token` — it sits with the other
-`$`-prefixed schema constants, and [STYLE_GUIDE.md](../../../STYLE_GUIDE.md)
-prescribes it. The `.value` property resolves to the same string, so older call
-sites using it are correct, just not the house spelling:
+A Lexicon `token` def exports its schema in camelCase and its string value in
+PascalCase. The PascalCase export shares its name with the string literal type:
 
 ```ts
-app.bsky.graph.defs.curatelist.$token // 'app.bsky.graph.defs#curatelist'
+app.bsky.graph.defs.curatelist // TokenSchema
+app.bsky.graph.defs.Curatelist // 'app.bsky.graph.defs#curatelist'
+type Curatelist = app.bsky.graph.defs.Curatelist
 ```
 
 ## Declaring schemas with `l`
@@ -226,7 +231,7 @@ Lexicon JSON exists — otherwise prefer `./lexicons/`, which stays in sync with
 the contract.
 
 ```ts
-import { l } from '@atproto/lex'
+import { l } from '@atproto/lex-schema'
 
 const thing = l.typedObject(
   'com.example.thing', // NSID
@@ -260,8 +265,9 @@ string types and format guards, and the datetime helpers
 (`l.currentDatetimeString`, `l.toDatetimeString`, `l.asDatetimeString`,
 `l.isDatetimeString`, `l.ifDatetimeString`).
 
-`@atproto/lex` re-exports all of it flat as well, but importing `l` avoids
-colliding with globals and generic names (`string`, `object`, `record`).
+`@atproto/lex-schema` (and `@atproto/lex`) also export all of it flat, but
+importing `l` avoids colliding with globals and generic names (`string`,
+`object`, `record`).
 
 `ParamsSchema` additionally exposes `fromURLSearchParams()` (coercing each
 string to the declared scalar type) and `toURLSearchParams()` — use these

@@ -23,6 +23,27 @@ export interface ToolsOzoneReportDefsReportView {
   subject: ToolsOzoneModerationDefsSubjectView;
   /** Type of report */
   reportType: ComAtprotoModerationDefsReasonType;
+  /** Priority level assigned to the report. */
+  priorityLevel?: string;
+  /**
+     * Report priority score. Higher scores have higher priority.
+     * @minimum 0
+     * @maximum 100
+     */
+  priorityScore?: number;
+  /**
+     * Target resolution duration in minutes.
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  priorityTargetMinutes?: number;
+  /**
+     * Time from report creation to its last closure.
+     * @minimum 0
+     */
+  resolutionTimeSec?: number;
+  /** Whether the current closure occurred within the report's snapshotted target. */
+  priorityTargetMet?: boolean;
   /** DID of the user who made the report */
   reportedBy: string;
   /** Full subject view of the reporter account */
@@ -35,7 +56,7 @@ export interface ToolsOzoneReportDefsReportView {
   updatedAt?: string;
   /** When the report was assigned to its current queue */
   queuedAt?: string;
-  /** Array of moderation event IDs representing actions taken on this report (sorted DESC, most recent first) */
+  /** Array of moderation event IDs representing actions taken on this report, in append order (most recently linked event last) */
   actionEventIds?: number[];
   /** Optional: expanded action events */
   actions?: ToolsOzoneModerationDefsModEventView[];

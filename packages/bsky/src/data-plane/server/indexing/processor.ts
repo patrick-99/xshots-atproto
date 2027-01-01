@@ -1,12 +1,8 @@
 import type { Insertable } from 'kysely'
 import { chunkArray } from '@atproto/common'
-import {
-  type Cid,
-  type l,
-  lexParse,
-  lexStringify,
-  parseCid,
-} from '@atproto/lex'
+import { type Cid, parseCid } from '@atproto/lex-data'
+import { lexParse, lexStringify } from '@atproto/lex-json'
+import type { l } from '@atproto/lex-schema'
 import { AtUri } from '@atproto/syntax'
 import type { BackgroundQueue } from '../background.js'
 import type { DatabaseSchema } from '../db/database-schema.js'
@@ -36,15 +32,16 @@ type RecordProcessorOptions<TSchema extends l.RecordSchema, TRow> = {
     replacedBy: TRow | null,
   ) => { notifs: Notif[]; toDelete: string[] }
   updateAggregates?: (db: DatabaseSchema, obj: TRow) => Promise<void>
+  promoteDuplicateOnDelete?: boolean
 }
 
 type Notif = Insertable<Notification>
 
 export class RecordProcessor<TSchema extends l.RecordSchema, TRow> {
   constructor(
-    private appDb: Database,
-    private background: BackgroundQueue<Database>,
-    private options: RecordProcessorOptions<TSchema, TRow>,
+    protected appDb: Database,
+    protected background: BackgroundQueue<Database>,
+    protected options: RecordProcessorOptions<TSchema, TRow>,
   ) {}
 
   get db() {
@@ -133,6 +130,16 @@ export class RecordProcessor<TSchema extends l.RecordSchema, TRow> {
         indexedAt: timestamp,
       })
       .execute()
+    await this.replaceIndexedRecord(uri, cid, obj, timestamp, opts)
+  }
+
+  protected async replaceIndexedRecord(
+    uri: AtUri,
+    cid: Cid,
+    obj: l.InferInput<TSchema>,
+    timestamp: string,
+    opts?: { disableNotifs?: boolean },
+  ) {
     // If the updated record was a dupe, update dupe info for it
     const dupe = await this.options.findDuplicate(this.db, uri, obj)
     if (dupe) {
@@ -195,6 +202,9 @@ export class RecordProcessor<TSchema extends l.RecordSchema, TRow> {
         .execute()
       return this.handleNotifs({ deleted })
     } else {
+      if (this.options.promoteDuplicateOnDelete === false) {
+        return this.handleNotifs({ deleted })
+      }
       const found = await this.db
         .selectFrom('duplicate_record')
         .innerJoin('record', 'record.uri', 'duplicate_record.uri')

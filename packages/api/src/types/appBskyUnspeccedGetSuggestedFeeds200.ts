@@ -8,4 +8,6 @@ import type { AppBskyFeedDefsGeneratorView } from './appBskyFeedDefsGeneratorVie
 
 export type AppBskyUnspeccedGetSuggestedFeeds200 = {
   feeds: AppBskyFeedDefsGeneratorView[];
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string;
 };

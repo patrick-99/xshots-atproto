@@ -7,4 +7,6 @@
 
 export type AppBskyUnspeccedGetSuggestedStarterPacksSkeleton200 = {
   starterPacks: string[];
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string;
 };
