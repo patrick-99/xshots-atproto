@@ -82,6 +82,24 @@ describe('AuthAdapter sessions', () => {
     expect(ko.events).toEqual(['expired'])
   })
 
+  it('keeps the account status given by the adapter', async () => {
+    const takendown = { user, active: false, status: 'takendown' }
+    const { agent, authAdapter } = setup({
+      signIn: vi.fn(async () => takendown),
+    })
+    await agent.login({ identifier: user.email, password: 'pw' })
+    expect(agent.session).toMatchObject({ active: false, status: 'takendown' })
+
+    // Restored since: the next resume clears it.
+    await agent.resumeSession(agent.session!)
+    expect(agent.session?.active).toBe(true)
+    expect(agent.session?.status).toBeUndefined()
+
+    authAdapter.getSession.mockResolvedValueOnce(takendown)
+    await agent.resumeSession(agent.session!)
+    expect(agent.session?.status).toBe('takendown')
+  })
+
   it('drops the session on a 401 and on logout', async () => {
     const { agent, authAdapter, events } = setup()
     await agent.login({ identifier: user.email, password: 'pw' })

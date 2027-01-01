@@ -1,6 +1,6 @@
 {
   "name": "@atproto/api",
-  "version": "0.35.1-xshots.1",
+  "version": "0.35.1-xshots.2",
   "license": "MIT",
   "description": "Client library for atproto and Bluesky",
   "keywords": [

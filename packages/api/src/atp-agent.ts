@@ -133,15 +133,6 @@ export class AtpAgent extends Agent {
   }
 }
 
-interface BetterAuthSessionData {
-  readonly user: {
-    readonly did: string;
-    readonly handle: string;
-    readonly email?: string;
-    readonly emailVerified?: boolean;
-  };
-}
-
 interface BetterAuthSignUpInput {
   readonly email: string;
   readonly password: string;
@@ -156,6 +147,10 @@ export interface AuthUserSession {
     readonly email?: string;
     readonly emailVerified?: boolean;
   };
+  /** False when the account is not usable, see `status`. Defaults to true. */
+  readonly active?: boolean;
+  /** Why the account is not active, e.g. `takendown`. */
+  readonly status?: string;
 }
 
 export interface AuthAdapter {
@@ -303,7 +298,7 @@ export class CredentialSession implements SessionManager {
     };
   }
 
-  private toAtpSessionData(auth: BetterAuthSessionData): AtpSessionData {
+  private toAtpSessionData(auth: AuthUserSession): AtpSessionData {
     return {
       did: auth.user.did,
       handle: auth.user.handle,
@@ -326,7 +321,8 @@ export class CredentialSession implements SessionManager {
       accessJwt: "",
       refreshJwt: "",
 
-      active: true,
+      active: auth.active ?? true,
+      ...(auth.status !== undefined ? { status: auth.status } : {}),
     };
   }
 
